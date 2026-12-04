@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feminine Mind | الوعي الذاتي، العلاقات، والأنوثة</title>
+  <title>Feminine Mind | علم النفس والعلاقات والوعي الذاتي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -29,17 +29,15 @@
       font-family: 'Tajawal', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.8;
       min-height: 100vh;
     }
-
-    a { color: inherit; text-decoration: none; }
 
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(253, 248, 246, 0.94);
+      background: rgba(253, 248, 246, 0.95);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -72,12 +70,7 @@
       background: linear-gradient(135deg, var(--primary), var(--accent));
     }
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .nav-btn {
       border: 1px solid transparent;
@@ -99,23 +92,12 @@
       font-weight: 700;
     }
 
-    .nav-btn.admin-pill {
-      background: var(--text);
-      color: #fff;
-    }
+    .nav-btn.admin-pill { background: var(--text); color: #fff; }
+    .nav-btn.admin-pill.active, .nav-btn.admin-pill:hover { background: var(--primary-dark); color: #fff; }
 
-    .nav-btn.admin-pill.active, .nav-btn.admin-pill:hover {
-      background: var(--primary-dark);
-      color: #fff;
-    }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 70px; }
 
-    main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px 70px;
-    }
-
-    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section { display: none; animation: fadeIn 0.22s ease; }
     .section.active { display: block; }
 
     @keyframes fadeIn {
@@ -127,7 +109,7 @@
       background: linear-gradient(135deg, #fff 0%, #f9efe9 100%);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 36px 28px;
+      padding: 34px 28px;
       box-shadow: var(--shadow);
       margin-bottom: 28px;
       display: grid;
@@ -136,15 +118,8 @@
       align-items: center;
     }
 
-    .hero h1 {
-      font-size: clamp(1.7rem, 3vw, 2.4rem);
-      line-height: 1.35;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-
-    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 18px; }
-
+    .hero h1 { font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.35; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 1.02rem; margin-bottom: 18px; }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
     .btn {
@@ -156,33 +131,31 @@
       border-radius: 12px;
       padding: 11px 18px;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-    }
+    .btn-soft { background: var(--surface-soft); color: var(--primary-dark); border: 1px solid var(--border); }
     .btn-soft:hover { background: #f2e2d9; }
+    .btn-sm { padding: 8px 14px; font-size: 0.88rem; border-radius: 10px; }
 
-    .btn-sm { padding: 7px 13px; font-size: 0.86rem; border-radius: 10px; }
-
-    .hero-card {
+    .hero-card, .card, .item-card, .chat-box, .newsletter-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
+
+    .hero-card { padding: 20px; }
+    .card { padding: 22px; }
+    .item-card { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+
+    .clickable-card { cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .clickable-card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
     .tag {
       display: inline-block;
@@ -198,41 +171,22 @@
     .tag.paid { background: #fff0e6; color: #9c4a1a; }
     .tag.free { background: #e8f6ef; color: var(--success); }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-    }
+    .card h2, .card h3, .item-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .card p, .item-card p { color: var(--muted); font-size: 0.96rem; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
+    .read-link {
+      margin-top: 12px;
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
     }
-
-    .card h2, .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-
-    .card p { color: var(--muted); font-size: 0.97rem; }
 
     .newsletter-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow);
       margin-top: 24px;
       display: flex;
       align-items: center;
@@ -241,13 +195,7 @@
       flex-wrap: wrap;
     }
 
-    .inline-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex: 1;
-      max-width: 480px;
-    }
+    .inline-form { display: flex; gap: 10px; flex-wrap: wrap; flex: 1; max-width: 480px; }
 
     input, textarea, select {
       width: 100%;
@@ -260,23 +208,12 @@
       color: var(--text);
     }
 
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
     .inline-form input { flex: 1; min-width: 210px; }
 
-    .chat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
+    .chat-box { padding: 22px; }
     .chat-messages {
-      max-height: 400px;
+      max-height: 430px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -286,71 +223,106 @@
     }
 
     .msg {
-      max-width: 82%;
-      padding: 12px 16px;
+      max-width: 85%;
+      padding: 13px 16px;
       border-radius: 16px;
       font-size: 0.96rem;
       white-space: pre-line;
     }
 
-    .msg.bot {
-      align-self: flex-start;
+    .msg.bot { align-self: flex-start; background: var(--surface-soft); border: 1px solid var(--border); }
+    .msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
+    .chat-input-row { display: flex; gap: 10px; }
+
+    .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Modal للقراءة الكاملة والاختبارات التفاعلية */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 35, 37, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .close-btn {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       color: var(--text);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .msg.user {
-      align-self: flex-end;
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .chat-input-row { display: flex; gap: 10px; }
-
-    .item-card {
-      background: var(--surface);
+    .q-block {
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
 
-    .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .q-block p { font-weight: 700; color: var(--text); margin-bottom: 8px; }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .opt-label input { width: auto; }
+
+    .result-box {
+      background: #f4fbf7;
+      border: 1px solid #bce3cf;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
 
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; }
 
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--success);
-    }
-
+    .status-msg { margin-top: 10px; font-size: 0.92rem; font-weight: 700; color: var(--success); }
     .status-msg.err { color: #b42318; }
 
-    .list-preview {
-      margin-top: 14px;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .list-row {
-      padding: 8px 0;
-      border-bottom: 1px dashed #eddcd5;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .list-preview { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.9rem; color: var(--muted); }
+    .list-row { padding: 8px 0; border-bottom: 1px dashed #eddcd5; display: flex; justify-content: space-between; gap: 10px; }
 
     footer {
       text-align: center;
@@ -386,48 +358,53 @@
   </header>
 
   <main>
+    <!-- 1. الصفحة الرئيسية -->
     <section id="home" class="section active">
       <div class="hero">
         <div>
-          <span class="tag" id="dayBadge">محتوى اليوم</span>
-          <h1>مساحتكِ للوعي الذاتي، الاتزان الأنثوي، والعلاقات الواعية</h1>
-          <p>مقالات يومية، تمارين عملية، وتوكيدات متجددة تلقائياً كل يوم لتدعم حضوركِ وهدوءكِ النفسي.</p>
+          <span class="tag" id="dayBadge">محتوى اليوم • علم النفس وعلم الأعصاب</span>
+          <h1>فهم الذات والعلاقات بأساس علمي نفسي وعصبي واضح</h1>
+          <p>مقالات يومية، تمارين تنظيم انفعالي وتنفس منظم، وتوكيدات معرفية متجددة يومياً مبنية على مدارس علم النفس وعلم الأعصاب.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-sec="chat">ابدئي محادثة الآن</button>
             <button class="btn btn-soft" type="button" data-sec="assessments">استكشفي المقاييس</button>
           </div>
         </div>
-        <div class="hero-card">
-          <span class="tag">توكيد اليوم</span>
-          <h3 id="affirmationTitle">همسة اليوم</h3>
-          <p id="affirmationBody">أختار السكينة والوضوح في خطواتي، وأحترم حدودي ومشاعري بكل لطف.</p>
+        <div class="hero-card clickable-card" id="openAffirmationHero">
+          <span class="tag">توكيد معرفي لليوم</span>
+          <h3 id="affirmationTitle">صياغة معرفية داعمة (CBT)</h3>
+          <p id="affirmationBody">أستطيع التمهل وتقييم الموقف بواقعية، فمشاعري إشارات مفيدة وليست أوامر حتمية.</p>
+          <span class="read-link">قراءة التفاصيل والأساس العلمي ←</span>
         </div>
       </div>
 
       <div class="grid-3">
-        <article class="card">
+        <article class="card clickable-card" id="openArticleCard">
           <span class="tag">مقال يومي</span>
-          <h2 id="articleTitle">الهدوء الداخلي والوعي العاطفي</h2>
-          <p id="articleBody">الوعي الأنثوي يبدأ بالإنصات لصوتك الداخلي قبل التفاعل مع ضجيج العالم من حولك. عندما تمنحين مشاعرك مساحة للفهم دون أحكام، تستعيدين اتزانك في علاقاتك وقراراتك اليومية.</p>
+          <h2 id="articleTitle">تنظيم الاستجابة الانفعالية بين اللوزة الدماغية والقشرة الجبهية</h2>
+          <p id="articleBody">عند التعرض لضغط أو خلاف، تنشط دوائر الإنذار السريع في الدماغ. إبطاء الاستجابة يمنح القشرة الجبهية الأمامية فرصة لتقييم الموقف بوضوح...</p>
+          <span class="read-link">قراءة المقال كاملاً ←</span>
         </article>
 
-        <article class="card">
+        <article class="card clickable-card" id="openExerciseCard">
           <span class="tag">تمرين يومي</span>
-          <h2 id="exerciseTitle">تمرين التنفس والعودة للذات</h2>
-          <p id="exerciseBody">اجلسي في مكان هادئ لـ 5 دقائق، ضعي يدك على قلبك، خذي شهيقاً عميقاً لـ 4 ثوانٍ، احبسيه لـ 4 ثوانٍ، وازفري ببطء لـ 6 ثوانٍ، ثم اسألي نفسك: ما الذي أحتاجه الآن لأشعر بالأمان؟</p>
+          <h2 id="exerciseTitle">تنظيم الجهاز العصبي عبر إطالة الزفير والتسمية الشعورية</h2>
+          <p id="exerciseBody">تمرين عملي يجمع بين إطالة الزفير لتنشيط مسار العصب المبهم وتسمية الشعور بدقة لخفض حدة التوتر...</p>
+          <span class="read-link">فتح خطوات التمرين كاملة ←</span>
         </article>
 
-        <article class="card">
-          <span class="tag">توكيد يومي</span>
-          <h2>رسالة التوازن اليومية</h2>
-          <p id="affirmationCardText">أختار السكينة والوضوح في خطواتي، وأحترم حدودي ومشاعري بكل لطف.</p>
+        <article class="card clickable-card" id="openAffirmationCard">
+          <span class="tag">توكيد معرفي يومي</span>
+          <h2>إعادة التأطير المعرفي</h2>
+          <p id="affirmationCardText">أستطيع التمهل وتقييم الموقف بواقعية، فمشاعري إشارات مفيدة وليست أوامر حتمية.</p>
+          <span class="read-link">عرض الشرح النفسي ←</span>
         </article>
       </div>
 
       <div class="newsletter-box">
         <div>
-          <h3>اشتركي ليصلكِ جديد المقالات والمقاييس والكورسات</h3>
-          <p>انضمي إلى قائمة البريد الإلكتروني بكل سهولة.</p>
+          <h3>الاشتراك في النشرة البريدية</h3>
+          <p>استلمي المواد النفسية الجديدة والمقاييس والكورسات مباشرة عبر البريد الإلكتروني.</p>
         </div>
         <form class="inline-form" id="homeSubForm">
           <input type="email" id="homeSubEmail" placeholder="أدخلي بريدكِ الإلكتروني" required />
@@ -437,100 +414,50 @@
       </div>
     </section>
 
+    <!-- 2. قسم المحادثة النفسية والعلمية -->
     <section id="chat" class="section">
       <div class="chat-box">
-        <span class="tag">مساحة حوار متخصصة</span>
-        <h2>محادثة في العلاقات الزوجية، الأنوثة، المرأة، وتطوير الذات</h2>
-        <p style="color: var(--muted); font-size: 0.95rem;">اسألي عن التواصل الزوجي، الحدود الصحية، الاتزان العاطفي، أو خطوات تطوير الذات.</p>
+        <span class="tag">حوار نفسي وعلمي متخصص</span>
+        <h2>محادثة في العلاقات الزوجية، علم النفس، وتطوير الذات</h2>
+        <p style="color: var(--muted); font-size: 0.95rem;">اسألي عن التواصل الزوجي، التعلق، الحدود النفسية، أو تنظيم الانفعالات وفق علم الأعصاب ومدارس علم النفس.</p>
 
         <div id="chatMessages" class="chat-messages">
-          <div class="msg bot">أهلاً بكِ في مساحة Feminine Mind للحوار. بأي موضوع تحبين أن نبدأ اليوم؟ يمكنكِ سؤالي عن العلاقات الزوجية، الأنوثة والحدود، أو تطوير الذات.</div>
+          <div class="msg bot">أهلاً بكِ في مساحة Feminine Mind. يسعدني التحدث معكِ في العلاقات الزوجية، أنماط التعلق، تنظيم الانفعالات، والحدود النفسية بأساس من علم النفس وعلم الأعصاب. بماذا تحبين أن نبدأ؟</div>
         </div>
 
         <form class="chat-input-row" id="chatForm">
-          <input type="text" id="chatInput" placeholder="اكتبي سؤالكِ هنا..." required />
+          <input type="text" id="chatInput" placeholder="اكتبي تحية أو سؤالكِ هنا..." required />
           <button type="submit" class="btn btn-primary">إرسال</button>
         </form>
       </div>
     </section>
 
+    <!-- 3. الاختبارات والمقاييس -->
     <section id="assessments" class="section">
       <div style="margin-bottom: 18px;">
-        <span class="tag">تقييمات ووعي ذاتي</span>
+        <span class="tag">مقاييس نفسية علمية</span>
         <h2>الاختبارات والمقاييس (المجانية والمدفوعة)</h2>
-        <p style="color: var(--muted);">اختاري المقياس المناسب لمرحلتكِ الحالية.</p>
+        <p style="color: var(--muted);">المقاييس المجانية تعمل مباشرة داخل نافذة تفاعلية وتحسب نتيجتكِ فوراً.</p>
       </div>
-      <div id="assessmentsList" class="grid-2">
-        <div class="item-card">
-          <div>
-            <div class="item-top">
-              <span class="tag free">مجاني</span>
-              <span style="font-weight:700; color:var(--primary-dark);">مجاني</span>
-            </div>
-            <h3>مقياس الوعي العاطفي السريع</h3>
-            <p>اختبار مجاني مختصر يساعدك على قراءة استجاباتك الشعورية في المواقف اليومية.</p>
-          </div>
-          <div>
-            <button class="btn btn-primary btn-sm" type="button" data-sec="chat">ابدئي المقياس المجاني</button>
-          </div>
-        </div>
-        <div class="item-card">
-          <div>
-            <div class="item-top">
-              <span class="tag paid">مدفوع</span>
-              <span style="font-weight:700; color:var(--primary-dark);">مدفوع</span>
-            </div>
-            <h3>تحليل أنماط التعلق في العلاقات الزوجية</h3>
-            <p>مقياس تفصيلي متكامل يكشف ديناميكية التعلق وأسلوب التواصل العاطفي.</p>
-          </div>
-          <div>
-            <button class="btn btn-soft btn-sm" type="button" data-sec="subscribe">تفاصيل / طلب الوصول المدفوع</button>
-          </div>
-        </div>
-      </div>
+      <div id="assessmentsList" class="grid-2"></div>
     </section>
 
+    <!-- 4. الكورسات -->
     <section id="courses" class="section">
       <div style="margin-bottom: 18px;">
-        <span class="tag">برامج تعليمية</span>
+        <span class="tag">برامج تعليمية مبنية على الأدلة</span>
         <h2>الكورسات (المجانية والمدفوعة)</h2>
-        <p style="color: var(--muted);">مسارات تدريبية منظمة لدعم وعيكِ وتطوركِ المستمر.</p>
+        <p style="color: var(--muted);">مسارات تعليمية منظمة في علم النفس العلائقي وتنظيم الذات.</p>
       </div>
-      <div id="coursesList" class="grid-2">
-        <div class="item-card">
-          <div>
-            <div class="item-top">
-              <span class="tag free">كورس مجاني</span>
-              <span style="font-size:0.88rem; color:var(--muted);">4 وحدات • <strong>مجاني</strong></span>
-            </div>
-            <h3>مدخل إلى السكينة والوعي الذاتي</h3>
-            <p>دورة مجانية تأسيسية لتنظيم الأفكار وبناء عادات يومية متزنة.</p>
-          </div>
-          <div>
-            <button class="btn btn-primary btn-sm" type="button" data-sec="subscribe">ابدئي الكورس المجاني</button>
-          </div>
-        </div>
-        <div class="item-card">
-          <div>
-            <div class="item-top">
-              <span class="tag paid">كورس مدفوع</span>
-              <span style="font-size:0.88rem; color:var(--muted);">برنامج شامل • <strong>مدفوع</strong></span>
-            </div>
-            <h3>برنامج Feminine Mind للاتزان والعلاقات</h3>
-            <p>مسار متكامل لتطوير الوعي الأنثوي، بناء الحدود الصحية، وتعميق الفهم الزوجي.</p>
-          </div>
-          <div>
-            <button class="btn btn-soft btn-sm" type="button" data-sec="subscribe">الانضمام للكورس المدفوع</button>
-          </div>
-        </div>
-      </div>
+      <div id="coursesList" class="grid-2"></div>
     </section>
 
+    <!-- 5. الاشتراك بالبريد الإلكتروني -->
     <section id="subscribe" class="section">
       <div class="card" style="max-width: 620px; margin: 0 auto;">
-        <span class="tag">النشرة والعضوية البريدية</span>
+        <span class="tag">النشرة البريدية</span>
         <h2>الاشتراك بالموقع عبر البريد الإلكتروني</h2>
-        <p style="margin-bottom: 16px;">سجّلي بريدكِ الإلكتروني لتصلكِ الرسائل الجديدة والتحديثات والدورات المتاحة.</p>
+        <p style="margin-bottom: 16px;">سجّلي بريدكِ الإلكتروني لمتابعة المقاييس الجديدة والكورسات وتفاصيل النسخ المدفوعة.</p>
         <form id="pageSubForm">
           <div class="field">
             <label for="pageSubEmail">البريد الإلكتروني</label>
@@ -542,11 +469,12 @@
       </div>
     </section>
 
+    <!-- 6. لوحة التحكم والإدارة (Admin) -->
     <section id="admin" class="section">
       <div id="adminLockBox" class="card" style="max-width: 480px; margin: 0 auto;">
         <span class="tag">إدارة الحساب والمحتوى</span>
         <h2>دخول لوحة التحكم (Admin)</h2>
-        <p style="margin-bottom: 14px;">أدخلي بريدكِ وكلمة مرور الإدارة للتحكم بالمحتوى اليومي، المقاييس، الكورسات، والمشتركات.</p>
+        <p style="margin-bottom: 14px;">أدخلي بريد الإدارة وكلمة المرور لإدارة المحتوى اليومي والمقاييس والكورسات والمشتركات.</p>
         <form id="adminLoginForm">
           <div class="field">
             <label for="adminEmail">بريد الإدارة</label>
@@ -582,7 +510,7 @@
           <form id="dailyForm">
             <div class="form-grid">
               <div class="field">
-                <label>رقم اليوم (مثال: 1، 2، 3...)</label>
+                <label>رقم اليوم</label>
                 <input type="number" id="dDayNum" min="1" required />
               </div>
               <div class="field">
@@ -630,11 +558,11 @@
                 </select>
               </div>
               <div class="field">
-                <label>وسم السعر أو الحالة (مثال: مجاني أو 29$)</label>
+                <label>وسم السعر</label>
                 <input type="text" id="aPrice" value="مجاني" required />
               </div>
               <div class="field">
-                <label>رابط الاختبار أو صفحة الدفع</label>
+                <label>رابط خارجي (اختياري)</label>
                 <input type="text" id="aUrl" placeholder="https://..." />
               </div>
             </div>
@@ -664,16 +592,16 @@
                 </select>
               </div>
               <div class="field">
-                <label>وسم السعر (مثال: مجاني أو 49$)</label>
+                <label>وسم السعر</label>
                 <input type="text" id="cPrice" value="مجاني" required />
               </div>
               <div class="field">
-                <label>المدة أو عدد الدروس</label>
-                <input type="text" id="cDuration" placeholder="مثال: 6 دروس" />
+                <label>المدة أو عدد الوحدات</label>
+                <input type="text" id="cDuration" placeholder="مثال: 5 وحدات" />
               </div>
             </div>
             <div class="field">
-              <label>رابط التسجيل أو المشاهدة</label>
+              <label>رابط التسجيل أو الوصول</label>
               <input type="text" id="cUrl" placeholder="https://..." />
             </div>
             <div class="field">
@@ -694,8 +622,22 @@
     </section>
   </main>
 
+  <!-- نافذة القراءة الكاملة والمقاييس التفاعلية -->
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="tag" id="modalTag">تفاصيل</span>
+          <h3 id="modalTitle" style="font-size:1.25rem; margin-bottom:0;">العنوان</h3>
+        </div>
+        <button type="button" class="close-btn" id="closeModalBtn">إغلاق ✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
   <footer>
-    Feminine Mind — مساحة الوعي الذاتي، العلاقات، والأنوثة
+    Feminine Mind — محتوى مبني على علم النفس وعلم الأعصاب
   </footer>
 
   <script>
@@ -708,14 +650,87 @@
         pass: "Feminine@2026"
       };
 
+      const DEFAULT_DAILY = {
+        day_number: 1,
+        article_title: "تنظيم الاستجابة الانفعالية بين اللوزة الدماغية والقشرة الجبهية",
+        article_body: "عند التعرض لتوتر أو خلاف في علاقة، تنشط الاستجابة السريعة في الدماغ وتزيد من حدة الانفعال الدفاعي. وفق علم الأعصاب الانفعالي والعلاج المعرفي السلوكي (CBT)، فإن التمهل لبضع دقائق يتيح للقشرة الجبهية الأمامية استعادة دورها في التقييم الواقعي للأفكار، مما يقلل من ردود الفعل الاندفاعية ويساعد على الحوار الواعي دون اتهامات متبادلة.",
+        exercise_title: "تمرين تنظيم الجهاز العصبي عبر إطالة الزفير والتسمية الشعورية",
+        exercise_body: "1. اجلسي في وضع مريح وثبتي قدميكِ على الأرض.\n2. خذي شهيقاً هادئاً من الأنف لمدة 4 ثوانٍ، ثم أخرجي الزفير ببطء ولمدة 6 إلى 8 ثوانٍ لمدة دقيقتين (يساعد إطالة الزفير على تنشيط التهدئة الفسيولوجية عبر العصب المبهم).\n3. سمّي الشعور بدقة مثل: «أشعر بقلق» أو «أشعر بإحباط»—تشير أبحاث التصوير العصبي إلى أن تسمية الانفعال تخفف من حدة نشاط اللوزة الدماغية.",
+        affirmation_text: "أستطيع التمهل وتقييم الموقف بواقعية، فمشاعري إشارات مفيدة وليست أوامر حتمية."
+      };
+
+      const SCIENTIFIC_ASSESSMENTS = [
+        {
+          id: "emotion-regulation",
+          title: "مقياس تنظيم الانفعالات والوعي الذاتي (CBT & Affective Science)",
+          description: "مقياس تفاعلي مجاني من 5 أسئلة يقيس قدرتكِ على ملاحظة الانفعالات وتنظيمها قبل الاستجابة الاندفاعية.",
+          is_paid: false,
+          price_label: "مجاني • تفاعلي",
+          questions: [
+            "عند شعوركِ بالغضب أو الخذلان، أتمكن من ملاحظة الفكرة التلقائية في ذهني قبل التصرف؟",
+            "أستطيع تهدئة حدة التوتر الجسدي عبر التنفس أو أخذ استراحة قصيرة قبل النقاش؟",
+            "أفرّق بين حقيقة الموقف وبين تفسيري العاطفي أو التوقعات المسبقة؟",
+            "أعبر عن احتياجي في العلاقة بوضوح وهدوء دون لوم أو انسحاب مفاجئ؟",
+            "أستعيد اتزاني خلال وقت معقول بعد الخلافات اليومية؟"
+          ]
+        },
+        {
+          id: "attachment-balance",
+          title: "مقياس أنماط التعلق والحدود في العلاقات الزوجية",
+          description: "مقياس تفاعلي مجاني من 5 أسئلة يستكشف مؤشرات الأمان العاطفي والقلق أو التجنب في العلاقة.",
+          is_paid: false,
+          price_label: "مجاني • تفاعلي",
+          questions: [
+            "أشعر بالاطمئنان عندما يحتاج الشريك إلى مساحة فردية دون تفسير ذلك بالرفض؟",
+            "أستطيع طلب القرب والدعم العاطفي مباشرة دون تلميح أو اختبار للآخر؟",
+            "أحافظ على اهتماماتي وأهدافي الشخصية حتى في أوقات الانشغال بالعلاقة؟",
+            "أواجه الخلافات بهدوء بدلاً من كبتها أو تصعيدها فجأة؟",
+            "أثق بقيمتي الذاتية بغض النظر عن تقلبات المزاج اليومية للشريك؟"
+          ]
+        },
+        {
+          id: "paid-clinical-report",
+          title: "التقييم المتكامل لديناميكية التعلق والتواصل الزوجي (تقرير مفصل)",
+          description: "مقياس موسّع متعدد المحاور مع تحليل مفصل لأنماط التعلق وأساليب الحوار وخطة عمل أسبوعية.",
+          is_paid: true,
+          price_label: "مدفوع",
+          questions: []
+        }
+      ];
+
+      const SCIENTIFIC_COURSES = [
+        {
+          title: "أساسيات تنظيم الانفعالات في العلاقات (CBT & EFT)",
+          description: "دورة مجانية تشرح دور الجهاز العصبي في ردود الفعل العاطفية وكيفية بناء حوار آمن يركز على الاحتياجات العاطفية.",
+          is_paid: false,
+          price_label: "مجاني",
+          duration_label: "4 وحدات علمية",
+          enroll_url: "#chat"
+        },
+        {
+          title: "الحدود النفسية والاتزان المعرفي للمرأة",
+          description: "دورة مجانية تركز على فهم الحدود الصحية، تقليل الإرهاق الذهني، وتطبيق تقنيات القبول والالتزام (ACT) في الحياة اليومية.",
+          is_paid: false,
+          price_label: "مجاني",
+          duration_label: "3 وحدات عملية",
+          enroll_url: "#chat"
+        },
+        {
+          title: "برنامج Feminine Mind المعمّق للعلاقات والوعي الذاتي",
+          description: "برنامج تدريبي متكامل يجمع بين علم الأعصاب العاطفي، نظرية التعلق، والعلاج المعرفي السلوكي لتطوير مهارات التواصل والاتزان.",
+          is_paid: true,
+          price_label: "مدفوع",
+          duration_label: "برنامج شامل",
+          enroll_url: "#subscribe"
+        }
+      ];
+
+      let currentDaily = Object.assign({}, DEFAULT_DAILY);
+
       function showSection(secId) {
         if (!secId) return;
-        document.querySelectorAll(".section").forEach(function (s) {
-          s.classList.remove("active");
-        });
-        document.querySelectorAll(".nav-btn").forEach(function (b) {
-          b.classList.remove("active");
-        });
+        document.querySelectorAll(".section").forEach(function (s) { s.classList.remove("active"); });
+        document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
         var target = document.getElementById(secId);
         if (target) target.classList.add("active");
         var navBtn = document.querySelector('.nav-btn[data-sec="' + secId + '"]');
@@ -723,7 +738,155 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
+      function openModal(tagText, titleText, htmlBody) {
+        document.getElementById("modalTag").textContent = tagText;
+        document.getElementById("modalTitle").textContent = titleText;
+        document.getElementById("modalBody").innerHTML = htmlBody;
+        document.getElementById("infoModal").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("infoModal").classList.remove("open");
+      }
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      document.getElementById("infoModal").addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+      });
+
+      function openDailyDetail(type) {
+        if (type === "article") {
+          openModal(
+            "مقال يومي • علم الأعصاب وعلم النفس المعرفي",
+            currentDaily.article_title,
+            '<p style="color:var(--text); margin-bottom:14px; white-space:pre-line;">' + currentDaily.article_body + '</p>' +
+            '<div class="result-box"><strong>الخلاصة التطبيقية:</strong> لاحظي الفكرة قبل الرد، واختاري استجابة تخدم وضوح العلاقة وهدوءكِ النفسي.</div>'
+          );
+        } else if (type === "exercise") {
+          openModal(
+            "تمرين يومي • تنظيم الجهاز العصبي",
+            currentDaily.exercise_title,
+            '<p style="color:var(--text); margin-bottom:14px; white-space:pre-line;">' + currentDaily.exercise_body + '</p>' +
+            '<div class="result-box"><strong>ملاحظة علمية:</strong> إطالة الزفير مع تسمية المشاعر يدعمان الانتقال من الاستجابة الدفاعية إلى التفكير المنظم.</div>'
+          );
+        } else {
+          openModal(
+            "توكيد معرفي • إعادة التأطير (CBT)",
+            "التوازن المعرفي اليومي",
+            '<p style="color:var(--text); font-size:1.05rem; font-weight:700; margin-bottom:12px;">«' + currentDaily.affirmation_text + '»</p>' +
+            '<p style="color:var(--muted);">في العلاج المعرفي السلوكي، تُستخدم الصياغات الواقعية المتزنة كبديل للأفكار المطلقة (مثل «دائماً» أو «أبداً»)، مما يساعد على مرونة التفكير وتقليل الضغط النفسي.</p>'
+          );
+        }
+      }
+
+      document.getElementById("openArticleCard").addEventListener("click", function () { openDailyDetail("article"); });
+      document.getElementById("openExerciseCard").addEventListener("click", function () { openDailyDetail("exercise"); });
+      document.getElementById("openAffirmationHero").addEventListener("click", function () { openDailyDetail("affirmation"); });
+      document.getElementById("openAffirmationCard").addEventListener("click", function () { openDailyDetail("affirmation"); });
+
+      function startInteractiveAssessment(id) {
+        var test = SCIENTIFIC_ASSESSMENTS.find(function (t) { return t.id === id; });
+        if (!test || !test.questions.length) return;
+
+        var html = '<p style="color:var(--muted); margin-bottom:14px;">أجيبي عن كل عبارة حسب مدى انطباقها عليكِ خلال الأسبوعين الماضيين:</p><form id="quizForm">';
+        test.questions.forEach(function (q, idx) {
+          html +=
+            '<div class="q-block">' +
+              '<p>' + (idx + 1) + '. ' + q + '</p>' +
+              '<label class="opt-label"><input type="radio" name="q' + idx + '" value="1" required> نادراً</label>' +
+              '<label class="opt-label"><input type="radio" name="q' + idx + '" value="2"> أحياناً</label>' +
+              '<label class="opt-label"><input type="radio" name="q' + idx + '" value="3"> غالباً</label>' +
+              '<label class="opt-label"><input type="radio" name="q' + idx + '" value="4"> دائماً</label>' +
+            '</div>';
+        });
+        html += '<button type="submit" class="btn btn-primary">عرض النتيجة والتحليل العلمي</button></form><div id="quizResultBox"></div>';
+
+        openModal(test.price_label, test.title, html);
+
+        document.getElementById("quizForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var total = 0;
+          var maxScore = test.questions.length * 4;
+          for (var i = 0; i < test.questions.length; i++) {
+            var checked = this.querySelector('input[name="q' + i + '"]:checked');
+            if (!checked) return;
+            total += Number(checked.value);
+          }
+          var pct = Math.round((total / maxScore) * 100);
+          var interpretation = "";
+          var guidance = "";
+          if (pct >= 75) {
+            interpretation = "مستوى مرتفع من الوعي والتنظيم الانفعالي والمرونة العلائقية (" + pct + "%).";
+            guidance = "تُظهر إجاباتكِ قدرة جيدة على ملاحظة الانفعالات وتنظيمها. ركّزي على الاستمرارية والحفاظ على الوضوح عند ارتفاع الضغوط الخارجية.";
+          } else if (pct >= 45) {
+            interpretation = "مستوى متوسط من الاتزان ويستفيد من ممارسة منتظمة (" + pct + "%).";
+            guidance = "لديكِ وعي جيد في بعض المواقف وتحديات في مواقف أخرى. جرّبي تطبيق تمرين إطالة الزفير وتسمية المشاعر قبل بدء الحوارات الحساسة.";
+          } else {
+            interpretation = "مؤشر على حاجة عالية لدعم تنظيم الانفعالات والحدود النفسية (" + pct + "%).";
+            guidance = "من المفيد البدء بخطوات صغيرة يومية: إبطاء الاستجابة وقت التوتر، تدوين الأفكار التلقائية، وطلب دعم مختص نفسي عند الحاجة.";
+          }
+
+          document.getElementById("quizResultBox").innerHTML =
+            '<div class="result-box">' +
+              '<h4 style="margin-bottom:6px; color:var(--text);">نتيجة المقياس: ' + interpretation + '</h4>' +
+              '<p style="color:var(--muted); margin-bottom:8px;">' + guidance + '</p>' +
+              '<small style="color:var(--muted);">تنويه: هذا المقياس لأغراض التوعية النفسية الذاتية ولا يُعد تشخيصاً سريرياً.</small>' +
+            '</div>';
+        });
+      }
+
+      function renderAssessments() {
+        var box = document.getElementById("assessmentsList");
+        box.innerHTML = SCIENTIFIC_ASSESSMENTS.map(function (a) {
+          var actionBtn = a.is_paid
+            ? '<button class="btn btn-soft btn-sm" type="button" data-sec="subscribe">تفاصيل النسخة المدفوعة / الاشتراك</button>'
+            : '<button class="btn btn-primary btn-sm" type="button" data-quiz="' + a.id + '">ابدئي المقياس الآن</button>';
+          return (
+            '<div class="item-card">' +
+              '<div>' +
+                '<div class="item-top">' +
+                  '<span class="tag ' + (a.is_paid ? 'paid' : 'free') + '">' + (a.is_paid ? 'مدفوع' : 'مجاني') + '</span>' +
+                  '<span style="font-weight:700; color:var(--primary-dark);">' + a.price_label + '</span>' +
+                '</div>' +
+                '<h3>' + a.title + '</h3>' +
+                '<p>' + a.description + '</p>' +
+              '</div>' +
+              '<div>' + actionBtn + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderCourses() {
+        var box = document.getElementById("coursesList");
+        box.innerHTML = SCIENTIFIC_COURSES.map(function (c) {
+          var targetSec = c.is_paid ? "subscribe" : "chat";
+          var btnLabel = c.is_paid ? "الانضمام / طلب تفاصيل الكورس المدفوع" : "ابدئي ومناقشة محاور الكورس المجاني";
+          return (
+            '<div class="item-card">' +
+              '<div>' +
+                '<div class="item-top">' +
+                  '<span class="tag ' + (c.is_paid ? 'paid' : 'free') + '">' + (c.is_paid ? 'كورس مدفوع' : 'كورس مجاني') + '</span>' +
+                  '<span style="font-size:0.88rem; color:var(--muted);">' + c.duration_label + ' • <strong>' + c.price_label + '</strong></span>' +
+                '</div>' +
+                '<h3>' + c.title + '</h3>' +
+                '<p>' + c.description + '</p>' +
+              '</div>' +
+              '<div>' +
+                '<button class="btn ' + (c.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" type="button" data-sec="' + targetSec + '">' + btnLabel + '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
       document.addEventListener("click", function (e) {
+        var quizBtn = e.target.closest("[data-quiz]");
+        if (quizBtn) {
+          e.preventDefault();
+          startInteractiveAssessment(quizBtn.getAttribute("data-quiz"));
+          return;
+        }
         var secEl = e.target.closest("[data-sec]");
         if (secEl) {
           e.preventDefault();
@@ -737,19 +900,58 @@
         }
       });
 
-      function isConfigured() {
-        return (
-          typeof SUPABASE_URL === "string" &&
-          typeof SUPABASE_ANON_KEY === "string" &&
-          SUPABASE_URL.startsWith("https://") &&
-          SUPABASE_ANON_KEY.length > 10
-        );
+      // محادثة علمية تفهم التحيات والأسئلة المختلفة
+      function generateSpecialistReply(rawQuestion) {
+        var q = rawQuestion.trim().toLowerCase();
+        var clean = rawQuestion.trim();
+
+        var isGreeting = /^(مرحبا|مرحباً|اهلا|أهلا|اهلاً|أهلاً|السلام|سلام|هاي|hi|hello|صباح|مساء)/i.test(clean) && clean.length < 35;
+        if (isGreeting) {
+          return "أهلاً بكِ! أنا هنا لمساعدتكِ في فهم العلاقات الزوجية، أنماط التعلق، تنظيم الانفعالات، والحدود النفسية وفق علم النفس وعلم الأعصاب. ما الموضوع أو الموقف الذي يهمكِ اليوم؟";
+        }
+
+        if (clean.indexOf("زوج") !== -1 || clean.indexOf("شريك") !== -1 || clean.indexOf("خلاف") !== -1 || clean.indexOf("تفاهم") !== -1 || clean.indexOf("تعلق") !== -1) {
+          return "في علم النفس العلائقي (مثل العلاج المتمركز حول العاطفة EFT ونظرية التعلق)، غالباً ما يختبئ وراء الخلافات الزوجية شعور أساسي كالخذلان أو الخوف من عدم التقدير أو الحاجة للأمان.\n• خطوة عملية: اختاري وقتاً هادئاً بعيداً عن لحظة التوتر، وتحدثي عن شعوركِ واحتياجكِ بوضوح دون أحكام أو اتهامات.\n• ما الموقف المحدد الذي تودين النظر فيه؟";
+        }
+
+        if (clean.indexOf("حدود") !== -1 || clean.indexOf("رفض") !== -1 || clean.indexOf("إرهاق") !== -1 || clean.indexOf("استنزاف") !== -1 || clean.indexOf("تقدير") !== -1) {
+          return "الحدود النفسية الصحية هي قواعد واضحة تحمي وقتكِ وطاقتكِ واحترامكِ لذاتكِ في التفاعل مع الآخرين، وهي جزء أساسي من الاتزان النفسي في العلاج المعرفي السلوكي (CBT) والقبول والالتزام (ACT).\n• خطوة عملية: حددي سلوكاً واحداً يرهقكِ حالياً، وصيغي عبارة واضحة ومختصرة توضح ما يمكنكِ فعله وما لا يمكنكِ فعله.\n• أين تجدين صعوبة أكبر في وضع حدكِ الآن؟";
+        }
+
+        if (clean.indexOf("قلق") !== -1 || clean.indexOf("توتر") !== -1 || clean.indexOf("عصبي") !== -1 || clean.indexOf("غضب") !== -1 || clean.indexOf("أعصاب") !== -1 || clean.indexOf("دماغ") !== -1) {
+          return "من منظور علم الأعصاب الانفعالي، يرتفع نشاط دوائر الإنذار والتوتر عند الضغط، مما يقلل مؤقتاً من مرونة التفكير التحليلي.\n• خطوة عملية: ابدئي بتهدئة الاستجابة الجسدية عبر إطالة الزفير (شهيق 4 ثوانٍ وزفير 6-7 ثوانٍ)، ثم سمّي الشعور بدقة قبل اتخاذ قرار أو إرسال رسالة.\n• ما الذي يثير التوتر لديكِ في هذه الفترة؟";
+        }
+
+        if (clean.indexOf("تطوير") !== -1 || clean.indexOf("ذات") !== -1 || clean.indexOf("عادات") !== -1 || clean.indexOf("هدف") !== -1 || clean.indexOf("تسويف") !== -1) {
+          return "تشير أبحاث علم النفس السلوكي إلى أن تغيير السلوك يصبح أكثر ثباتاً عندما يرتبط ببيئة واضحة وخطوات صغيرة قابلة للتكرار بدلاً من الاعتماد على الحماس المؤقت.\n• خطوة عملية: اختاري خطوة صغيرة تستغرق 5 إلى 10 دقائق يومياً واربطيها بوقت ثابت، ثم راقبي التزامكِ لسبعة أيام.\n• ما الهدف الذي تسعين لبنائه حالياً؟";
+        }
+
+        return "فهمتُ سؤالكِ حول: «" + clean + "». لكي أقدم لكِ تحليلاً نفسياً وعلمياً دقيقاً ومفيداً، وضّحي لي قليلاً:\n1. هل يتعلق الأمر بعلاقة زوجية أو أسرية أم بتنظيم الذات والانفعالات؟\n2. ما هي النتيجة أو التغيير العملي الذي تتمنين الوصول إليه؟";
       }
 
+      function appendMsg(text, sender) {
+        var wrap = document.getElementById("chatMessages");
+        var div = document.createElement("div");
+        div.className = "msg " + sender;
+        div.textContent = text;
+        wrap.appendChild(div);
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+
+      document.getElementById("chatForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = document.getElementById("chatInput");
+        var text = input.value.trim();
+        if (!text) return;
+        appendMsg(text, "user");
+        input.value = "";
+        setTimeout(function () {
+          appendMsg(generateSpecialistReply(text), "bot");
+        }, 200);
+      });
+
+      // اتصال Supabase
       async function sbFetch(path, options) {
-        if (!isConfigured()) {
-          throw new Error("إعدادات Supabase غير مكتملة.");
-        }
         var opts = options || {};
         var cleanUrl = SUPABASE_URL.replace(/\/+$/, "").replace(/\/rest\/v1\/?$/, "");
         var res = await fetch(cleanUrl + "/rest/v1/" + path, {
@@ -778,117 +980,30 @@
         return (Math.abs(diffDays) % totalCount) + 1;
       }
 
+      function applyDailyToUI(item) {
+        currentDaily = item;
+        document.getElementById("dayBadge").textContent = "محتوى اليوم • اليوم #" + item.day_number;
+        document.getElementById("articleTitle").textContent = item.article_title;
+        document.getElementById("articleBody").textContent = item.article_body;
+        document.getElementById("exerciseTitle").textContent = item.exercise_title;
+        document.getElementById("exerciseBody").textContent = item.exercise_body;
+        document.getElementById("affirmationBody").textContent = item.affirmation_text;
+        document.getElementById("affirmationCardText").textContent = item.affirmation_text;
+      }
+
       async function loadDailyContent() {
+        applyDailyToUI(DEFAULT_DAILY);
         try {
           var rows = await sbFetch("daily_content?order=day_number.asc");
-          if (!rows || !rows.length) return;
-          var dayNum = getAutoDayNumber(rows.length);
-          var item = rows.find(function (r) { return Number(r.day_number) === Number(dayNum); }) || rows[0];
-
-          document.getElementById("dayBadge").textContent = "محتوى اليوم • اليوم #" + item.day_number;
-          document.getElementById("articleTitle").textContent = item.article_title;
-          document.getElementById("articleBody").textContent = item.article_body;
-          document.getElementById("exerciseTitle").textContent = item.exercise_title;
-          document.getElementById("exerciseBody").textContent = item.exercise_body;
-          document.getElementById("affirmationBody").textContent = item.affirmation_text;
-          document.getElementById("affirmationCardText").textContent = item.affirmation_text;
+          if (rows && rows.length) {
+            var dayNum = getAutoDayNumber(rows.length);
+            var item = rows.find(function (r) { return Number(r.day_number) === Number(dayNum); }) || rows[0];
+            applyDailyToUI(item);
+          }
         } catch (e) {
-          console.warn("Daily content fallback:", e.message);
+          console.warn("Daily content using default:", e.message);
         }
       }
-
-      async function loadAssessments() {
-        var box = document.getElementById("assessmentsList");
-        try {
-          var rows = await sbFetch("assessments?order=id.desc");
-          if (!rows || !rows.length) return;
-          box.innerHTML = rows.map(function (a) {
-            return (
-              '<div class="item-card">' +
-                '<div>' +
-                  '<div class="item-top">' +
-                    '<span class="tag ' + (a.is_paid ? 'paid' : 'free') + '">' + (a.is_paid ? 'مدفوع' : 'مجاني') + '</span>' +
-                    '<span style="font-weight:700; color:var(--primary-dark);">' + (a.price_label || (a.is_paid ? 'مدفوع' : 'مجاني')) + '</span>' +
-                  '</div>' +
-                  '<h3>' + a.title + '</h3>' +
-                  '<p>' + a.description + '</p>' +
-                '</div>' +
-                '<div>' +
-                  '<button class="btn ' + (a.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" type="button" data-sec="' + (a.is_paid ? 'subscribe' : 'chat') + '">' +
-                    (a.is_paid ? 'تفاصيل / طلب الوصول المدفوع' : 'ابدئي المقياس المجاني') +
-                  '</button>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join("");
-        } catch (e) {
-          console.warn("Assessments fallback:", e.message);
-        }
-      }
-
-      async function loadCourses() {
-        var box = document.getElementById("coursesList");
-        try {
-          var rows = await sbFetch("courses?order=id.desc");
-          if (!rows || !rows.length) return;
-          box.innerHTML = rows.map(function (c) {
-            return (
-              '<div class="item-card">' +
-                '<div>' +
-                  '<div class="item-top">' +
-                    '<span class="tag ' + (c.is_paid ? 'paid' : 'free') + '">' + (c.is_paid ? 'كورس مدفوع' : 'كورس مجاني') + '</span>' +
-                    '<span style="font-size:0.88rem; color:var(--muted);">' + (c.duration_label || '') + ' • <strong>' + (c.price_label || '') + '</strong></span>' +
-                  '</div>' +
-                  '<h3>' + c.title + '</h3>' +
-                  '<p>' + c.description + '</p>' +
-                '</div>' +
-                '<div>' +
-                  '<button class="btn ' + (c.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" type="button" data-sec="subscribe">' +
-                    (c.is_paid ? 'الانضمام للكورس المدفوع' : 'ابدئي الكورس المجاني') +
-                  '</button>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join("");
-        } catch (e) {
-          console.warn("Courses fallback:", e.message);
-        }
-      }
-
-      function generateSpecialistReply(question) {
-        var q = question.trim();
-        if (q.indexOf("زوج") !== -1 || q.indexOf("علاق") !== -1 || q.indexOf("تفاهم") !== -1 || q.indexOf("خلاف") !== -1) {
-          return "في العلاقات الزوجية، يبدأ التفاهم عندما نفرّق بين الحاجة الشعورية ولوم الطرف الآخر. جرّبي التعبير بصيغة: «أشعر بـ ... عندما يحدث ... وأحتاج إلى ...» في وقت هادئ بعيداً عن لحظات الانفعال الحاد. ما الموقف الذي تودين تفكيكه خطوة بخطوة؟";
-        }
-        if (q.indexOf("أنوث") !== -1 || q.indexOf("حدود") !== -1 || q.indexOf("استقبال") !== -1 || q.indexOf("قيمة") !== -1) {
-          return "الاتزان الأنثوي لا يعني الصمت أو التنازل المستمر عن ذاتكِ، بل يعني الثقة بقيمتكِ ووضع حدود واضحة بهدوء دون قسوة أو اعتذار مفرط. أين تشعرين حالياً أن حدودكِ بحاجة إلى وضوح أكثر؟";
-        }
-        if (q.indexOf("تطوير") !== -1 || q.indexOf("ذات") !== -1 || q.indexOf("عادات") !== -1 || q.indexOf("ثقة") !== -1 || q.indexOf("قلق") !== -1) {
-          return "تطوير الذات المستدام يُبنى بخطوات صغيرة قابلة للتكرار يومياً لا بالاندفاع المؤقت. اختاري عادة واحدة بسيطة لمدة 7 أيام، وراقبي أثرها على طاقتكِ ووضوحكِ. ما الهدف الذي تعملين عليه الآن؟";
-        }
-        return "سؤالكِ مهم ويستحق وقفة هادئة. في ضوء الوعي الذاتي والعلاقات وتطوير الذات، أنصحكِ بتحديد الفكرة أو الشعور الأساسي الذي يضغط عليكِ الآن، ثم تحديد خطوة عملية واحدة صغيرة يمكنكِ تنفيذها اليوم. احكي لي تفاصيل أكثر لأعطيكِ توجّهاً أدق.";
-      }
-
-      function appendMsg(text, sender) {
-        var wrap = document.getElementById("chatMessages");
-        var div = document.createElement("div");
-        div.className = "msg " + sender;
-        div.textContent = text;
-        wrap.appendChild(div);
-        wrap.scrollTop = wrap.scrollHeight;
-      }
-
-      document.getElementById("chatForm").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var input = document.getElementById("chatInput");
-        var text = input.value.trim();
-        if (!text) return;
-        appendMsg(text, "user");
-        input.value = "";
-        setTimeout(function () {
-          appendMsg(generateSpecialistReply(text), "bot");
-        }, 250);
-      });
 
       async function processSubscribe(email, statusEl, inputEl) {
         statusEl.className = "status-msg";
@@ -898,7 +1013,7 @@
             method: "POST",
             body: JSON.stringify({ email: email })
           });
-          statusEl.textContent = "تم تسجيل اشتراككِ بنجاح، أهلاً بكِ في Feminine Mind.";
+          statusEl.textContent = "تم تسجيل اشتراككِ بنجاح.";
           if (inputEl) inputEl.value = "";
           if (sessionStorage.getItem("fm_admin") === "1") loadAdminLists();
         } catch (err) {
@@ -996,7 +1111,6 @@
           await sbFetch("assessments", { method: "POST", body: JSON.stringify(payload) });
           status.textContent = "تمت إضافة المقياس بنجاح.";
           e.target.reset();
-          loadAssessments();
           loadAdminLists();
         } catch (err) {
           status.className = "status-msg err";
@@ -1021,7 +1135,6 @@
           await sbFetch("courses", { method: "POST", body: JSON.stringify(payload) });
           status.textContent = "تمت إضافة الكورس بنجاح.";
           e.target.reset();
-          loadCourses();
           loadAdminLists();
         } catch (err) {
           status.className = "status-msg err";
@@ -1072,10 +1185,10 @@
         }
       }
 
+      renderAssessments();
+      renderCourses();
       renderAdminState();
       loadDailyContent();
-      loadAssessments();
-      loadCourses();
     })();
   </script>
 </body>
