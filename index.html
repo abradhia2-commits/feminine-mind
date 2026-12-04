@@ -31,6 +31,8 @@
       color: var(--text);
       line-height: 1.8;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
@@ -95,7 +97,7 @@
     .nav-btn.admin-pill { background: var(--text); color: #fff; }
     .nav-btn.admin-pill.active, .nav-btn.admin-pill:hover { background: var(--primary-dark); color: #fff; }
 
-    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 70px; }
+    main { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 28px 20px 70px; }
 
     .section { display: none; animation: fadeIn 0.22s ease; }
     .section.active { display: block; }
@@ -135,6 +137,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s ease;
+      text-decoration: none;
     }
 
     .btn-primary { background: var(--primary); color: #fff; }
@@ -175,7 +178,7 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
 
     .card h2, .card h3, .item-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
-    .card p, .item-card p { color: var(--muted); font-size: 0.96rem; }
+    .card p, .item-card p { color: var(--muted); font-size: 0.96rem; white-space: pre-line; }
 
     .read-link {
       margin-top: 12px;
@@ -212,6 +215,14 @@
     .inline-form input { flex: 1; min-width: 210px; }
 
     .chat-box { padding: 22px; }
+    .chat-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .chat-messages {
       max-height: 430px;
       overflow-y: auto;
@@ -236,7 +247,6 @@
 
     .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Modal للقراءة الكاملة والاختبارات التفاعلية */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -326,11 +336,37 @@
 
     footer {
       text-align: center;
-      padding: 24px 16px;
+      padding: 26px 18px;
       color: var(--muted);
       font-size: 0.9rem;
       border-top: 1px solid var(--border);
       background: var(--surface);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .social-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .social-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     @media (max-width: 820px) {
@@ -417,13 +453,16 @@
     <!-- 2. قسم المحادثة النفسية والعلمية -->
     <section id="chat" class="section">
       <div class="chat-box">
-        <span class="tag">حوار نفسي وعلمي متخصص</span>
-        <h2>محادثة في العلاقات الزوجية، علم النفس، وتطوير الذات</h2>
-        <p style="color: var(--muted); font-size: 0.95rem;">اسألي عن التواصل الزوجي، التعلق، الحدود النفسية، أو تنظيم الانفعالات وفق علم الأعصاب ومدارس علم النفس.</p>
-
-        <div id="chatMessages" class="chat-messages">
-          <div class="msg bot">أهلاً بكِ في مساحة Feminine Mind. يسعدني التحدث معكِ في العلاقات الزوجية، أنماط التعلق، تنظيم الانفعالات، والحدود النفسية بأساس من علم النفس وعلم الأعصاب. بماذا تحبين أن نبدأ؟</div>
+        <div class="chat-header-row">
+          <div>
+            <span class="tag">حوار نفسي وعلمي متخصص</span>
+            <h2>محادثة في العلاقات الزوجية، علم النفس، وتطوير الذات</h2>
+            <p style="color: var(--muted); font-size: 0.95rem;">اسألي عن التواصل الزوجي، التعلق، الحدود النفسية، أو تنظيم الانفعالات وفق علم الأعصاب ومدارس علم النفس.</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="newChatBtn">+ محادثة جديدة</button>
         </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
 
         <form class="chat-input-row" id="chatForm">
           <input type="text" id="chatInput" placeholder="اكتبي تحية أو سؤالكِ هنا..." required />
@@ -447,7 +486,7 @@
       <div style="margin-bottom: 18px;">
         <span class="tag">برامج تعليمية مبنية على الأدلة</span>
         <h2>الكورسات (المجانية والمدفوعة)</h2>
-        <p style="color: var(--muted);">مسارات تعليمية منظمة في علم النفس العلائقي وتنظيم الذات.</p>
+        <p style="color: var(--muted);">مسارات تعليمية منظمة في علم النفس العلائقي وتنظيم الذات (بما في ذلك الدورات المجانية المتاحة على قناة تيليغرام).</p>
       </div>
       <div id="coursesList" class="grid-2"></div>
     </section>
@@ -506,7 +545,7 @@
         </div>
 
         <div id="tabDaily" class="card">
-          <h3>إضافة أو تحديث يوم جديد (مقال + تمرين + توكيد)</h3>
+          <h3>إضافة أو تحديث يوم جديد (نص منسق بالفقرات والأسطر)</h3>
           <form id="dailyForm">
             <div class="form-grid">
               <div class="field">
@@ -520,7 +559,7 @@
             </div>
             <div class="field">
               <label>نص المقال اليومي</label>
-              <textarea id="dArtBody" rows="3" required></textarea>
+              <textarea id="dArtBody" rows="4" required></textarea>
             </div>
             <div class="form-grid">
               <div class="field">
@@ -533,8 +572,8 @@
               </div>
             </div>
             <div class="field">
-              <label>شرح التمرين اليومي</label>
-              <textarea id="dExBody" rows="2" required></textarea>
+              <label>شرح وخطوات التمرين اليومي</label>
+              <textarea id="dExBody" rows="3" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary">حفظ المحتوى اليومي</button>
           </form>
@@ -577,7 +616,7 @@
         </div>
 
         <div id="tabCourses" class="card" style="display: none;">
-          <h3>إضافة كورس (مجاني أو مدفوع)</h3>
+          <h3>إضافة كورس (مجاني أو مدفوع — يمكن وضع رابط قناة تيليغرام هنا)</h3>
           <form id="courseForm">
             <div class="form-grid">
               <div class="field">
@@ -592,7 +631,7 @@
                 </select>
               </div>
               <div class="field">
-                <label>وسم السعر</label>
+                <label>وسم السعر أو المنصة (مثال: مجاني على تيليغرام)</label>
                 <input type="text" id="cPrice" value="مجاني" required />
               </div>
               <div class="field">
@@ -601,8 +640,8 @@
               </div>
             </div>
             <div class="field">
-              <label>رابط التسجيل أو الوصول</label>
-              <input type="text" id="cUrl" placeholder="https://..." />
+              <label>رابط الكورس (مثل رابط تيليغرام أو صفحة التسجيل)</label>
+              <input type="text" id="cUrl" placeholder="https://t.me/..." />
             </div>
             <div class="field">
               <label>وصف الكورس</label>
@@ -622,7 +661,6 @@
     </section>
   </main>
 
-  <!-- نافذة القراءة الكاملة والمقاييس التفاعلية -->
   <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -637,7 +675,8 @@
   </div>
 
   <footer>
-    Feminine Mind — محتوى مبني على علم النفس وعلم الأعصاب
+    <div class="social-links" id="socialLinksBar"></div>
+    <div>Feminine Mind — محتوى مبني على علم النفس وعلم الأعصاب</div>
   </footer>
 
   <script>
@@ -650,10 +689,36 @@
         pass: "Feminine@2026"
       };
 
+      // ضعي روابط حساباتك الفعلية هنا (اتركي # مؤقتاً لأي منصة لم تضفي رابطها بعد)
+      const SOCIAL_LINKS = {
+        telegram: "#",
+        facebook: "#",
+        instagram: "#",
+        blogger: "#",
+        pinterest: "#"
+      };
+
+      function renderSocialLinks() {
+        var bar = document.getElementById("socialLinksBar");
+        var items = [
+          { key: "telegram", label: "تيليغرام" },
+          { key: "facebook", label: "فيسبوك" },
+          { key: "instagram", label: "إنستغرام" },
+          { key: "blogger", label: "مدونة بلوجر" },
+          { key: "pinterest", label: "بنترست" }
+        ];
+        bar.innerHTML = items.map(function (it) {
+          var url = SOCIAL_LINKS[it.key] || "#";
+          var isExternal = url.startsWith("http");
+          var attrs = isExternal ? 'href="' + url + '" target="_blank" rel="noopener noreferrer"' : 'href="#subscribe"';
+          return '<a class="social-chip" ' + attrs + '>' + it.label + '</a>';
+        }).join("");
+      }
+
       const DEFAULT_DAILY = {
         day_number: 1,
         article_title: "تنظيم الاستجابة الانفعالية بين اللوزة الدماغية والقشرة الجبهية",
-        article_body: "عند التعرض لتوتر أو خلاف في علاقة، تنشط الاستجابة السريعة في الدماغ وتزيد من حدة الانفعال الدفاعي. وفق علم الأعصاب الانفعالي والعلاج المعرفي السلوكي (CBT)، فإن التمهل لبضع دقائق يتيح للقشرة الجبهية الأمامية استعادة دورها في التقييم الواقعي للأفكار، مما يقلل من ردود الفعل الاندفاعية ويساعد على الحوار الواعي دون اتهامات متبادلة.",
+        article_body: "عند التعرض لضغط أو خلاف في علاقة، تنشط الاستجابة السريعة في الدماغ وتزيد من حدة الانفعال الدفاعي. وفق علم الأعصاب الانفعالي والعلاج المعرفي السلوكي (CBT)، فإن التمهل لبضع دقائق يتيح للقشرة الجبهية الأمامية استعادة دورها في التقييم الواقعي للأفكار، مما يقلل من ردود الفعل الاندفاعية ويساعد على الحوار الواعي دون اتهامات متبادلة.",
         exercise_title: "تمرين تنظيم الجهاز العصبي عبر إطالة الزفير والتسمية الشعورية",
         exercise_body: "1. اجلسي في وضع مريح وثبتي قدميكِ على الأرض.\n2. خذي شهيقاً هادئاً من الأنف لمدة 4 ثوانٍ، ثم أخرجي الزفير ببطء ولمدة 6 إلى 8 ثوانٍ لمدة دقيقتين (يساعد إطالة الزفير على تنشيط التهدئة الفسيولوجية عبر العصب المبهم).\n3. سمّي الشعور بدقة مثل: «أشعر بقلق» أو «أشعر بإحباط»—تشير أبحاث التصوير العصبي إلى أن تسمية الانفعال تخفف من حدة نشاط اللوزة الدماغية.",
         affirmation_text: "أستطيع التمهل وتقييم الموقف بواقعية، فمشاعري إشارات مفيدة وليست أوامر حتمية."
@@ -701,19 +766,19 @@
       const SCIENTIFIC_COURSES = [
         {
           title: "أساسيات تنظيم الانفعالات في العلاقات (CBT & EFT)",
-          description: "دورة مجانية تشرح دور الجهاز العصبي في ردود الفعل العاطفية وكيفية بناء حوار آمن يركز على الاحتياجات العاطفية.",
+          description: "دورة مجانية تشرح دور الجهاز العصبي في ردود الفعل العاطفية وكيفية بناء حوار آمن يركز على الاحتياجات العاطفية (متاحة ضمن سلسلة الدورات المجانية على تيليغرام والموقع).",
           is_paid: false,
-          price_label: "مجاني",
+          price_label: "مجاني • قناة تيليغرام",
           duration_label: "4 وحدات علمية",
-          enroll_url: "#chat"
+          enroll_url: SOCIAL_LINKS.telegram || "#chat"
         },
         {
           title: "الحدود النفسية والاتزان المعرفي للمرأة",
           description: "دورة مجانية تركز على فهم الحدود الصحية، تقليل الإرهاق الذهني، وتطبيق تقنيات القبول والالتزام (ACT) في الحياة اليومية.",
           is_paid: false,
-          price_label: "مجاني",
+          price_label: "مجاني • قناة تيليغرام",
           duration_label: "3 وحدات عملية",
-          enroll_url: "#chat"
+          enroll_url: SOCIAL_LINKS.telegram || "#chat"
         },
         {
           title: "برنامج Feminine Mind المعمّق للعلاقات والوعي الذاتي",
@@ -860,8 +925,10 @@
       function renderCourses() {
         var box = document.getElementById("coursesList");
         box.innerHTML = SCIENTIFIC_COURSES.map(function (c) {
-          var targetSec = c.is_paid ? "subscribe" : "chat";
-          var btnLabel = c.is_paid ? "الانضمام / طلب تفاصيل الكورس المدفوع" : "ابدئي ومناقشة محاور الكورس المجاني";
+          var hasExternalUrl = c.enroll_url && c.enroll_url.startsWith("http");
+          var btnHtml = hasExternalUrl
+            ? '<a class="btn ' + (c.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" href="' + c.enroll_url + '" target="_blank" rel="noopener noreferrer">فتح الكورس على تيليغرام</a>'
+            : '<button class="btn ' + (c.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" type="button" data-sec="' + (c.is_paid ? "subscribe" : "chat") + '">' + (c.is_paid ? "الانضمام / طلب تفاصيل الكورس المدفوع" : "مناقشة محاور الكورس المجاني") + '</button>';
           return (
             '<div class="item-card">' +
               '<div>' +
@@ -872,9 +939,7 @@
                 '<h3>' + c.title + '</h3>' +
                 '<p>' + c.description + '</p>' +
               '</div>' +
-              '<div>' +
-                '<button class="btn ' + (c.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" type="button" data-sec="' + targetSec + '">' + btnLabel + '</button>' +
-              '</div>' +
+              '<div>' + btnHtml + '</div>' +
             '</div>'
           );
         }).join("");
@@ -900,9 +965,19 @@
         }
       });
 
-      // محادثة علمية تفهم التحيات والأسئلة المختلفة
+      // المحادثة العلمية + زر محادثة جديدة
+      var WELCOME_MSG = "أهلاً بكِ في مساحة Feminine Mind. يسعدني التحدث معكِ في العلاقات الزوجية، أنماط التعلق، تنظيم الانفعالات، والحدود النفسية بأساس من علم النفس وعلم الأعصاب. بماذا تحبين أن نبدأ؟";
+
+      function resetChat() {
+        var wrap = document.getElementById("chatMessages");
+        wrap.innerHTML = "";
+        appendMsg(WELCOME_MSG, "bot");
+        document.getElementById("chatInput").value = "";
+      }
+
+      document.getElementById("newChatBtn").addEventListener("click", resetChat);
+
       function generateSpecialistReply(rawQuestion) {
-        var q = rawQuestion.trim().toLowerCase();
         var clean = rawQuestion.trim();
 
         var isGreeting = /^(مرحبا|مرحباً|اهلا|أهلا|اهلاً|أهلاً|السلام|سلام|هاي|hi|hello|صباح|مساء)/i.test(clean) && clean.length < 35;
@@ -950,7 +1025,6 @@
         }, 200);
       });
 
-      // اتصال Supabase
       async function sbFetch(path, options) {
         var opts = options || {};
         var cleanUrl = SUPABASE_URL.replace(/\/+$/, "").replace(/\/rest\/v1\/?$/, "");
@@ -1185,6 +1259,8 @@
         }
       }
 
+      renderSocialLinks();
+      resetChat();
       renderAssessments();
       renderCourses();
       renderAdminState();
