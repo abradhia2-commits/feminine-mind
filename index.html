@@ -35,12 +35,11 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* Header & Navigation */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(253, 248, 246, 0.92);
+      background: rgba(253, 248, 246, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -110,7 +109,6 @@
       color: #fff;
     }
 
-    /* Main Container */
     main {
       max-width: 1180px;
       margin: 0 auto;
@@ -125,7 +123,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, #fff 0%, #f9efe9 100%);
       border: 1px solid var(--border);
@@ -165,8 +162,7 @@
       transition: 0.2s ease;
     }
 
-Me_rita:
-.btn-primary {
+    .btn-primary {
       background: var(--primary);
       color: #fff;
     }
@@ -202,7 +198,6 @@ Me_rita:
     .tag.paid { background: #fff0e6; color: #9c4a1a; }
     .tag.free { background: #e8f6ef; color: var(--success); }
 
-    /* Daily Grid */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -232,7 +227,6 @@ Me_rita:
 
     .card p { color: var(--muted); font-size: 0.97rem; }
 
-    /* Newsletter Strip */
     .newsletter-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -273,7 +267,6 @@ Me_rita:
 
     .inline-form input { flex: 1; min-width: 210px; }
 
-    /* Chat */
     .chat-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -315,7 +308,6 @@ Me_rita:
 
     .chat-input-row { display: flex; gap: 10px; }
 
-    /* Catalog items */
     .item-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -330,14 +322,12 @@ Me_rita:
 
     .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* Admin */
     .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; }
 
-Me_rita:
-.status-msg {
+    .status-msg {
       margin-top: 10px;
       font-size: 0.92rem;
       font-weight: 700;
@@ -380,23 +370,22 @@ Me_rita:
 <body>
   <header>
     <div class="nav-wrap">
-      <div class="brand" onclick="showSection('home')">
+      <div class="brand" data-sec="home">
         <span class="brand-dot"></span>
         <span>Feminine Mind</span>
       </div>
       <nav>
-        <button class="nav-btn active" data-sec="home" onclick="showSection('home')">الرئيسية</button>
-        <button class="nav-btn" data-sec="chat" onclick="showSection('chat')">المحادثة</button>
-        <button class="nav-btn" data-sec="assessments" onclick="showSection('assessments')">الاختبارات والمقاييس</button>
-        <button class="nav-btn" data-sec="courses" onclick="showSection('courses')">الكورسات</button>
-        <button class="nav-btn" data-sec="subscribe" onclick="showSection('subscribe')">الاشتراك بالبريد</button>
-        <button class="nav-btn admin-pill" data-sec="admin" onclick="showSection('admin')">لوحة الإدارة</button>
+        <button class="nav-btn active" type="button" data-sec="home">الرئيسية</button>
+        <button class="nav-btn" type="button" data-sec="chat">المحادثة</button>
+        <button class="nav-btn" type="button" data-sec="assessments">الاختبارات والمقاييس</button>
+        <button class="nav-btn" type="button" data-sec="courses">الكورسات</button>
+        <button class="nav-btn" type="button" data-sec="subscribe">الاشتراك بالبريد</button>
+        <button class="nav-btn admin-pill" type="button" data-sec="admin">لوحة الإدارة</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 1. الصفحة الرئيسية: محتوى يومي متجدد تلقائياً -->
     <section id="home" class="section active">
       <div class="hero">
         <div>
@@ -404,34 +393,34 @@ Me_rita:
           <h1>مساحتكِ للوعي الذاتي، الاتزان الأنثوي، والعلاقات الواعية</h1>
           <p>مقالات يومية، تمارين عملية، وتوكيدات متجددة تلقائياً كل يوم لتدعم حضوركِ وهدوءكِ النفسي.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="showSection('chat')">ابدئي محادثة الآن</button>
-            <button class="btn btn-soft" onclick="showSection('assessments')">استكشفي المقاييس</button>
+            <button class="btn btn-primary" type="button" data-sec="chat">ابدئي محادثة الآن</button>
+            <button class="btn btn-soft" type="button" data-sec="assessments">استكشفي المقاييس</button>
           </div>
         </div>
         <div class="hero-card">
           <span class="tag">توكيد اليوم</span>
           <h3 id="affirmationTitle">همسة اليوم</h3>
-          <p id="affirmationBody">جاري تحميل توكيد اليوم...</p>
+          <p id="affirmationBody">أختار السكينة والوضوح في خطواتي، وأحترم حدودي ومشاعري بكل لطف.</p>
         </div>
       </div>
 
       <div class="grid-3">
         <article class="card">
           <span class="tag">مقال يومي</span>
-          <h2 id="articleTitle">جاري تحميل المقال...</h2>
-          <p id="articleBody">يتم الآن جلب مقال اليوم من قاعدة البيانات.</p>
+          <h2 id="articleTitle">الهدوء الداخلي والوعي العاطفي</h2>
+          <p id="articleBody">الوعي الأنثوي يبدأ بالإنصات لصوتك الداخلي قبل التفاعل مع ضجيج العالم من حولك. عندما تمنحين مشاعرك مساحة للفهم دون أحكام، تستعيدين اتزانك في علاقاتك وقراراتك اليومية.</p>
         </article>
 
         <article class="card">
           <span class="tag">تمرين يومي</span>
-          <h2 id="exerciseTitle">جاري تحميل التمرين...</h2>
-          <p id="exerciseBody">يتم الآن جلب تمرين اليوم من قاعدة البيانات.</p>
+          <h2 id="exerciseTitle">تمرين التنفس والعودة للذات</h2>
+          <p id="exerciseBody">اجلسي في مكان هادئ لـ 5 دقائق، ضعي يدك على قلبك، خذي شهيقاً عميقاً لـ 4 ثوانٍ، احبسيه لـ 4 ثوانٍ، وازفري ببطء لـ 6 ثوانٍ، ثم اسألي نفسك: ما الذي أحتاجه الآن لأشعر بالأمان؟</p>
         </article>
 
         <article class="card">
           <span class="tag">توكيد يومي</span>
           <h2>رسالة التوازن اليومية</h2>
-          <p id="affirmationCardText">جاري تحميل التوكيد...</p>
+          <p id="affirmationCardText">أختار السكينة والوضوح في خطواتي، وأحترم حدودي ومشاعري بكل لطف.</p>
         </article>
       </div>
 
@@ -440,7 +429,7 @@ Me_rita:
           <h3>اشتركي ليصلكِ جديد المقالات والمقاييس والكورسات</h3>
           <p>انضمي إلى قائمة البريد الإلكتروني بكل سهولة.</p>
         </div>
-        <form class="inline-form" onsubmit="handleSubscribe(event, 'homeSubStatus')">
+        <form class="inline-form" id="homeSubForm">
           <input type="email" id="homeSubEmail" placeholder="أدخلي بريدكِ الإلكتروني" required />
           <button type="submit" class="btn btn-primary">اشتراك</button>
         </form>
@@ -448,8 +437,6 @@ Me_rita:
       </div>
     </section>
 
-Me_rita:
-<!-- 2. قسم المحادثة المتخصصة -->
     <section id="chat" class="section">
       <div class="chat-box">
         <span class="tag">مساحة حوار متخصصة</span>
@@ -460,14 +447,13 @@ Me_rita:
           <div class="msg bot">أهلاً بكِ في مساحة Feminine Mind للحوار. بأي موضوع تحبين أن نبدأ اليوم؟ يمكنكِ سؤالي عن العلاقات الزوجية، الأنوثة والحدود، أو تطوير الذات.</div>
         </div>
 
-        <form class="chat-input-row" onsubmit="handleChatSubmit(event)">
+        <form class="chat-input-row" id="chatForm">
           <input type="text" id="chatInput" placeholder="اكتبي سؤالكِ هنا..." required />
           <button type="submit" class="btn btn-primary">إرسال</button>
         </form>
       </div>
     </section>
 
-    <!-- 3. الاختبارات والمقاييس (مجانية ومدفوعة) -->
     <section id="assessments" class="section">
       <div style="margin-bottom: 18px;">
         <span class="tag">تقييمات ووعي ذاتي</span>
@@ -475,11 +461,35 @@ Me_rita:
         <p style="color: var(--muted);">اختاري المقياس المناسب لمرحلتكِ الحالية.</p>
       </div>
       <div id="assessmentsList" class="grid-2">
-        <div class="card"><p>جاري تحميل الاختبارات والمقاييس...</p></div>
+        <div class="item-card">
+          <div>
+            <div class="item-top">
+              <span class="tag free">مجاني</span>
+              <span style="font-weight:700; color:var(--primary-dark);">مجاني</span>
+            </div>
+            <h3>مقياس الوعي العاطفي السريع</h3>
+            <p>اختبار مجاني مختصر يساعدك على قراءة استجاباتك الشعورية في المواقف اليومية.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-sm" type="button" data-sec="chat">ابدئي المقياس المجاني</button>
+          </div>
+        </div>
+        <div class="item-card">
+          <div>
+            <div class="item-top">
+              <span class="tag paid">مدفوع</span>
+              <span style="font-weight:700; color:var(--primary-dark);">مدفوع</span>
+            </div>
+            <h3>تحليل أنماط التعلق في العلاقات الزوجية</h3>
+            <p>مقياس تفصيلي متكامل يكشف ديناميكية التعلق وأسلوب التواصل العاطفي.</p>
+          </div>
+          <div>
+            <button class="btn btn-soft btn-sm" type="button" data-sec="subscribe">تفاصيل / طلب الوصول المدفوع</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 4. الكورسات (مجانية ومدفوعة) -->
     <section id="courses" class="section">
       <div style="margin-bottom: 18px;">
         <span class="tag">برامج تعليمية</span>
@@ -487,17 +497,41 @@ Me_rita:
         <p style="color: var(--muted);">مسارات تدريبية منظمة لدعم وعيكِ وتطوركِ المستمر.</p>
       </div>
       <div id="coursesList" class="grid-2">
-        <div class="card"><p>جاري تحميل الكورسات...</p></div>
+        <div class="item-card">
+          <div>
+            <div class="item-top">
+              <span class="tag free">كورس مجاني</span>
+              <span style="font-size:0.88rem; color:var(--muted);">4 وحدات • <strong>مجاني</strong></span>
+            </div>
+            <h3>مدخل إلى السكينة والوعي الذاتي</h3>
+            <p>دورة مجانية تأسيسية لتنظيم الأفكار وبناء عادات يومية متزنة.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-sm" type="button" data-sec="subscribe">ابدئي الكورس المجاني</button>
+          </div>
+        </div>
+        <div class="item-card">
+          <div>
+            <div class="item-top">
+              <span class="tag paid">كورس مدفوع</span>
+              <span style="font-size:0.88rem; color:var(--muted);">برنامج شامل • <strong>مدفوع</strong></span>
+            </div>
+            <h3>برنامج Feminine Mind للاتزان والعلاقات</h3>
+            <p>مسار متكامل لتطوير الوعي الأنثوي، بناء الحدود الصحية، وتعميق الفهم الزوجي.</p>
+          </div>
+          <div>
+            <button class="btn btn-soft btn-sm" type="button" data-sec="subscribe">الانضمام للكورس المدفوع</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 5. الاشتراك بالبريد الإلكتروني -->
     <section id="subscribe" class="section">
       <div class="card" style="max-width: 620px; margin: 0 auto;">
         <span class="tag">النشرة والعضوية البريدية</span>
         <h2>الاشتراك بالموقع عبر البريد الإلكتروني</h2>
         <p style="margin-bottom: 16px;">سجّلي بريدكِ الإلكتروني لتصلكِ الرسائل الجديدة والتحديثات والدورات المتاحة.</p>
-        <form onsubmit="handleSubscribe(event, 'pageSubStatus')">
+        <form id="pageSubForm">
           <div class="field">
             <label for="pageSubEmail">البريد الإلكتروني</label>
             <input type="email" id="pageSubEmail" placeholder="name@example.com" required />
@@ -508,16 +542,15 @@ Me_rita:
       </div>
     </section>
 
-    <!-- 6. لوحة التحكم والإدارة (Admin) -->
     <section id="admin" class="section">
       <div id="adminLockBox" class="card" style="max-width: 480px; margin: 0 auto;">
         <span class="tag">إدارة الحساب والمحتوى</span>
         <h2>دخول لوحة التحكم (Admin)</h2>
         <p style="margin-bottom: 14px;">أدخلي بريدكِ وكلمة مرور الإدارة للتحكم بالمحتوى اليومي، المقاييس، الكورسات، والمشتركات.</p>
-        <form onsubmit="handleAdminLogin(event)">
+        <form id="adminLoginForm">
           <div class="field">
             <label for="adminEmail">بريد الإدارة</label>
-            <input type="email" id="adminEmail" placeholder="admin@example.com" required />
+            <input type="email" id="adminEmail" placeholder="admin@femininemind.local" required />
           </div>
           <div class="field">
             <label for="adminPass">كلمة المرور</label>
@@ -530,26 +563,23 @@ Me_rita:
 
       <div id="adminPanel" style="display: none;">
         <div class="card" style="margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-
-Me_rita:
-<div>
+          <div>
             <span class="tag">حساب الإدارة مفعل</span>
             <h2>لوحة التحكم والإدارة - Feminine Mind</h2>
           </div>
-          <button class="btn btn-soft btn-sm" onclick="handleAdminLogout()">تسجيل الخروج</button>
+          <button class="btn btn-soft btn-sm" id="adminLogoutBtn" type="button">تسجيل الخروج</button>
         </div>
 
         <div class="admin-tabs">
-          <button class="btn btn-primary btn-sm" onclick="showAdminTab('tabDaily')">المحتوى اليومي</button>
-          <button class="btn btn-soft btn-sm" onclick="showAdminTab('tabAssessments')">الاختبارات والمقاييس</button>
-          <button class="btn btn-soft btn-sm" onclick="showAdminTab('tabCourses')">الكورسات</button>
-          <button class="btn btn-soft btn-sm" onclick="showAdminTab('tabSubscribers')">المشتركات بالبريد</button>
+          <button class="btn btn-primary btn-sm" type="button" data-admintab="tabDaily">المحتوى اليومي</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabAssessments">الاختبارات والمقاييس</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabCourses">الكورسات</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabSubscribers">المشتركات بالبريد</button>
         </div>
 
-        <!-- تبويب المحتوى اليومي -->
         <div id="tabDaily" class="card">
           <h3>إضافة أو تحديث يوم جديد (مقال + تمرين + توكيد)</h3>
-          <form onsubmit="saveDailyContent(event)">
+          <form id="dailyForm">
             <div class="form-grid">
               <div class="field">
                 <label>رقم اليوم (مثال: 1، 2، 3...)</label>
@@ -584,10 +614,9 @@ Me_rita:
           <div id="dailyListPreview" class="list-preview"></div>
         </div>
 
-        <!-- تبويب الاختبارات -->
         <div id="tabAssessments" class="card" style="display: none;">
           <h3>إضافة اختبار أو مقياس (مجاني أو مدفوع)</h3>
-          <form onsubmit="saveAssessment(event)">
+          <form id="assessmentForm">
             <div class="form-grid">
               <div class="field">
                 <label>اسم الاختبار / المقياس</label>
@@ -619,12 +648,9 @@ Me_rita:
           <div id="assessListPreview" class="list-preview"></div>
         </div>
 
-        <!-- تبويب الكورسات -->
-
-Me_rita:
-<div id="tabCourses" class="card" style="display: none;">
+        <div id="tabCourses" class="card" style="display: none;">
           <h3>إضافة كورس (مجاني أو مدفوع)</h3>
-          <form onsubmit="saveCourse(event)">
+          <form id="courseForm">
             <div class="form-grid">
               <div class="field">
                 <label>اسم الكورس</label>
@@ -660,7 +686,6 @@ Me_rita:
           <div id="courseListPreview" class="list-preview"></div>
         </div>
 
-        <!-- تبويب المشتركات -->
         <div id="tabSubscribers" class="card" style="display: none;">
           <h3>قائمة المشتركات بالبريد الإلكتروني</h3>
           <div id="subscribersPreview" class="list-preview">جاري التحميل...</div>
@@ -674,356 +699,384 @@ Me_rita:
   </footer>
 
   <script>
-    // ضعي هنا رابط مشروعك ومفتاح النشر العام من Supabase
-    const SUPABASE_URL = "https://jwtlwbyirepdnffuwauk.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_k43Pje-FaV94cpUaCDE5vQ_mrm4ei93";
+    (function () {
+      const SUPABASE_URL = "https://zudfqjmvfipzffquexkq.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_k43Pje-FaV94cpUaCDE5vQ_mrm4ei93";
 
-    // بيانات دخول الإدارة (يمكنكِ تغيير البريد وكلمة المرور هنا أو إدارتها لاحقاً)
-    const ADMIN_CREDENTIALS = {
-      email: "admin@femininemind.local",
-      pass: "Feminine@2026"
-    };
+      const ADMIN_CREDENTIALS = {
+        email: "admin@femininemind.local",
+        pass: "Feminine@2026"
+      };
 
-    const headers = {
-      "apikey": SUPABASE_ANON_KEY,
-      "Authorization": Bearer ${SUPABASE_ANON_KEY},
-      "Content-Type": "application/json",
-      "Prefer": "return=representation"
-    };
-
-    function isConfigured() {
-      return SUPABASE_URL.startsWith("http") && !SUPABASE_URL.includes("PUT_YOUR_") && !SUPABASE_ANON_KEY.includes("PUT_YOUR_");
-    }
-
-    async function sbFetch(path, options = {}) {
-      if (!isConfigured()) throw new Error("يرجى ضبط SUPABASE_URL و SUPABASE_ANON_KEY في الكود.");
-      const res = await fetch(${SUPABASE_URL}/rest/v1/${path}, {
-        ...options,
-        headers: { ...headers, ...(options.headers || {}) }
-      });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(errText || "تعذر الاتصال بقاعدة البيانات");
-      }
-      const text = await res.text();
-      return text ? JSON.parse(text) : null;
-    }
-
-    function showSection(secId) {
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(secId)?.classList.add("active");
-      document.querySelector(.nav-btn[data-sec="${secId}"])?.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // حساب رقم اليوم المتجدد تلقائياً
-    function getAutoDayNumber(totalCount) {
-      if (!totalCount || totalCount < 1) return 1;
-      const start = new Date("2026-01-01T00:00:00Z");
-      const now = new Date();
-      const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
-      return (Math.abs(diffDays) % totalCount) + 1;
-    }
-
-Me_rita:
-async function loadDailyContent() {
-      try {
-        const rows = await sbFetch("daily_content?order=day_number.asc");
-        if (!rows || !rows.length) {
-          document.getElementById("articleTitle").textContent = "لا يوجد محتوى يومي مضاف بعد";
-          document.getElementById("articleBody").textContent = "يمكنكِ إضافة مقال وتمرين وتوكيد اليوم من لوحة الإدارة.";
-          return;
-        }
-        const dayNum = getAutoDayNumber(rows.length);
-        const item = rows.find(r => Number(r.day_number) === Number(dayNum)) || rows[0];
-
-        document.getElementById("dayBadge").textContent = محتوى اليوم • اليوم #${item.day_number};
-        document.getElementById("articleTitle").textContent = item.article_title;
-        document.getElementById("articleBody").textContent = item.article_body;
-        document.getElementById("exerciseTitle").textContent = item.exercise_title;
-        document.getElementById("exerciseBody").textContent = item.exercise_body;
-        document.getElementById("affirmationBody").textContent = item.affirmation_text;
-        document.getElementById("affirmationCardText").textContent = item.affirmation_text;
-      } catch (e) {
-        document.getElementById("articleTitle").textContent = "تنبيه الإعداد";
-        document.getElementById("articleBody").textContent = e.message;
-      }
-    }
-
-    async function loadAssessments() {
-      const box = document.getElementById("assessmentsList");
-      try {
-        const rows = await sbFetch("assessments?order=id.desc");
-        if (!rows || !rows.length) {
-          box.innerHTML = <div class="card"><p>لا توجد اختبارات أو مقاييس حالياً.</p></div>;
-          return;
-        }
-        box.innerHTML = rows.map(a => 
-          <div class="item-card">
-            <div>
-              <div class="item-top">
-                <span class="tag ${a.is_paid ? 'paid' : 'free'}">${a.is_paid ? 'مدفوع' : 'مجاني'}</span>
-                <span style="font-weight:700; color:var(--primary-dark);">${a.price_label || (a.is_paid ? 'مدفوع' : 'مجاني')}</span>
-              </div>
-              <h3>${a.title}</h3>
-              <p>${a.description}</p>
-            </div>
-            <div>
-              <a class="btn ${a.is_paid ? 'btn-soft' : 'btn-primary'} btn-sm" href="${a.action_url || '#subscribe'}">
-                ${a.is_paid ? 'تفاصيل / طلب الوصول المدفوع' : 'ابدئي المقياس المجاني'}
-              </a>
-            </div>
-          </div>
-        ).join("");
-      } catch (e) {
-        box.innerHTML = <div class="card"><p>${e.message}</p></div>;
-      }
-    }
-
-    async function loadCourses() {
-      const box = document.getElementById("coursesList");
-      try {
-        const rows = await sbFetch("courses?order=id.desc");
-        if (!rows || !rows.length) {
-          box.innerHTML = <div class="card"><p>لا توجد كورسات متاحة حالياً.</p></div>;
-          return;
-        }
-        box.innerHTML = rows.map(c => 
-          <div class="item-card">
-            <div>
-              <div class="item-top">
-                <span class="tag ${c.is_paid ? 'paid' : 'free'}">${c.is_paid ? 'كورس مدفوع' : 'كورس مجاني'}</span>
-                <span style="font-size:0.88rem; color:var(--muted);">${c.duration_label || ''} • <strong>${c.price_label || ''}</strong></span>
-              </div>
-              <h3>${c.title}</h3>
-              <p>${c.description}</p>
-            </div>
-            <div>
-              <a class="btn ${c.is_paid ? 'btn-soft' : 'btn-primary'} btn-sm" href="${c.enroll_url || '#subscribe'}">
-                ${c.is_paid ? 'الانضمام للكورس المدفوع' : 'ابدئي الكورس المجاني'}
-              </a>
-            </div>
-          </div>
-        ).join("");
-      } catch (e) {
-        box.innerHTML = <div class="card"><p>${e.message}</p></div>;
-      }
-    }
-
-    // المحادثة المتخصصة
-
-Me_rita:
-function generateSpecialistReply(question) {
-      const q = question.trim();
-      if (q.includes("زوج")  q.includes("علاق")  q.includes("تفاهم") || q.includes("خلاف")) {
-        return "في العلاقات الزوجية، يبدأ التفاهم عندما نفرّق بين الحاجة الشعورية ولوم الطرف الآخر. جرّبي التعبير بصيغة: «أشعر بـ ... عندما يحدث ... وأحتاج إلى ...» في وقت هادئ بعيداً عن لحظات الانفعال الحاد. ما الموقف الذي تودين تفكيكه خطوة بخطوة؟";
-      }
-      if (q.includes("أنوث")  q.includes("حدود")  q.includes("استقبال") || q.includes("قيمة")) {
-        return "الاتزان الأنثوي لا يعني الصمت أو التنازل المستمر عن ذاتكِ، بل يعني الثقة بقيمتكِ ووضع حدود واضحة بهدوء دون قسوة أو اعتذار مفرط. أين تشعرين حالياً أن حدودكِ بحاجة إلى وضوح أكثر؟";
-      }
-      if (q.includes("تطوير")  q.includes("ذات")  q.includes("عادات")  q.includes("ثقة")  q.includes("قلق")) {
-        return "تطوير الذات المستدام يُبنى بخطوات صغيرة قابلة للتكرار يومياً لا بالاندفاع المؤقت. اختاري عادة واحدة بسيطة لمدة 7 أيام، وراقبي أثرها على طاقتكِ ووضوحكِ. ما الهدف الذي تعملين عليه الآن؟";
-      }
-      return "سؤالكِ مهم ويستحق وقفة هادئة. في ضوء الوعي الذاتي والعلاقات وتطوير الذات، أنصحكِ بتحديد الفكرة أو الشعور الأساسي الذي يضغط عليكِ الآن، ثم تحديد خطوة عملية واحدة صغيرة يمكنكِ تنفيذها اليوم. احكي لي تفاصيل أكثر لأعطيكِ توجّهاً أدق.";
-    }
-
-    function appendMsg(text, sender) {
-      const wrap = document.getElementById("chatMessages");
-      const div = document.createElement("div");
-      div.className = msg ${sender};
-      div.textContent = text;
-      wrap.appendChild(div);
-      wrap.scrollTop = wrap.scrollHeight;
-    }
-
-    function handleChatSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
-      if (!text) return;
-      appendMsg(text, "user");
-      input.value = "";
-      setTimeout(() => {
-        appendMsg(generateSpecialistReply(text), "bot");
-      }, 300);
-    }
-
-    // الاشتراك بالبريد الإلكتروني
-    async function handleSubscribe(e, statusId) {
-      e.preventDefault();
-      const statusEl = document.getElementById(statusId);
-      const form = e.target;
-      const emailInput = form.querySelector('input[type="email"]');
-      const email = emailInput.value.trim();
-
-      statusEl.className = "status-msg";
-      statusEl.textContent = "جاري تسجيل الاشتراك...";
-
-      try {
-        await sbFetch("subscribers", {
-          method: "POST",
-          body: JSON.stringify({ email })
+      function showSection(secId) {
+        if (!secId) return;
+        document.querySelectorAll(".section").forEach(function (s) {
+          s.classList.remove("active");
         });
-        statusEl.textContent = "تم تسجيل اشتراككِ بنجاح، أهلاً بكِ في Feminine Mind.";
-        emailInput.value = "";
-        if (sessionStorage.getItem("fm_admin") === "1") loadAdminLists();
-      } catch (err) {
-        statusEl.className = "status-msg err";
-        statusEl.textContent = err.message.includes("duplicate") ? "هذا البريد مشترك بالفعل." : err.message;
+        document.querySelectorAll(".nav-btn").forEach(function (b) {
+          b.classList.remove("active");
+        });
+        var target = document.getElementById(secId);
+        if (target) target.classList.add("active");
+        var navBtn = document.querySelector('.nav-btn[data-sec="' + secId + '"]');
+        if (navBtn) navBtn.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
-    }
 
-    // إدارة Admin
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPass").value;
-      const msg = document.getElementById("adminLoginMsg");
+      document.addEventListener("click", function (e) {
+        var secEl = e.target.closest("[data-sec]");
+        if (secEl) {
+          e.preventDefault();
+          showSection(secEl.getAttribute("data-sec"));
+          return;
+        }
+        var tabEl = e.target.closest("[data-admintab]");
+        if (tabEl) {
+          e.preventDefault();
+          showAdminTab(tabEl.getAttribute("data-admintab"));
+        }
+      });
 
-      if (email === ADMIN_CREDENTIALS.email && pass === ADMIN_CREDENTIALS.pass) {
-        sessionStorage.setItem("fm_admin", "1");
-        msg.textContent = "";
+      function isConfigured() {
+        return (
+          typeof SUPABASE_URL === "string" &&
+          typeof SUPABASE_ANON_KEY === "string" &&
+          SUPABASE_URL.startsWith("https://") &&
+          SUPABASE_ANON_KEY.length > 10
+        );
+      }
+
+      async function sbFetch(path, options) {
+        if (!isConfigured()) {
+          throw new Error("إعدادات Supabase غير مكتملة.");
+        }
+        var opts = options || {};
+        var cleanUrl = SUPABASE_URL.replace(/\/+$/, "").replace(/\/rest\/v1\/?$/, "");
+        var res = await fetch(cleanUrl + "/rest/v1/" + path, {
+          method: opts.method || "GET",
+          body: opts.body,
+          headers: Object.assign({
+            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          }, opts.headers || {})
+        });
+        if (!res.ok) {
+          var errText = await res.text();
+          throw new Error(errText || "تعذر الاتصال بقاعدة البيانات");
+        }
+        var text = await res.text();
+        return text ? JSON.parse(text) : null;
+      }
+
+      function getAutoDayNumber(totalCount) {
+        if (!totalCount || totalCount < 1) return 1;
+        var start = new Date("2026-01-01T00:00:00Z");
+        var now = new Date();
+        var diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        return (Math.abs(diffDays) % totalCount) + 1;
+      }
+
+      async function loadDailyContent() {
+        try {
+          var rows = await sbFetch("daily_content?order=day_number.asc");
+          if (!rows || !rows.length) return;
+          var dayNum = getAutoDayNumber(rows.length);
+          var item = rows.find(function (r) { return Number(r.day_number) === Number(dayNum); }) || rows[0];
+
+          document.getElementById("dayBadge").textContent = "محتوى اليوم • اليوم #" + item.day_number;
+          document.getElementById("articleTitle").textContent = item.article_title;
+          document.getElementById("articleBody").textContent = item.article_body;
+          document.getElementById("exerciseTitle").textContent = item.exercise_title;
+          document.getElementById("exerciseBody").textContent = item.exercise_body;
+          document.getElementById("affirmationBody").textContent = item.affirmation_text;
+          document.getElementById("affirmationCardText").textContent = item.affirmation_text;
+        } catch (e) {
+          console.warn("Daily content fallback:", e.message);
+        }
+      }
+
+      async function loadAssessments() {
+        var box = document.getElementById("assessmentsList");
+        try {
+          var rows = await sbFetch("assessments?order=id.desc");
+          if (!rows || !rows.length) return;
+          box.innerHTML = rows.map(function (a) {
+            return (
+              '<div class="item-card">' +
+                '<div>' +
+                  '<div class="item-top">' +
+                    '<span class="tag ' + (a.is_paid ? 'paid' : 'free') + '">' + (a.is_paid ? 'مدفوع' : 'مجاني') + '</span>' +
+                    '<span style="font-weight:700; color:var(--primary-dark);">' + (a.price_label || (a.is_paid ? 'مدفوع' : 'مجاني')) + '</span>' +
+                  '</div>' +
+                  '<h3>' + a.title + '</h3>' +
+                  '<p>' + a.description + '</p>' +
+                '</div>' +
+                '<div>' +
+                  '<button class="btn ' + (a.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" type="button" data-sec="' + (a.is_paid ? 'subscribe' : 'chat') + '">' +
+                    (a.is_paid ? 'تفاصيل / طلب الوصول المدفوع' : 'ابدئي المقياس المجاني') +
+                  '</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        } catch (e) {
+          console.warn("Assessments fallback:", e.message);
+        }
+      }
+
+      async function loadCourses() {
+        var box = document.getElementById("coursesList");
+        try {
+          var rows = await sbFetch("courses?order=id.desc");
+          if (!rows || !rows.length) return;
+          box.innerHTML = rows.map(function (c) {
+            return (
+              '<div class="item-card">' +
+                '<div>' +
+                  '<div class="item-top">' +
+                    '<span class="tag ' + (c.is_paid ? 'paid' : 'free') + '">' + (c.is_paid ? 'كورس مدفوع' : 'كورس مجاني') + '</span>' +
+                    '<span style="font-size:0.88rem; color:var(--muted);">' + (c.duration_label || '') + ' • <strong>' + (c.price_label || '') + '</strong></span>' +
+                  '</div>' +
+                  '<h3>' + c.title + '</h3>' +
+                  '<p>' + c.description + '</p>' +
+                '</div>' +
+                '<div>' +
+                  '<button class="btn ' + (c.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" type="button" data-sec="subscribe">' +
+                    (c.is_paid ? 'الانضمام للكورس المدفوع' : 'ابدئي الكورس المجاني') +
+                  '</button>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        } catch (e) {
+          console.warn("Courses fallback:", e.message);
+        }
+      }
+
+      function generateSpecialistReply(question) {
+        var q = question.trim();
+        if (q.indexOf("زوج") !== -1 || q.indexOf("علاق") !== -1 || q.indexOf("تفاهم") !== -1 || q.indexOf("خلاف") !== -1) {
+          return "في العلاقات الزوجية، يبدأ التفاهم عندما نفرّق بين الحاجة الشعورية ولوم الطرف الآخر. جرّبي التعبير بصيغة: «أشعر بـ ... عندما يحدث ... وأحتاج إلى ...» في وقت هادئ بعيداً عن لحظات الانفعال الحاد. ما الموقف الذي تودين تفكيكه خطوة بخطوة؟";
+        }
+        if (q.indexOf("أنوث") !== -1 || q.indexOf("حدود") !== -1 || q.indexOf("استقبال") !== -1 || q.indexOf("قيمة") !== -1) {
+          return "الاتزان الأنثوي لا يعني الصمت أو التنازل المستمر عن ذاتكِ، بل يعني الثقة بقيمتكِ ووضع حدود واضحة بهدوء دون قسوة أو اعتذار مفرط. أين تشعرين حالياً أن حدودكِ بحاجة إلى وضوح أكثر؟";
+        }
+        if (q.indexOf("تطوير") !== -1 || q.indexOf("ذات") !== -1 || q.indexOf("عادات") !== -1 || q.indexOf("ثقة") !== -1 || q.indexOf("قلق") !== -1) {
+          return "تطوير الذات المستدام يُبنى بخطوات صغيرة قابلة للتكرار يومياً لا بالاندفاع المؤقت. اختاري عادة واحدة بسيطة لمدة 7 أيام، وراقبي أثرها على طاقتكِ ووضوحكِ. ما الهدف الذي تعملين عليه الآن؟";
+        }
+        return "سؤالكِ مهم ويستحق وقفة هادئة. في ضوء الوعي الذاتي والعلاقات وتطوير الذات، أنصحكِ بتحديد الفكرة أو الشعور الأساسي الذي يضغط عليكِ الآن، ثم تحديد خطوة عملية واحدة صغيرة يمكنكِ تنفيذها اليوم. احكي لي تفاصيل أكثر لأعطيكِ توجّهاً أدق.";
+      }
+
+      function appendMsg(text, sender) {
+        var wrap = document.getElementById("chatMessages");
+        var div = document.createElement("div");
+        div.className = "msg " + sender;
+        div.textContent = text;
+        wrap.appendChild(div);
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+
+      document.getElementById("chatForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = document.getElementById("chatInput");
+        var text = input.value.trim();
+        if (!text) return;
+        appendMsg(text, "user");
+        input.value = "";
+        setTimeout(function () {
+          appendMsg(generateSpecialistReply(text), "bot");
+        }, 250);
+      });
+
+      async function processSubscribe(email, statusEl, inputEl) {
+        statusEl.className = "status-msg";
+        statusEl.textContent = "جاري تسجيل الاشتراك...";
+        try {
+          await sbFetch("subscribers", {
+            method: "POST",
+            body: JSON.stringify({ email: email })
+          });
+          statusEl.textContent = "تم تسجيل اشتراككِ بنجاح، أهلاً بكِ في Feminine Mind.";
+          if (inputEl) inputEl.value = "";
+          if (sessionStorage.getItem("fm_admin") === "1") loadAdminLists();
+        } catch (err) {
+          statusEl.className = "status-msg err";
+          statusEl.textContent = err.message.indexOf("duplicate") !== -1 ? "هذا البريد مشترك بالفعل." : err.message;
+        }
+      }
+
+      document.getElementById("homeSubForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("homeSubEmail");
+        processSubscribe(inp.value.trim(), document.getElementById("homeSubStatus"), inp);
+      });
+
+      document.getElementById("pageSubForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("pageSubEmail");
+        processSubscribe(inp.value.trim(), document.getElementById("pageSubStatus"), inp);
+      });
+
+      document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = document.getElementById("adminEmail").value.trim();
+        var pass = document.getElementById("adminPass").value;
+        var msg = document.getElementById("adminLoginMsg");
+        if (email === ADMIN_CREDENTIALS.email && pass === ADMIN_CREDENTIALS.pass) {
+          sessionStorage.setItem("fm_admin", "1");
+          msg.textContent = "";
+          renderAdminState();
+        } else {
+          msg.textContent = "بيانات الدخول غير صحيحة.";
+        }
+      });
+
+      document.getElementById("adminLogoutBtn").addEventListener("click", function () {
+        sessionStorage.removeItem("fm_admin");
         renderAdminState();
-      } else {
-        msg.textContent = "بيانات الدخول غير صحيحة.";
-      }
-    }
-
-    function handleAdminLogout() {
-      sessionStorage.removeItem("fm_admin");
-      renderAdminState();
-    }
-
-    function renderAdminState() {
-      const authed = sessionStorage.getItem("fm_admin") === "1";
-      document.getElementById("adminLockBox").style.display = authed ? "none" : "block";
-      document.getElementById("adminPanel").style.display = authed ? "block" : "none";
-      if (authed) loadAdminLists();
-    }
-
-    function showAdminTab(tabId) {
-      ["tabDaily", "tabAssessments", "tabCourses", "tabSubscribers"].forEach(id => {
-        document.getElementById(id).style.display = id === tabId ? "block" : "none";
       });
-    }
 
-Me_rita:
-async function saveDailyContent(e) {
-      e.preventDefault();
-      const status = document.getElementById("dailyStatus");
-      status.className = "status-msg";
-      status.textContent = "جاري الحفظ...";
-      try {
-        const payload = {
-          day_number: Number(document.getElementById("dDayNum").value),
-          article_title: document.getElementById("dArtTitle").value.trim(),
-          article_body: document.getElementById("dArtBody").value.trim(),
-          exercise_title: document.getElementById("dExTitle").value.trim(),
-          exercise_body: document.getElementById("dExBody").value.trim(),
-          affirmation_text: document.getElementById("dAffText").value.trim()
-        };
-        await sbFetch("daily_content?on_conflict=day_number", {
-          method: "POST",
-          headers: { "Prefer": "resolution=merge-duplicates,return=representation" },
-          body: JSON.stringify(payload)
+      function renderAdminState() {
+        var authed = sessionStorage.getItem("fm_admin") === "1";
+        document.getElementById("adminLockBox").style.display = authed ? "none" : "block";
+        document.getElementById("adminPanel").style.display = authed ? "block" : "none";
+        if (authed) loadAdminLists();
+      }
+
+      function showAdminTab(tabId) {
+        ["tabDaily", "tabAssessments", "tabCourses", "tabSubscribers"].forEach(function (id) {
+          document.getElementById(id).style.display = id === tabId ? "block" : "none";
         });
-        status.textContent = "تم حفظ المحتوى اليومي بنجاح.";
-        e.target.reset();
-        loadDailyContent();
-        loadAdminLists();
-      } catch (err) {
-        status.className = "status-msg err";
-        status.textContent = err.message;
       }
-    }
 
-    async function saveAssessment(e) {
-      e.preventDefault();
-      const status = document.getElementById("assessStatus");
-      status.className = "status-msg";
-      status.textContent = "جاري الإضافة...";
-      try {
-        const payload = {
-          title: document.getElementById("aTitle").value.trim(),
-          is_paid: document.getElementById("aPaid").value === "true",
-          price_label: document.getElementById("aPrice").value.trim(),
-          action_url: document.getElementById("aUrl").value.trim() || "#",
-          description: document.getElementById("aDesc").value.trim()
-        };
-        await sbFetch("assessments", { method: "POST", body: JSON.stringify(payload) });
-        status.textContent = "تمت إضافة المقياس بنجاح.";
-        e.target.reset();
-        loadAssessments();
-        loadAdminLists();
-      } catch (err) {
-        status.className = "status-msg err";
-        status.textContent = err.message;
+      document.getElementById("dailyForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var status = document.getElementById("dailyStatus");
+        status.className = "status-msg";
+        status.textContent = "جاري الحفظ...";
+        try {
+          var payload = {
+            day_number: Number(document.getElementById("dDayNum").value),
+            article_title: document.getElementById("dArtTitle").value.trim(),
+            article_body: document.getElementById("dArtBody").value.trim(),
+            exercise_title: document.getElementById("dExTitle").value.trim(),
+            exercise_body: document.getElementById("dExBody").value.trim(),
+            affirmation_text: document.getElementById("dAffText").value.trim()
+          };
+          await sbFetch("daily_content?on_conflict=day_number", {
+            method: "POST",
+            headers: { "Prefer": "resolution=merge-duplicates,return=representation" },
+            body: JSON.stringify(payload)
+          });
+          status.textContent = "تم حفظ المحتوى اليومي بنجاح.";
+          e.target.reset();
+          loadDailyContent();
+          loadAdminLists();
+        } catch (err) {
+          status.className = "status-msg err";
+          status.textContent = err.message;
+        }
+      });
+
+      document.getElementById("assessmentForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var status = document.getElementById("assessStatus");
+        status.className = "status-msg";
+        status.textContent = "جاري الإضافة...";
+        try {
+          var payload = {
+            title: document.getElementById("aTitle").value.trim(),
+            is_paid: document.getElementById("aPaid").value === "true",
+            price_label: document.getElementById("aPrice").value.trim(),
+            action_url: document.getElementById("aUrl").value.trim() || "#",
+            description: document.getElementById("aDesc").value.trim()
+          };
+          await sbFetch("assessments", { method: "POST", body: JSON.stringify(payload) });
+          status.textContent = "تمت إضافة المقياس بنجاح.";
+          e.target.reset();
+          loadAssessments();
+          loadAdminLists();
+        } catch (err) {
+          status.className = "status-msg err";
+          status.textContent = err.message;
+        }
+      });
+
+      document.getElementById("courseForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var status = document.getElementById("courseStatus");
+        status.className = "status-msg";
+        status.textContent = "جاري الإضافة...";
+        try {
+          var payload = {
+            title: document.getElementById("cTitle").value.trim(),
+            is_paid: document.getElementById("cPaid").value === "true",
+            price_label: document.getElementById("cPrice").value.trim(),
+            duration_label: document.getElementById("cDuration").value.trim(),
+            enroll_url: document.getElementById("cUrl").value.trim() || "#",
+            description: document.getElementById("cDesc").value.trim()
+          };
+          await sbFetch("courses", { method: "POST", body: JSON.stringify(payload) });
+          status.textContent = "تمت إضافة الكورس بنجاح.";
+          e.target.reset();
+          loadCourses();
+          loadAdminLists();
+        } catch (err) {
+          status.className = "status-msg err";
+          status.textContent = err.message;
+        }
+      });
+
+      async function loadAdminLists() {
+        try {
+          var results = await Promise.all([
+            sbFetch("daily_content?order=day_number.asc"),
+            sbFetch("assessments?order=id.desc"),
+            sbFetch("courses?order=id.desc"),
+            sbFetch("subscribers?order=id.desc")
+          ]);
+          var daily = results[0] || [];
+          var assess = results[1] || [];
+          var courses = results[2] || [];
+          var subs = results[3] || [];
+
+          document.getElementById("dailyListPreview").innerHTML =
+            "<strong>الأيام المضافة (" + daily.length + "):</strong>" +
+            daily.map(function (d) {
+              return '<div class="list-row"><span>اليوم #' + d.day_number + ': ' + d.article_title + '</span><span>' + d.exercise_title + '</span></div>';
+            }).join("");
+
+          document.getElementById("assessListPreview").innerHTML =
+            "<strong>المقاييس (" + assess.length + "):</strong>" +
+            assess.map(function (a) {
+              return '<div class="list-row"><span>' + a.title + '</span><span>' + (a.is_paid ? 'مدفوع' : 'مجاني') + '</span></div>';
+            }).join("");
+
+          document.getElementById("courseListPreview").innerHTML =
+            "<strong>الكورسات (" + courses.length + "):</strong>" +
+            courses.map(function (c) {
+              return '<div class="list-row"><span>' + c.title + '</span><span>' + (c.is_paid ? 'مدفوع' : 'مجاني') + '</span></div>';
+            }).join("");
+
+          document.getElementById("subscribersPreview").innerHTML =
+            "<strong>إجمالي المشتركات (" + subs.length + "):</strong>" +
+            (subs.length
+              ? subs.map(function (s) {
+                  return '<div class="list-row"><span>' + s.email + '</span><span>' + new Date(s.created_at).toLocaleDateString("ar-DZ") + '</span></div>';
+                }).join("")
+              : "<p>لا توجد مشتركين بعد.</p>");
+        } catch (err) {
+          console.warn("Admin lists error:", err.message);
+        }
       }
-    }
 
-    async function saveCourse(e) {
-      e.preventDefault();
-      const status = document.getElementById("courseStatus");
-      status.className = "status-msg";
-      status.textContent = "جاري الإضافة...";
-      try {
-        const payload = {
-          title: document.getElementById("cTitle").value.trim(),
-          is_paid: document.getElementById("cPaid").value === "true",
-          price_label: document.getElementById("cPrice").value.trim(),
-          duration_label: document.getElementById("cDuration").value.trim(),
-          enroll_url: document.getElementById("cUrl").value.trim() || "#",
-          description: document.getElementById("cDesc").value.trim()
-        };
-        await sbFetch("courses", { method: "POST", body: JSON.stringify(payload) });
-        status.textContent = "تمت إضافة الكورس بنجاح.";
-        e.target.reset();
-        loadCourses();
-        loadAdminLists();
-      } catch (err) {
-        status.className = "status-msg err";
-        status.textContent = err.message;
-      }
-    }
-
-    async function loadAdminLists() {
-      try {
-        const [daily, assess, courses, subs] = await Promise.all([
-          sbFetch("daily_content?order=day_number.asc"),
-          sbFetch("assessments?order=id.desc"),
-          sbFetch("courses?order=id.desc"),
-          sbFetch("subscribers?order=id.desc")
-        ]);
-
-        document.getElementById("dailyListPreview").innerHTML =
-          <strong>الأيام المضافة (${daily.length}):</strong> +
-          daily.map(d => <div class="list-row"><span>اليوم #${d.day_number}: ${d.article_title}</span><span>${d.exercise_title}</span></div>).join("");
-
-        document.getElementById("assessListPreview").innerHTML =
-          <strong>المقاييس (${assess.length}):</strong> +
-          assess.map(a => <div class="list-row"><span>${a.title}</span><span>${a.is_paid ? 'مدفوع' : 'مجاني'}</span></div>).join("");
-
-Me_rita:
-document.getElementById("courseListPreview").innerHTML =
-          <strong>الكورسات (${courses.length}):</strong> +
-          courses.map(c => <div class="list-row"><span>${c.title}</span><span>${c.is_paid ? 'مدفوع' : 'مجاني'}</span></div>).join("");
-
-        document.getElementById("subscribersPreview").innerHTML =
-          <strong>إجمالي المشتركات (${subs.length}):</strong> +
-          (subs.length
-            ? subs.map(s => <div class="list-row"><span>${s.email}</span><span>${new Date(s.created_at).toLocaleDateString('ar-DZ')}</span></div>).join("")
-            : <p>لا توجد مشتركين بعد.</p>);
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    // تشغيل التحميل الأولي
-    loadDailyContent();
-    loadAssessments();
-    loadCourses();
-    renderAdminState();
+      renderAdminState();
+      loadDailyContent();
+      loadAssessments();
+      loadCourses();
+    })();
   </script>
 </body>
 </html>
