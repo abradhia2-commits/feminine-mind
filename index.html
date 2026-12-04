@@ -455,7 +455,7 @@
           <div>
             <span class="tag">حوار نفسي وعلمي متخصص</span>
             <h2>محادثة في العلاقات الزوجية، علم النفس، وتطوير الذات</h2>
-            <p style="color: var(--muted); font-size: 0.95rem;">اسألي عن أي موقف أو شعور أو علاقة، وسأجيبكِ بناءً على سؤالكِ تحديداً بأساس علمي من علم النفس وعلم الأعصاب.</p>
+            <p style="color: var(--muted); font-size: 0.95rem;">تحدثي بطبيعتكِ عن أي سؤال أو شعور أو موقف، وسأجيبكِ مباشرة بأساس من علم النفس وعلم الأعصاب.</p>
           </div>
           <button type="button" class="btn btn-soft btn-sm" id="newChatBtn">+ محادثة جديدة</button>
         </div>
@@ -463,7 +463,7 @@
         <div id="chatMessages" class="chat-messages"></div>
 
         <form class="chat-input-row" id="chatForm">
-          <input type="text" id="chatInput" placeholder="اكتبي تحية أو سؤالكِ هنا..." required />
+          <input type="text" id="chatInput" placeholder="اكتبي سؤالكِ أو ما يخطر في بالكِ هنا..." required />
           <button type="submit" class="btn btn-primary">إرسال</button>
         </form>
       </div>
@@ -992,7 +992,7 @@
         }
       });
 
-      var WELCOME_MSG = "أهلاً بكِ! يسعدني جداً وجودكِ هنا. كيف حالكِ اليوم، وما الذي يشغل بالكِ أو تحبين أن نتحدث فيه؟";
+      var WELCOME_MSG = "أهلاً بكِ! أنا هنا للاستماع إليكِ والتحدث معكِ في أي شيء يشغل بالكِ حول العلاقات، النفس، أو يومكِ بشكل عام. كيف حالكِ اليوم؟";
       var chatHistory = [];
 
       function resetChat() {
@@ -1005,34 +1005,12 @@
 
       document.getElementById("newChatBtn").addEventListener("click", resetChat);
 
-      function analyzeAndRespond(rawQuestion) {
+      function buildFriendlyFallback(rawQuestion, reasonText) {
         var text = rawQuestion.trim();
-
-        if (/^(كيف حال|كيف حالك|كيفك|كيف امور|كيف أمور|شلونك|عامل ايه|اخبارك|أخبارك|كيف اصبحت|كيف أصبحت)/i.test(text)) {
-          return "أنا بخير والحمد لله، شكراً لسؤالكِ اللطيف! كيف حالكِ أنتِ اليوم؟ هل مررتِ بيوم هادئ أم هناك أمر معين يثقل عليكِ وتحبين مشاركته؟";
-        }
-
-        if (/^(مرحبا|مرحباً|اهلا|أهلا|اهلاً|أهلاً|السلام|سلام|هاي|hi|hello|صباح|مساء)/i.test(text) && text.length < 35) {
-          return "أهلاً ومرحباً بكِ! نورتِ المكان. كيف يومكِ، وبماذا تحبين أن نبدأ حديثنا اليوم؟";
-        }
-
-        if (/زوج|زوجي|زوجتي|زواج|شريك|شريكي|علاقة زوجية|طلاق|خيانة|مصارحة/.test(text)) {
-          return "أتفهم أن موضوع العلاقة مع الشريك يلامس جانباً حساساً جداً في حياتكِ.\nفي العلاقات الزوجية والعاطفية، غالباً ما يظهر التوتر أو سوء الفهم حين ينشغل كل طرف بالدفاع أو التوقع دون أن يصل المعنى الحقيقي الذي يحتاجه.\nلو حكيتِ لي ما الذي حدث تحديداً في هذا الموقف، سنفككه بهدوء خطوة بخطوة ونرى ما الذي يريحكِ ويساعدكِ في الحوار معه.";
-        }
-
-        if (/حدود|حدودي|رفض|أرفض|لا أستطيع|استغلال|تضحي|تضحية|أقول لا|نعم دائماً/.test(text)) {
-          return "من الطبيعي جداً أن تشعري بالإرهاق إذا كنتِ تتحملين فوق طاقتكِ أو تجدين صعوبة في قول «لا».\nالحدود النفسية في الحقيقة ليست جفاءً ولا قطيعة؛ هي ببساطة مساحة تحفظ راحتكِ حتى تستطيعي العطاء بصدق ومن غير ضغط أو استنزاف.\nما الموقف الأخير الذي شعرتِ فيه أنكِ تنازلتِ فيه عن راحتكِ؟";
-        }
-
-        if (/قلق|خوف|توتر|متوترة|أعصاب|أعصابي|عصبية|غضب|أغضب|انفعال|نوبة|خفقان|أرق|تفكير زائد|أفكر/.test(text)) {
-          return "يبدو أن ذهنكِ مثقل قليلاً الآن، وهذا أمر متعب عندما تستمر الأفكار في الدوران دون توقف.\nعندما يرتفع التوتر في الجهاز العصبي، يصبح من الصعب رؤية الأمور بوضوح؛ لذلك ابدئي أولاً بتهدئة نفسكِ لبضع دقائق عبر تنفس هادئ مع إطالة الزفير قليلاً.\nما الفكرة أو الموقف الذي يقلقكِ أكثر في هذه اللحظة؟";
-        }
-
-        if (/ثقة|ثقتي|قيمة|قيمتي|نقص|مقارنة|أقارن|دونية|تقدير الذات|عادات|تطوير|هدف|تسويف|كسل/.test(text)) {
-          return "لا تقسي على نفسكِ؛ فالتردد أو فترات الفتور جزء طبيعي جداً من أي مسار للتغيير وبناء الذات.\nالخطوات الصغيرة التي تقدرين عليها فعلاً اليوم أهم بكثير من الضغط للوصول إلى الكمال من أول مرة.\nما الشيء الصغير الذي تتمنين إحرازه الآن وتجدين صعوبة في البدء به؟";
-        }
-
-        return "سمعتكِ جيداً فيما طرحتِه حول «" + text + "». دعينا ننظر إليه بهدوء وبساطة بعيداً عن التعقيد.\nأخبريني أكثر: ما الذي يزعجكِ أو يهمكِ أكثر في هذا الموضوع تحديداً حتى نصل معاً إلى خطوة مريحة وواضحة تناسبكِ؟";
+        var base = "أهلاً بكِ! يبدو أن الاتصال المباشر بالذكاء الاصطناعي لم يكتمل الآن" +
+          (reasonText ? " (" + reasonText + ")" : "") +
+          "، ولكن يسعدني أن نكمل الحديث.\nبخصوص ما كتبتِه («" + text + "»): أخبريني بتفاصيل أكثر عما تقصدينه أو ما تشعرين به الآن لأتفاعل معكِ بشكل أقرب وأوضح.";
+        return base;
       }
 
       async function getSpecialistReply(rawQuestion) {
@@ -1042,7 +1020,11 @@
           try {
             var res = await fetch(API_ENDPOINT_URL, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": "Bearer " + SUPABASE_ANON_KEY
+              },
               body: JSON.stringify({
                 action: "chat",
                 message: rawQuestion,
@@ -1054,12 +1036,20 @@
               chatHistory.push({ role: "assistant", text: data.reply });
               return data.reply;
             }
-          } catch (_) {}
+            var errMsg = (data && data.error) ? data.error : ("رمز الاستجابة " + res.status);
+            var fallback = buildFriendlyFallback(rawQuestion, errMsg);
+            chatHistory.push({ role: "assistant", text: fallback });
+            return fallback;
+          } catch (err) {
+            var netFallback = buildFriendlyFallback(rawQuestion, err && err.message ? err.message : "تعذر الوصول للخادم");
+            chatHistory.push({ role: "assistant", text: netFallback });
+            return netFallback;
+          }
         }
 
-        var reply = analyzeAndRespond(rawQuestion);
-        chatHistory.push({ role: "assistant", text: reply });
-        return reply;
+        var localFallback = buildFriendlyFallback(rawQuestion, "لم يتم ضبط رابط الدالة");
+        chatHistory.push({ role: "assistant", text: localFallback });
+        return localFallback;
       }
 
       function appendMsg(text, sender) {
@@ -1078,8 +1068,14 @@
         if (!text) return;
         appendMsg(text, "user");
         input.value = "";
+        appendMsg("جاري كتابة الرد...", "bot");
+        var loadingEl = document.getElementById("chatMessages").lastElementChild;
         var reply = await getSpecialistReply(text);
-        appendMsg(reply, "bot");
+        if (loadingEl) {
+          loadingEl.textContent = reply;
+        } else {
+          appendMsg(reply, "bot");
+        }
       });
 
       async function sbFetch(path, options) {
@@ -1151,7 +1147,11 @@
         try {
           var res = await fetch(API_ENDPOINT_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": "Bearer " + SUPABASE_ANON_KEY
+            },
             body: JSON.stringify({ action: "welcome_email", email: email })
           });
           return res.ok;
