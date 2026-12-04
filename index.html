@@ -678,7 +678,6 @@
       const SUPABASE_URL = "https://zudfqjmvfipzffquexkq.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_k43Pje-FaV94cpUaCDE5vQ_mrm4ei93";
 
-      // إذا ربطتِ مستقبلاً دالة وسيطة آمنة لـ Gemini API ضعي رابطها هنا؛ وإلا يعمل المحرك التحليلي الذكي المدمج مباشرة
       const API_ENDPOINT_URL = "https://jwtlwbyirepdnffuwauk.supabase.co/functions/v1/rapid-function";
 
       const ADMIN_CREDENTIALS = {
@@ -830,8 +829,9 @@
           st.className = "status-msg";
           st.textContent = "جاري تسجيل طلب التحقق...";
           try {
-            await sbFetch("subscribers", {
+            await sbFetch("subscribers?on_conflict=email", {
               method: "POST",
+              headers: { "Prefer": "resolution=ignore-duplicates,return=representation" },
               body: JSON.stringify({ email: em })
             });
           } catch (_) {}
@@ -992,7 +992,6 @@
         }
       });
 
-      // محادثة علمية متجاوبة مع نص السؤال بدقة + دعم ربط نقطة ذكاء اصطناعي خارجية عند توفرها
       var WELCOME_MSG = "أهلاً بكِ! أنا هنا لمناقشة سؤالكِ مباشرة بأساس من علم النفس وعلم الأعصاب (العلاقات الزوجية، التعلق، الحدود النفسية، وتنظيم الانفعالات). تفضلي بكتابة ما يشغل بالكِ.";
       var chatHistory = [];
 
@@ -1008,13 +1007,11 @@
 
       function analyzeAndRespond(rawQuestion) {
         var text = rawQuestion.trim();
-        var lower = text.toLowerCase();
 
         if (/^(مرحبا|مرحباً|اهلا|أهلا|اهلاً|أهلاً|السلام|سلام|هاي|hi|hello|صباح|مساء)/i.test(text) && text.length < 30) {
           return "أهلاً بكِ! كيف يمكنني مساعدتكِ اليوم في قراءة موقف أو علاقة أو فكرة من زاوية علم النفس وعلم الأعصاب؟";
         }
 
-        // استجابة موجهة مباشرة لمحتوى سؤال المستخدم
         if (/زوج|زوجي|زوجتي|زواج|شريك|شريكي|علاقة زوجية|طلاق|خيانة|مصارحة/.test(text)) {
           return "بالنسبة لسؤالكِ عن «" + text + "»:\nفي علم النفس العلائقي (مثل العلاج المتمركز حول العاطفة EFT)، تتشكل كثير من الأزمات الزوجية حين يتبادل الطرفان الدفاع أو الانسحاب بدلاً من إيضاح الحاجة العاطفية الكامنة خلف الانفعال.\n• إذا كان هناك برود أو توتر، فالسؤال الأدق هو: ما الشعور الذي يظهر أولاً (شعور بعدم الأمان، شعور بالإهمال، أم ضغط خارجي)؟\n• الخطوة العملية: اختاري لحظة هدوء، ووضّحي أثر الموقف عليكِ بلغة «أنا» الهادئة بعيداً عن اتهام الشخصية بالكامل.";
         }
@@ -1035,30 +1032,27 @@
           return "حول سؤالكِ عن «" + text + "»:\nفي علم النفس المعرفي وتنظيم الانفعالات، يتحقق الاتزان بين اللين والحزم عندما يكون الإنسان قادراً على الإصغاء والتعاطف دون أن يذوب في رغبات الآخرين أو يتنازل عن احتياجاته الأساسية.\n• الخطوة العملية: اسألي نفسكِ في هذا الموقف تحديداً: ما الذي أحافظ عليه لو وافقتُ، وما الذي أفقده؟ الإجابة تساعدكِ على اختيار موقف متزن.";
         }
 
-        // رد تحليلي مباشر يرتبط بسؤال المستخدم نفسه دون قالب ثابت متكرر
         return "للإجابة المباشرة على سؤالكِ («" + text + "»):\nمن زاوية علم النفس وعلم الأعصاب، يُفيد النظر إلى هذا السؤال عبر ثلاثة عناصر: الفكرة المسيطرة الآن، الشعور المصاحب لها، والسلوك العملي المتاح.\n• إذا كان سؤالكِ يبحث عن حل عملي فوري، فابدئي بتحديد النقطة الأكثر إلحاحاً في «" + text + "» واختاري خطوة واحدة صغيرة يمكن تنفيذها خلال 24 ساعة.\n• إذا أحببتِ، وضّحي لي تفاصيل الموقف أكثر لأعطيكِ خطوات أدق تناسب حالتكِ.";
       }
 
       async function getSpecialistReply(rawQuestion) {
         chatHistory.push({ role: "user", text: rawQuestion });
 
-        if (AI_ENDPOINT_URL && AI_ENDPOINT_URL.startsWith("https://")) {
+        if (API_ENDPOINT_URL && API_ENDPOINT_URL.startsWith("https://")) {
           try {
-            var res = await fetch(AI_ENDPOINT_URL, {
+            var res = await fetch(API_ENDPOINT_URL, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
+                action: "chat",
                 message: rawQuestion,
-                history: chatHistory.slice(-8),
-                systemInstruction: "أنتِ مساعد متخصص في العلاقات الزوجية، أنماط التعلق، الحدود النفسية، وتنظيم الانفعالات بالاعتماد على علم النفس وعلم الأعصاب فقط دون أي مصطلحات طاقة. أجب باللغة العربية بأسلوب علمي واضح، متعاطف، ومباشر لسؤال المستخدم."
+                history: chatHistory.slice(-8)
               })
             });
-            if (res.ok) {
-              var data = await res.json();
-              if (data && data.reply) {
-                chatHistory.push({ role: "assistant", text: data.reply });
-                return data.reply;
-              }
+            var data = await res.json();
+            if (res.ok && data && data.reply) {
+              chatHistory.push({ role: "assistant", text: data.reply });
+              return data.reply;
             }
           } catch (_) {}
         }
@@ -1088,7 +1082,6 @@
         appendMsg(reply, "bot");
       });
 
-      // اتصال Supabase
       async function sbFetch(path, options) {
         var opts = options || {};
         var cleanUrl = SUPABASE_URL.replace(/\/+$/, "").replace(/\/rest\/v1\/?$/, "");
@@ -1143,7 +1136,6 @@
         }
       }
 
-      // اشتراك بريد إلكتروني محسّن وموثوق
       function saveLocalSubscriber(email) {
         try {
           var list = JSON.parse(localStorage.getItem("fm_local_subs") || "[]");
@@ -1152,6 +1144,20 @@
             localStorage.setItem("fm_local_subs", JSON.stringify(list));
           }
         } catch (_) {}
+      }
+
+      async function triggerWelcomeEmail(email) {
+        if (!API_ENDPOINT_URL || !API_ENDPOINT_URL.startsWith("https://")) return false;
+        try {
+          var res = await fetch(API_ENDPOINT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "welcome_email", email: email })
+          });
+          return res.ok;
+        } catch (_) {
+          return false;
+        }
       }
 
       async function processSubscribe(rawEmail, statusEl, inputEl) {
@@ -1171,24 +1177,18 @@
             headers: { "Prefer": "resolution=ignore-duplicates,return=representation" },
             body: JSON.stringify({ email: email })
           });
-          saveLocalSubscriber(email);
-          statusEl.className = "status-msg";
-          statusEl.textContent = "تم تسجيل اشتراككِ بنجاح (" + email + ").";
-          if (inputEl) inputEl.value = "";
-          if (sessionStorage.getItem("fm_admin") === "1") loadAdminLists();
-        } catch (err) {
-          saveLocalSubscriber(email);
-          var msg = err && err.message ? err.message : "";
-          if (msg.indexOf("duplicate") !== -1 || msg.indexOf("unique") !== -1 || msg.indexOf("409") !== -1) {
-            statusEl.className = "status-msg";
-            statusEl.textContent = "هذا البريد الإلكتروني مسجل بالفعل في القائمة.";
-            if (inputEl) inputEl.value = "";
-          } else {
-            statusEl.className = "status-msg";
-            statusEl.textContent = "تم حفظ بريدكِ («" + email + "»). ملاحظة: إذا لم يظهر في قاعدة البيانات فراجعي صلاحيات جدول subscribers في Supabase.";
-            if (inputEl) inputEl.value = "";
-          }
-        }
+        } catch (_) {}
+
+        saveLocalSubscriber(email);
+        var emailSent = await triggerWelcomeEmail(email);
+
+        statusEl.className = "status-msg";
+        statusEl.textContent = emailSent
+          ? "تم تسجيل اشتراككِ بنجاح وتم إرسال رسالة الترحيب إلى (" + email + ")."
+          : "تم تسجيل اشتراككِ بنجاح (" + email + ").";
+
+        if (inputEl) inputEl.value = "";
+        if (sessionStorage.getItem("fm_admin") === "1") loadAdminLists();
       }
 
       document.getElementById("homeSubForm").addEventListener("submit", function (e) {
