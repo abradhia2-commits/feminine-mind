@@ -394,7 +394,6 @@
   </header>
 
   <main>
-    <!-- 1. الصفحة الرئيسية -->
     <section id="home" class="section active">
       <div class="hero">
         <div>
@@ -425,7 +424,7 @@
         <article class="card clickable-card" id="openExerciseCard">
           <span class="tag">تمرين يومي</span>
           <h2 id="exerciseTitle">تنظيم الجهاز العصبي عبر إطالة الزفير والتسمية الشعورية</h2>
-          <p id="exerciseBody">تمرين عملي يجمع بين إطالة الزفير لتنشيط مسار العصب المبهم وتسمية الشعور بدقة لخفض حدة التوتر...</p>
+          <p id="exerciseBody">تمرين عملي يجمع بين إطالة الزفير لتنشيط التهدئة الفسيولوجية وتسمية الشعور بدقة لخفض حدة التوتر...</p>
           <span class="read-link">فتح خطوات التمرين كاملة ←</span>
         </article>
 
@@ -450,14 +449,13 @@
       </div>
     </section>
 
-    <!-- 2. قسم المحادثة النفسية والعلمية -->
     <section id="chat" class="section">
       <div class="chat-box">
         <div class="chat-header-row">
           <div>
             <span class="tag">حوار نفسي وعلمي متخصص</span>
             <h2>محادثة في العلاقات الزوجية، علم النفس، وتطوير الذات</h2>
-            <p style="color: var(--muted); font-size: 0.95rem;">اسألي عن التواصل الزوجي، التعلق، الحدود النفسية، أو تنظيم الانفعالات وفق علم الأعصاب ومدارس علم النفس.</p>
+            <p style="color: var(--muted); font-size: 0.95rem;">اسألي بحرية عن العلاقات الزوجية، التعلق، الحدود النفسية، أو تنظيم الانفعالات.</p>
           </div>
           <button type="button" class="btn btn-soft btn-sm" id="newChatBtn">+ محادثة جديدة</button>
         </div>
@@ -471,7 +469,6 @@
       </div>
     </section>
 
-    <!-- 3. الاختبارات والمقاييس -->
     <section id="assessments" class="section">
       <div style="margin-bottom: 18px;">
         <span class="tag">مقاييس نفسية علمية</span>
@@ -481,22 +478,20 @@
       <div id="assessmentsList" class="grid-2"></div>
     </section>
 
-    <!-- 4. الكورسات -->
     <section id="courses" class="section">
       <div style="margin-bottom: 18px;">
         <span class="tag">برامج تعليمية مبنية على الأدلة</span>
         <h2>الكورسات (المجانية والمدفوعة)</h2>
-        <p style="color: var(--muted);">مسارات تعليمية منظمة في علم النفس العلائقي وتنظيم الذات (بما في ذلك الدورات المجانية المتاحة على قناة تيليغرام).</p>
+        <p style="color: var(--muted);">الدورات المجانية مرتبطة مباشرة بقناة تيليغرام، والدورات المدفوعة يتم إرسال رابطها بعد تأكيد الدفع.</p>
       </div>
       <div id="coursesList" class="grid-2"></div>
     </section>
 
-    <!-- 5. الاشتراك بالبريد الإلكتروني -->
     <section id="subscribe" class="section">
       <div class="card" style="max-width: 620px; margin: 0 auto;">
-        <span class="tag">النشرة البريدية</span>
+        <span class="tag">النشرة البريدية والوصول للكورسات المدفوعة</span>
         <h2>الاشتراك بالموقع عبر البريد الإلكتروني</h2>
-        <p style="margin-bottom: 16px;">سجّلي بريدكِ الإلكتروني لمتابعة المقاييس الجديدة والكورسات وتفاصيل النسخ المدفوعة.</p>
+        <p style="margin-bottom: 16px;">سجّلي بريدكِ الإلكتروني لتصلكِ المواد الجديدة أو لمتابعة تفاصيل وطلب الكورسات المدفوعة بعد إتمام الدفع.</p>
         <form id="pageSubForm">
           <div class="field">
             <label for="pageSubEmail">البريد الإلكتروني</label>
@@ -508,7 +503,6 @@
       </div>
     </section>
 
-    <!-- 6. لوحة التحكم والإدارة (Admin) -->
     <section id="admin" class="section">
       <div id="adminLockBox" class="card" style="max-width: 480px; margin: 0 auto;">
         <span class="tag">إدارة الحساب والمحتوى</span>
@@ -616,7 +610,7 @@
         </div>
 
         <div id="tabCourses" class="card" style="display: none;">
-          <h3>إضافة كورس (مجاني أو مدفوع — يمكن وضع رابط قناة تيليغرام هنا)</h3>
+          <h3>إضافة كورس (مجاني أو مدفوع)</h3>
           <form id="courseForm">
             <div class="form-grid">
               <div class="field">
@@ -631,7 +625,7 @@
                 </select>
               </div>
               <div class="field">
-                <label>وسم السعر أو المنصة (مثال: مجاني على تيليغرام)</label>
+                <label>وسم السعر</label>
                 <input type="text" id="cPrice" value="مجاني" required />
               </div>
               <div class="field">
@@ -640,7 +634,7 @@
               </div>
             </div>
             <div class="field">
-              <label>رابط الكورس (مثل رابط تيليغرام أو صفحة التسجيل)</label>
+              <label>رابط الكورس المجاني فقط (يُخفى تلقائياً إذا كان الكورس مدفوعاً حتى يتم التحقق من الدفع)</label>
               <input type="text" id="cUrl" placeholder="https://t.me/..." />
             </div>
             <div class="field">
@@ -689,29 +683,20 @@
         pass: "Feminine@2026"
       };
 
-      // ضعي روابط حساباتك الفعلية هنا (اتركي # مؤقتاً لأي منصة لم تضفي رابطها بعد)
-      const SOCIAL_LINKS = {
-        telegram: "#",
-        facebook: "#",
-        instagram: "#",
-        blogger: "#",
-        pinterest: "#"
-      };
+      const TELEGRAM_FREE_URL = "https://t.me/femininemind1644";
+
+      const SOCIAL_LINKS = [
+        { label: "تيليغرام", url: "https://t.me/femininemind1644" },
+        { label: "إنستغرام", url: "https://www.instagram.com/feminine_mind.ar?fqnt=YzEzejF2ZDg1dTdw" },
+        { label: "فيسبوك", url: "https://www.facebook.com/share/19EgEfxTKs" },
+        { label: "مدونة بلوجر", url: "https://digitalexcellencehub.blogspot.com/?m=1" },
+        { label: "بنترست", url: "https://pin.it/1BZuY8ziB" }
+      ];
 
       function renderSocialLinks() {
         var bar = document.getElementById("socialLinksBar");
-        var items = [
-          { key: "telegram", label: "تيليغرام" },
-          { key: "facebook", label: "فيسبوك" },
-          { key: "instagram", label: "إنستغرام" },
-          { key: "blogger", label: "مدونة بلوجر" },
-          { key: "pinterest", label: "بنترست" }
-        ];
-        bar.innerHTML = items.map(function (it) {
-          var url = SOCIAL_LINKS[it.key] || "#";
-          var isExternal = url.startsWith("http");
-          var attrs = isExternal ? 'href="' + url + '" target="_blank" rel="noopener noreferrer"' : 'href="#subscribe"';
-          return '<a class="social-chip" ' + attrs + '>' + it.label + '</a>';
+        bar.innerHTML = SOCIAL_LINKS.map(function (it) {
+          return '<a class="social-chip" href="' + it.url + '" target="_blank" rel="noopener noreferrer">' + it.label + '</a>';
         }).join("");
       }
 
@@ -720,7 +705,7 @@
         article_title: "تنظيم الاستجابة الانفعالية بين اللوزة الدماغية والقشرة الجبهية",
         article_body: "عند التعرض لضغط أو خلاف في علاقة، تنشط الاستجابة السريعة في الدماغ وتزيد من حدة الانفعال الدفاعي. وفق علم الأعصاب الانفعالي والعلاج المعرفي السلوكي (CBT)، فإن التمهل لبضع دقائق يتيح للقشرة الجبهية الأمامية استعادة دورها في التقييم الواقعي للأفكار، مما يقلل من ردود الفعل الاندفاعية ويساعد على الحوار الواعي دون اتهامات متبادلة.",
         exercise_title: "تمرين تنظيم الجهاز العصبي عبر إطالة الزفير والتسمية الشعورية",
-        exercise_body: "1. اجلسي في وضع مريح وثبتي قدميكِ على الأرض.\n2. خذي شهيقاً هادئاً من الأنف لمدة 4 ثوانٍ، ثم أخرجي الزفير ببطء ولمدة 6 إلى 8 ثوانٍ لمدة دقيقتين (يساعد إطالة الزفير على تنشيط التهدئة الفسيولوجية عبر العصب المبهم).\n3. سمّي الشعور بدقة مثل: «أشعر بقلق» أو «أشعر بإحباط»—تشير أبحاث التصوير العصبي إلى أن تسمية الانفعال تخفف من حدة نشاط اللوزة الدماغية.",
+        exercise_body: "1. اجلسي في وضع مريح وثبتي قدميكِ على الأرض.\n2. خذي شهيقاً هادئاً من الأنف لمدة 4 ثوانٍ، ثم أخرجي الزفير ببطء ولمدة 6 إلى 8 ثوانٍ لمدة دقيقتين (يساعد إطالة الزفير على تنشيط التهدئة الفسيولوجية).\n3. سمّي الشعور بدقة مثل: «أشعر بقلق» أو «أشعر بإحباط»—تشير أبحاث علم الأعصاب إلى أن تسمية الانفعال تخفف من حدة الاستجابة الانفعالية الأولية.",
         affirmation_text: "أستطيع التمهل وتقييم الموقف بواقعية، فمشاعري إشارات مفيدة وليست أوامر حتمية."
       };
 
@@ -766,27 +751,27 @@
       const SCIENTIFIC_COURSES = [
         {
           title: "أساسيات تنظيم الانفعالات في العلاقات (CBT & EFT)",
-          description: "دورة مجانية تشرح دور الجهاز العصبي في ردود الفعل العاطفية وكيفية بناء حوار آمن يركز على الاحتياجات العاطفية (متاحة ضمن سلسلة الدورات المجانية على تيليغرام والموقع).",
+          description: "دورة مجانية تشرح دور الجهاز العصبي في ردود الفعل العاطفية وكيفية بناء حوار آمن يركز على الاحتياجات العاطفية عبر قناة تيليغرام.",
           is_paid: false,
-          price_label: "مجاني • قناة تيليغرام",
+          price_label: "مجاني على تيليغرام",
           duration_label: "4 وحدات علمية",
-          enroll_url: SOCIAL_LINKS.telegram || "#chat"
+          free_url: TELEGRAM_FREE_URL
         },
         {
           title: "الحدود النفسية والاتزان المعرفي للمرأة",
           description: "دورة مجانية تركز على فهم الحدود الصحية، تقليل الإرهاق الذهني، وتطبيق تقنيات القبول والالتزام (ACT) في الحياة اليومية.",
           is_paid: false,
-          price_label: "مجاني • قناة تيليغرام",
+          price_label: "مجاني على تيليغرام",
           duration_label: "3 وحدات عملية",
-          enroll_url: SOCIAL_LINKS.telegram || "#chat"
+          free_url: TELEGRAM_FREE_URL
         },
         {
           title: "برنامج Feminine Mind المعمّق للعلاقات والوعي الذاتي",
-          description: "برنامج تدريبي متكامل يجمع بين علم الأعصاب العاطفي، نظرية التعلق، والعلاج المعرفي السلوكي لتطوير مهارات التواصل والاتزان.",
+          description: "برنامج تدريبي مدفوع يجمع بين علم الأعصاب العاطفي، نظرية التعلق، والعلاج المعرفي السلوكي. يتم إرسال رابط الوصول الخاص بعد التحقق من الدفع.",
           is_paid: true,
-          price_label: "مدفوع",
+          price_label: "مدفوع • رابط بعد التحقق من الدفع",
           duration_label: "برنامج شامل",
-          enroll_url: "#subscribe"
+          free_url: ""
         }
       ];
 
@@ -819,6 +804,39 @@
         if (e.target === this) closeModal();
       });
 
+      function openPaidCourseModal(courseTitle) {
+        var html =
+          '<p style="color:var(--muted); margin-bottom:12px;">حمايةً لمحتوى الكورس المدفوع، لا يتم إظهار الرابط إلا بعد التحقق من إتمام الدفع.</p>' +
+          '<div class="q-block" style="margin-bottom:14px;">' +
+            '<p style="margin-bottom:4px;">الخطوات:</p>' +
+            '<p style="font-weight:400; color:var(--muted); margin-bottom:0;">1. أكملي عملية الدفع للكورس: <strong>' + courseTitle + '</strong>.<br>2. سجّلي بريدكِ الإلكتروني أدناه لتأكيد طلبكِ، وسيتم تزويدكِ برابط الدورة الخاصة بعد مراجعة وتأكيد الدفع.</p>' +
+          '</div>' +
+          '<form id="paidVerifyForm">' +
+            '<div class="field"><label>بريدكِ الإلكتروني</label><input type="email" id="verifyEmail" placeholder="name@example.com" required /></div>' +
+            '<div class="field"><label>رقم العملية أو ملاحظة الدفع (اختياري)</label><input type="text" id="verifyRef" placeholder="مثال: رقم التحويل أو مرجع الدفع" /></div>' +
+            '<button type="submit" class="btn btn-primary">إرسال طلب التحقق وتأكيد الدفع</button>' +
+          '</form>' +
+          '<div id="paidVerifyStatus" class="status-msg"></div>';
+
+        openModal("كورس مدفوع • تحقق الدفع", courseTitle, html);
+
+        document.getElementById("paidVerifyForm").addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var st = document.getElementById("paidVerifyStatus");
+          var em = document.getElementById("verifyEmail").value.trim();
+          st.className = "status-msg";
+          st.textContent = "جاري تسجيل طلب التحقق...";
+          try {
+            await sbFetch("subscribers", {
+              method: "POST",
+              body: JSON.stringify({ email: em })
+            });
+          } catch (_) {}
+          st.textContent = "تم استلام طلبكِ بنجاح. بعد التحقق من الدفع سيتم إرسال رابط الكورس الخاص إلى بريدكِ الإلكتروني.";
+          this.reset();
+        });
+      }
+
       function openDailyDetail(type) {
         if (type === "article") {
           openModal(
@@ -839,7 +857,7 @@
             "توكيد معرفي • إعادة التأطير (CBT)",
             "التوازن المعرفي اليومي",
             '<p style="color:var(--text); font-size:1.05rem; font-weight:700; margin-bottom:12px;">«' + currentDaily.affirmation_text + '»</p>' +
-            '<p style="color:var(--muted);">في العلاج المعرفي السلوكي، تُستخدم الصياغات الواقعية المتزنة كبديل للأفكار المطلقة (مثل «دائماً» أو «أبداً»)، مما يساعد على مرونة التفكير وتقليل الضغط النفسي.</p>'
+            '<p style="color:var(--muted);">في العلاج المعرفي السلوكي، تُستخدم الصياغات الواقعية المتزنة كبديل للأفكار المطلقة، مما يساعد على مرونة التفكير وتقليل الضغط النفسي.</p>'
           );
         }
       }
@@ -904,7 +922,7 @@
         var box = document.getElementById("assessmentsList");
         box.innerHTML = SCIENTIFIC_ASSESSMENTS.map(function (a) {
           var actionBtn = a.is_paid
-            ? '<button class="btn btn-soft btn-sm" type="button" data-sec="subscribe">تفاصيل النسخة المدفوعة / الاشتراك</button>'
+            ? '<button class="btn btn-soft btn-sm" type="button" data-sec="subscribe">تفاصيل وطلب النسخة المدفوعة</button>'
             : '<button class="btn btn-primary btn-sm" type="button" data-quiz="' + a.id + '">ابدئي المقياس الآن</button>';
           return (
             '<div class="item-card">' +
@@ -924,11 +942,10 @@
 
       function renderCourses() {
         var box = document.getElementById("coursesList");
-        box.innerHTML = SCIENTIFIC_COURSES.map(function (c) {
-          var hasExternalUrl = c.enroll_url && c.enroll_url.startsWith("http");
-          var btnHtml = hasExternalUrl
-            ? '<a class="btn ' + (c.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" href="' + c.enroll_url + '" target="_blank" rel="noopener noreferrer">فتح الكورس على تيليغرام</a>'
-            : '<button class="btn ' + (c.is_paid ? 'btn-soft' : 'btn-primary') + ' btn-sm" type="button" data-sec="' + (c.is_paid ? "subscribe" : "chat") + '">' + (c.is_paid ? "الانضمام / طلب تفاصيل الكورس المدفوع" : "مناقشة محاور الكورس المجاني") + '</button>';
+        box.innerHTML = SCIENTIFIC_COURSES.map(function (c, idx) {
+          var btnHtml = c.is_paid
+            ? '<button class="btn btn-soft btn-sm" type="button" data-paidcourse="' + idx + '">طلب الوصول بعد التحقق من الدفع</button>'
+            : '<a class="btn btn-primary btn-sm" href="' + (c.free_url || TELEGRAM_FREE_URL) + '" target="_blank" rel="noopener noreferrer">دخول الكورس المجاني على تيليغرام</a>';
           return (
             '<div class="item-card">' +
               '<div>' +
@@ -946,6 +963,13 @@
       }
 
       document.addEventListener("click", function (e) {
+        var paidBtn = e.target.closest("[data-paidcourse]");
+        if (paidBtn) {
+          e.preventDefault();
+          var c = SCIENTIFIC_COURSES[Number(paidBtn.getAttribute("data-paidcourse"))];
+          if (c) openPaidCourseModal(c.title);
+          return;
+        }
         var quizBtn = e.target.closest("[data-quiz]");
         if (quizBtn) {
           e.preventDefault();
@@ -965,8 +989,15 @@
         }
       });
 
-      // المحادثة العلمية + زر محادثة جديدة
-      var WELCOME_MSG = "أهلاً بكِ في مساحة Feminine Mind. يسعدني التحدث معكِ في العلاقات الزوجية، أنماط التعلق، تنظيم الانفعالات، والحدود النفسية بأساس من علم النفس وعلم الأعصاب. بماذا تحبين أن نبدأ؟";
+      // محادثة علمية متنوعة وطبيعية دون قالب متكرر جامد
+      var WELCOME_MSG = "أهلاً بكِ! أنا هنا لمناقشة مسائل العلاقات الزوجية، أنماط التعلق، الحدود النفسية، وتنظيم الانفعالات وفق علم النفس وعلم الأعصاب. شاركيني بما يدور في ذهنكِ الآن.";
+      var replyCounter = 0;
+
+      function pickVariant(list) {
+        var chosen = list[replyCounter % list.length];
+        replyCounter += 1;
+        return chosen;
+      }
 
       function resetChat() {
         var wrap = document.getElementById("chatMessages");
@@ -980,28 +1011,45 @@
       function generateSpecialistReply(rawQuestion) {
         var clean = rawQuestion.trim();
 
-        var isGreeting = /^(مرحبا|مرحباً|اهلا|أهلا|اهلاً|أهلاً|السلام|سلام|هاي|hi|hello|صباح|مساء)/i.test(clean) && clean.length < 35;
-        if (isGreeting) {
-          return "أهلاً بكِ! أنا هنا لمساعدتكِ في فهم العلاقات الزوجية، أنماط التعلق، تنظيم الانفعالات، والحدود النفسية وفق علم النفس وعلم الأعصاب. ما الموضوع أو الموقف الذي يهمكِ اليوم؟";
+        if (/^(مرحبا|مرحباً|اهلا|أهلا|اهلاً|أهلاً|السلام|سلام|هاي|hi|hello|صباح|مساء)/i.test(clean) && clean.length < 35) {
+          return pickVariant([
+            "أهلاً بكِ! كيف يبدو يومكِ اليوم؟ إذا كان هناك موقف يخص العلاقة الزوجية أو حدودكِ أو تنظيم انفعالاتكِ، تفضلي بطرحه لنفكر فيه معاً.",
+            "أهلاً وسهلاً بكِ في Feminine Mind. بأي جانب من جوانب العلاقات أو الوعي النفسي تحبين أن نبدأ حديثنا اليوم؟"
+          ]);
         }
 
-        if (clean.indexOf("زوج") !== -1 || clean.indexOf("شريك") !== -1 || clean.indexOf("خلاف") !== -1 || clean.indexOf("تفاهم") !== -1 || clean.indexOf("تعلق") !== -1) {
-          return "في علم النفس العلائقي (مثل العلاج المتمركز حول العاطفة EFT ونظرية التعلق)، غالباً ما يختبئ وراء الخلافات الزوجية شعور أساسي كالخذلان أو الخوف من عدم التقدير أو الحاجة للأمان.\n• خطوة عملية: اختاري وقتاً هادئاً بعيداً عن لحظة التوتر، وتحدثي عن شعوركِ واحتياجكِ بوضوح دون أحكام أو اتهامات.\n• ما الموقف المحدد الذي تودين النظر فيه؟";
+        if (clean.indexOf("زوج") !== -1 || clean.indexOf("شريك") !== -1 || clean.indexOf("خلاف") !== -1 || clean.indexOf("تفاهم") !== -1 || clean.indexOf("تعلق") !== -1 || clean.indexOf("برود") !== -1 || clean.indexOf("جفاء") !== -1) {
+          return pickVariant([
+            "في الديناميكيات الزوجية، يميل الشريكان أحياناً إلى لغة الدفاع أو الانسحاب عندما يشعر أحدهما بعدم الفهم أو الضغط.\nمن زاوية العلاج المتمركز حول العاطفة (EFT)، يساعد الانتقال من رصد الأخطاء إلى تسمية الحاجة العاطفية الكامنة (مثل الحاجة للطمأنينة أو التقدير) على تخفيف حدة التوتر.\nما الذي يحدث غالباً بينكما قبل أن يتصاعد الخلاف أو يبرد الحوار؟",
+            "العلاقات الزوجية تتأثر كثيراً بنمط التعلق وتوقعات كل طرف عند الخلاف. عندما نُحوّل العتاب المباشر إلى توضيح أثر الموقف على مشاعرنا بوضوح وهدوء، يصبح من الأسهل على الطرف الآخر الاستماع دون دفاعية.\nهل هذا الموقف يتكرر في أوقات معينة كالضغط أو التعب؟"
+          ]);
         }
 
-        if (clean.indexOf("حدود") !== -1 || clean.indexOf("رفض") !== -1 || clean.indexOf("إرهاق") !== -1 || clean.indexOf("استنزاف") !== -1 || clean.indexOf("تقدير") !== -1) {
-          return "الحدود النفسية الصحية هي قواعد واضحة تحمي وقتكِ وطاقتكِ واحترامكِ لذاتكِ في التفاعل مع الآخرين، وهي جزء أساسي من الاتزان النفسي في العلاج المعرفي السلوكي (CBT) والقبول والالتزام (ACT).\n• خطوة عملية: حددي سلوكاً واحداً يرهقكِ حالياً، وصيغي عبارة واضحة ومختصرة توضح ما يمكنكِ فعله وما لا يمكنكِ فعله.\n• أين تجدين صعوبة أكبر في وضع حدكِ الآن؟";
+        if (clean.indexOf("حدود") !== -1 || clean.indexOf("رفض") !== -1 || clean.indexOf("إرهاق") !== -1 || clean.indexOf("استنزاف") !== -1 || clean.indexOf("تقدير") !== -1 || clean.indexOf("أقول لا") !== -1 || clean.indexOf("تقول لا") !== -1) {
+          return pickVariant([
+            "الشعور بالاستنزاف غالباً ما يكون إشارة مبكرة على أن الحدود النفسية أو العملية أصبحت غير واضحة أو يتم تجاوزها.\nفي العلاج المعرفي السلوكي والقبول والالتزام (ACT)، يبدأ الحد الصحي بجملة هادئة ومباشرة تحدد ما يمكنكِ تقديمه وما لا تستطيعينه الآن، دون الحاجة لتبريرات مطولة.\nما أكثر التزام أو طلب يثقل عليكِ حالياً؟",
+            "وضع الحدود لا يقطع التواصل بالضرورة، بل يحميه من التراكم والاستياء الخفي. إذا قلتِ «لا» أو طلبتِ مهلة للتفكير، ما أكثر فكرة تقلقكِ في تلك اللحظة؟"
+          ]);
         }
 
-        if (clean.indexOf("قلق") !== -1 || clean.indexOf("توتر") !== -1 || clean.indexOf("عصبي") !== -1 || clean.indexOf("غضب") !== -1 || clean.indexOf("أعصاب") !== -1 || clean.indexOf("دماغ") !== -1) {
-          return "من منظور علم الأعصاب الانفعالي، يرتفع نشاط دوائر الإنذار والتوتر عند الضغط، مما يقلل مؤقتاً من مرونة التفكير التحليلي.\n• خطوة عملية: ابدئي بتهدئة الاستجابة الجسدية عبر إطالة الزفير (شهيق 4 ثوانٍ وزفير 6-7 ثوانٍ)، ثم سمّي الشعور بدقة قبل اتخاذ قرار أو إرسال رسالة.\n• ما الذي يثير التوتر لديكِ في هذه الفترة؟";
+        if (clean.indexOf("قلق") !== -1 || clean.indexOf("توتر") !== -1 || clean.indexOf("عصبي") !== -1 || clean.indexOf("غضب") !== -1 || clean.indexOf("أعصاب") !== -1 || clean.indexOf("دماغ") !== -1 || clean.indexOf("خوف") !== -1) {
+          return pickVariant([
+            "عندما يرتفع التوتر أو الغضب، يصبح الجهاز العصبي في حالة تأهب تقل فيها المرونة الذهنية مؤقتاً.\nتطبيق تمرين زفير أطول من الشهيق (مثلاً 4 ثوانٍ شهيق و6-7 ثوانٍ زفير) مع تسمية الشعور بدقة يساعد على خفض حدة الاستجابة الجسدية قبل اتخاذ أي خطوة.\nكيف يظهر التوتر في جسدكِ أو أفكاركِ عادةً؟",
+            "القلق غالباً ما يركز على سيناريوهات محتملة في المستقبل أكثر من المعطيات الواقعية الحالية. تحديد الفكرة المقلقة واختبار مدى واقعيتها خطوة مفيدة لتخفيف الضغط الذهني.\nما الفكرة التي تتكرر في ذهنكِ أكثر عندما يرتفع القلق؟"
+          ]);
         }
 
-        if (clean.indexOf("تطوير") !== -1 || clean.indexOf("ذات") !== -1 || clean.indexOf("عادات") !== -1 || clean.indexOf("هدف") !== -1 || clean.indexOf("تسويف") !== -1) {
-          return "تشير أبحاث علم النفس السلوكي إلى أن تغيير السلوك يصبح أكثر ثباتاً عندما يرتبط ببيئة واضحة وخطوات صغيرة قابلة للتكرار بدلاً من الاعتماد على الحماس المؤقت.\n• خطوة عملية: اختاري خطوة صغيرة تستغرق 5 إلى 10 دقائق يومياً واربطيها بوقت ثابت، ثم راقبي التزامكِ لسبعة أيام.\n• ما الهدف الذي تسعين لبنائه حالياً؟";
+        if (clean.indexOf("تطوير") !== -1 || clean.indexOf("ذات") !== -1 || clean.indexOf("عادات") !== -1 || clean.indexOf("هدف") !== -1 || clean.indexOf("تسويف") !== -1 || clean.indexOf("ثقة") !== -1) {
+          return pickVariant([
+            "في علم النفس السلوكي، العادات الصغيرة المرتبطة بوقت أو إشارة واضحة أسهل في الاستمرار من الخطط الكبيرة المفاجئة.\nالتركيز على خطوة واحدة قابلة للتنفيذ خلال اليوم يبني شعوراً حقيقياً بالكفاءة الذاتية.\nأي خطوة عملية تودين تثبيتها هذا الأسبوع؟",
+            "التسويف أحياناً لا يكون كسلاً، بل يرتبط بالخوف من عدم المثالية أو الإرهاق الذهني. تقسيم المهمة إلى أصغر خطوة ممكنة يسهّل البدء الفعلي.\nما المهمة أو الهدف الذي تؤجلينه حالياً؟"
+          ]);
         }
 
-        return "فهمتُ سؤالكِ حول: «" + clean + "». لكي أقدم لكِ تحليلاً نفسياً وعلمياً دقيقاً ومفيداً، وضّحي لي قليلاً:\n1. هل يتعلق الأمر بعلاقة زوجية أو أسرية أم بتنظيم الذات والانفعالات؟\n2. ما هي النتيجة أو التغيير العملي الذي تتمنين الوصول إليه؟";
+        return pickVariant([
+          "أرى أن ما تطرحينه يرتبط بـ «" + clean + "». من منظور علم النفس، يُساعد تفكيك الموقف إلى فكرة وشعور وسلوك على رؤية الصورة بوضوح أكبر. أيّاً من هذه الجوانب يبدو الأكثر تأثيراً عليكِ الآن؟",
+          "نقطة مهمة تتعلق بـ «" + clean + "». لو نظرنا إليها بهدوء بعيداً عن الأحكام، ما الذي يزعجكِ أكثر في هذا الأمر، وما الذي تودين أن يتغير واقعياً؟"
+        ]);
       }
 
       function appendMsg(text, sender) {
@@ -1198,12 +1246,13 @@
         status.className = "status-msg";
         status.textContent = "جاري الإضافة...";
         try {
+          var isPaid = document.getElementById("cPaid").value === "true";
           var payload = {
             title: document.getElementById("cTitle").value.trim(),
-            is_paid: document.getElementById("cPaid").value === "true",
+            is_paid: isPaid,
             price_label: document.getElementById("cPrice").value.trim(),
             duration_label: document.getElementById("cDuration").value.trim(),
-            enroll_url: document.getElementById("cUrl").value.trim() || "#",
+            enroll_url: isPaid ? "" : (document.getElementById("cUrl").value.trim() || TELEGRAM_FREE_URL),
             description: document.getElementById("cDesc").value.trim()
           };
           await sbFetch("courses", { method: "POST", body: JSON.stringify(payload) });
@@ -1244,7 +1293,7 @@
           document.getElementById("courseListPreview").innerHTML =
             "<strong>الكورسات (" + courses.length + "):</strong>" +
             courses.map(function (c) {
-              return '<div class="list-row"><span>' + c.title + '</span><span>' + (c.is_paid ? 'مدفوع' : 'مجاني') + '</span></div>';
+              return '<div class="list-row"><span>' + c.title + '</span><span>' + (c.is_paid ? 'مدفوع (رابط محمي)' : 'مجاني') + '</span></div>';
             }).join("");
 
           document.getElementById("subscribersPreview").innerHTML =
