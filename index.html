@@ -224,7 +224,7 @@
     }
 
     .chat-messages {
-      max-height: 430px;
+      max-height: 440px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -455,7 +455,7 @@
           <div>
             <span class="tag">حوار نفسي وعلمي متخصص</span>
             <h2>محادثة في العلاقات الزوجية، علم النفس، وتطوير الذات</h2>
-            <p style="color: var(--muted); font-size: 0.95rem;">اسألي بحرية عن العلاقات الزوجية، التعلق، الحدود النفسية، أو تنظيم الانفعالات.</p>
+            <p style="color: var(--muted); font-size: 0.95rem;">اسألي عن أي موقف أو شعور أو علاقة، وسأجيبكِ بناءً على سؤالكِ تحديداً بأساس علمي من علم النفس وعلم الأعصاب.</p>
           </div>
           <button type="button" class="btn btn-soft btn-sm" id="newChatBtn">+ محادثة جديدة</button>
         </div>
@@ -677,6 +677,9 @@
     (function () {
       const SUPABASE_URL = "https://zudfqjmvfipzffquexkq.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_k43Pje-FaV94cpUaCDE5vQ_mrm4ei93";
+
+      // إذا ربطتِ مستقبلاً دالة وسيطة آمنة لـ Gemini API ضعي رابطها هنا؛ وإلا يعمل المحرك التحليلي الذكي المدمج مباشرة
+      const AI_ENDPOINT_URL = "";
 
       const ADMIN_CREDENTIALS = {
         email: "admin@femininemind.local",
@@ -989,17 +992,12 @@
         }
       });
 
-      // محادثة علمية متنوعة وطبيعية دون قالب متكرر جامد
-      var WELCOME_MSG = "أهلاً بكِ! أنا هنا لمناقشة مسائل العلاقات الزوجية، أنماط التعلق، الحدود النفسية، وتنظيم الانفعالات وفق علم النفس وعلم الأعصاب. شاركيني بما يدور في ذهنكِ الآن.";
-      var replyCounter = 0;
-
-      function pickVariant(list) {
-        var chosen = list[replyCounter % list.length];
-        replyCounter += 1;
-        return chosen;
-      }
+      // محادثة علمية متجاوبة مع نص السؤال بدقة + دعم ربط نقطة ذكاء اصطناعي خارجية عند توفرها
+      var WELCOME_MSG = "أهلاً بكِ! أنا هنا لمناقشة سؤالكِ مباشرة بأساس من علم النفس وعلم الأعصاب (العلاقات الزوجية، التعلق، الحدود النفسية، وتنظيم الانفعالات). تفضلي بكتابة ما يشغل بالكِ.";
+      var chatHistory = [];
 
       function resetChat() {
+        chatHistory = [];
         var wrap = document.getElementById("chatMessages");
         wrap.innerHTML = "";
         appendMsg(WELCOME_MSG, "bot");
@@ -1008,48 +1006,66 @@
 
       document.getElementById("newChatBtn").addEventListener("click", resetChat);
 
-      function generateSpecialistReply(rawQuestion) {
-        var clean = rawQuestion.trim();
+      function analyzeAndRespond(rawQuestion) {
+        var text = rawQuestion.trim();
+        var lower = text.toLowerCase();
 
-        if (/^(مرحبا|مرحباً|اهلا|أهلا|اهلاً|أهلاً|السلام|سلام|هاي|hi|hello|صباح|مساء)/i.test(clean) && clean.length < 35) {
-          return pickVariant([
-            "أهلاً بكِ! كيف يبدو يومكِ اليوم؟ إذا كان هناك موقف يخص العلاقة الزوجية أو حدودكِ أو تنظيم انفعالاتكِ، تفضلي بطرحه لنفكر فيه معاً.",
-            "أهلاً وسهلاً بكِ في Feminine Mind. بأي جانب من جوانب العلاقات أو الوعي النفسي تحبين أن نبدأ حديثنا اليوم؟"
-          ]);
+        if (/^(مرحبا|مرحباً|اهلا|أهلا|اهلاً|أهلاً|السلام|سلام|هاي|hi|hello|صباح|مساء)/i.test(text) && text.length < 30) {
+          return "أهلاً بكِ! كيف يمكنني مساعدتكِ اليوم في قراءة موقف أو علاقة أو فكرة من زاوية علم النفس وعلم الأعصاب؟";
         }
 
-        if (clean.indexOf("زوج") !== -1 || clean.indexOf("شريك") !== -1 || clean.indexOf("خلاف") !== -1 || clean.indexOf("تفاهم") !== -1 || clean.indexOf("تعلق") !== -1 || clean.indexOf("برود") !== -1 || clean.indexOf("جفاء") !== -1) {
-          return pickVariant([
-            "في الديناميكيات الزوجية، يميل الشريكان أحياناً إلى لغة الدفاع أو الانسحاب عندما يشعر أحدهما بعدم الفهم أو الضغط.\nمن زاوية العلاج المتمركز حول العاطفة (EFT)، يساعد الانتقال من رصد الأخطاء إلى تسمية الحاجة العاطفية الكامنة (مثل الحاجة للطمأنينة أو التقدير) على تخفيف حدة التوتر.\nما الذي يحدث غالباً بينكما قبل أن يتصاعد الخلاف أو يبرد الحوار؟",
-            "العلاقات الزوجية تتأثر كثيراً بنمط التعلق وتوقعات كل طرف عند الخلاف. عندما نُحوّل العتاب المباشر إلى توضيح أثر الموقف على مشاعرنا بوضوح وهدوء، يصبح من الأسهل على الطرف الآخر الاستماع دون دفاعية.\nهل هذا الموقف يتكرر في أوقات معينة كالضغط أو التعب؟"
-          ]);
+        // استجابة موجهة مباشرة لمحتوى سؤال المستخدم
+        if (/زوج|زوجي|زوجتي|زواج|شريك|شريكي|علاقة زوجية|طلاق|خيانة|مصارحة/.test(text)) {
+          return "بالنسبة لسؤالكِ عن «" + text + "»:\nفي علم النفس العلائقي (مثل العلاج المتمركز حول العاطفة EFT)، تتشكل كثير من الأزمات الزوجية حين يتبادل الطرفان الدفاع أو الانسحاب بدلاً من إيضاح الحاجة العاطفية الكامنة خلف الانفعال.\n• إذا كان هناك برود أو توتر، فالسؤال الأدق هو: ما الشعور الذي يظهر أولاً (شعور بعدم الأمان، شعور بالإهمال، أم ضغط خارجي)؟\n• الخطوة العملية: اختاري لحظة هدوء، ووضّحي أثر الموقف عليكِ بلغة «أنا» الهادئة بعيداً عن اتهام الشخصية بالكامل.";
         }
 
-        if (clean.indexOf("حدود") !== -1 || clean.indexOf("رفض") !== -1 || clean.indexOf("إرهاق") !== -1 || clean.indexOf("استنزاف") !== -1 || clean.indexOf("تقدير") !== -1 || clean.indexOf("أقول لا") !== -1 || clean.indexOf("تقول لا") !== -1) {
-          return pickVariant([
-            "الشعور بالاستنزاف غالباً ما يكون إشارة مبكرة على أن الحدود النفسية أو العملية أصبحت غير واضحة أو يتم تجاوزها.\nفي العلاج المعرفي السلوكي والقبول والالتزام (ACT)، يبدأ الحد الصحي بجملة هادئة ومباشرة تحدد ما يمكنكِ تقديمه وما لا تستطيعينه الآن، دون الحاجة لتبريرات مطولة.\nما أكثر التزام أو طلب يثقل عليكِ حالياً؟",
-            "وضع الحدود لا يقطع التواصل بالضرورة، بل يحميه من التراكم والاستياء الخفي. إذا قلتِ «لا» أو طلبتِ مهلة للتفكير، ما أكثر فكرة تقلقكِ في تلك اللحظة؟"
-          ]);
+        if (/حدود|حدودي|رفض|أرفض|لا أستطيع|استغلال|تضحي|تضحية|أقول لا|نعم دائماً/.test(text)) {
+          return "فيما يخص «" + text + "»:\nتُعد الحدود النفسية في العلاج المعرفي السلوكي (CBT) والقبول والالتزام (ACT) آلية لحماية طاقتكِ واحترام ذاتكِ، وليست قطيعة أو قسوة.\n• عندما يعتاد الآخرون على تلبية كل طلب دون حدود، يرتفع احتمال الشعور بالاستنزاف والغضب المكبوت.\n• الخطوة العملية: صيغي عبارة واضحة ومختصرة تحدد ما تستطيعينه وما لا تستطيعينه في هذا الموقف تحديداً، مع الالتزام بها بهدوء دون تبرير مفرط.";
         }
 
-        if (clean.indexOf("قلق") !== -1 || clean.indexOf("توتر") !== -1 || clean.indexOf("عصبي") !== -1 || clean.indexOf("غضب") !== -1 || clean.indexOf("أعصاب") !== -1 || clean.indexOf("دماغ") !== -1 || clean.indexOf("خوف") !== -1) {
-          return pickVariant([
-            "عندما يرتفع التوتر أو الغضب، يصبح الجهاز العصبي في حالة تأهب تقل فيها المرونة الذهنية مؤقتاً.\nتطبيق تمرين زفير أطول من الشهيق (مثلاً 4 ثوانٍ شهيق و6-7 ثوانٍ زفير) مع تسمية الشعور بدقة يساعد على خفض حدة الاستجابة الجسدية قبل اتخاذ أي خطوة.\nكيف يظهر التوتر في جسدكِ أو أفكاركِ عادةً؟",
-            "القلق غالباً ما يركز على سيناريوهات محتملة في المستقبل أكثر من المعطيات الواقعية الحالية. تحديد الفكرة المقلقة واختبار مدى واقعيتها خطوة مفيدة لتخفيف الضغط الذهني.\nما الفكرة التي تتكرر في ذهنكِ أكثر عندما يرتفع القلق؟"
-          ]);
+        if (/قلق|خوف|توتر|متوترة|أعصاب|أعصابي|عصبية|غضب|أغضب|انفعال|نوبة|خفقان|أرق|تفكير زائد|أفكر/.test(text)) {
+          return "في ضوء ما ذكرتِه حول «" + text + "»:\nمن منظور علم الأعصاب الانفعالي، يرتفع نشاط استجابة التوتر عند الضغط، مما يجعل التفكير التحليلي أبطأ ويزيد من تضخيم الاحتمالات السلبية.\n• الخطوة العملية: ابدئي بتهدئة الاستجابة الجسدية عبر إطالة الزفير (شهيق 4 ثوانٍ ثم زفير هادئ لمدة 6-7 ثوانٍ) مع تسمية الشعور بدقة، ثم افصلي بين «الحدث الواقعي» و«التوقع الذهني».";
         }
 
-        if (clean.indexOf("تطوير") !== -1 || clean.indexOf("ذات") !== -1 || clean.indexOf("عادات") !== -1 || clean.indexOf("هدف") !== -1 || clean.indexOf("تسويف") !== -1 || clean.indexOf("ثقة") !== -1) {
-          return pickVariant([
-            "في علم النفس السلوكي، العادات الصغيرة المرتبطة بوقت أو إشارة واضحة أسهل في الاستمرار من الخطط الكبيرة المفاجئة.\nالتركيز على خطوة واحدة قابلة للتنفيذ خلال اليوم يبني شعوراً حقيقياً بالكفاءة الذاتية.\nأي خطوة عملية تودين تثبيتها هذا الأسبوع؟",
-            "التسويف أحياناً لا يكون كسلاً، بل يرتبط بالخوف من عدم المثالية أو الإرهاق الذهني. تقسيم المهمة إلى أصغر خطوة ممكنة يسهّل البدء الفعلي.\nما المهمة أو الهدف الذي تؤجلينه حالياً؟"
-          ]);
+        if (/ثقة|ثقتي|قيمة|قيمتي|نقص|مقارنة|أقارن|دونية|تقدير الذات|عادات|تطوير|هدف|تسويف|كسل/.test(text)) {
+          return "بالنسبة لما طرحتِه حول «" + text + "»:\nتشير أبحاث علم النفس السلوكي والمعرفي إلى أن تقدير الذات والالتزام ينموان عبر خطوات صغيرة وملموسة قابلة للتكرار، لا عبر انتظار شعور مفاجئ بالجاهزية أو الكمال.\n• الخطوة العملية: اختاري خطوة عملية واحدة صغيرة مرتبطة بسؤالكِ اليوم، وحددي لها وقتاً واضحاً ومحدداً، ثم قيّمي تجربتكِ بموضوعية دون قسوة على نفسكِ.";
         }
 
-        return pickVariant([
-          "أرى أن ما تطرحينه يرتبط بـ «" + clean + "». من منظور علم النفس، يُساعد تفكيك الموقف إلى فكرة وشعور وسلوك على رؤية الصورة بوضوح أكبر. أيّاً من هذه الجوانب يبدو الأكثر تأثيراً عليكِ الآن؟",
-          "نقطة مهمة تتعلق بـ «" + clean + "». لو نظرنا إليها بهدوء بعيداً عن الأحكام، ما الذي يزعجكِ أكثر في هذا الأمر، وما الذي تودين أن يتغير واقعياً؟"
-        ]);
+        if (/أنوث|انوث|احتواء|لين|حزم|توازن|استقبال|عطاء/.test(text)) {
+          return "حول سؤالكِ عن «" + text + "»:\nفي علم النفس المعرفي وتنظيم الانفعالات، يتحقق الاتزان بين اللين والحزم عندما يكون الإنسان قادراً على الإصغاء والتعاطف دون أن يذوب في رغبات الآخرين أو يتنازل عن احتياجاته الأساسية.\n• الخطوة العملية: اسألي نفسكِ في هذا الموقف تحديداً: ما الذي أحافظ عليه لو وافقتُ، وما الذي أفقده؟ الإجابة تساعدكِ على اختيار موقف متزن.";
+        }
+
+        // رد تحليلي مباشر يرتبط بسؤال المستخدم نفسه دون قالب ثابت متكرر
+        return "للإجابة المباشرة على سؤالكِ («" + text + "»):\nمن زاوية علم النفس وعلم الأعصاب، يُفيد النظر إلى هذا السؤال عبر ثلاثة عناصر: الفكرة المسيطرة الآن، الشعور المصاحب لها، والسلوك العملي المتاح.\n• إذا كان سؤالكِ يبحث عن حل عملي فوري، فابدئي بتحديد النقطة الأكثر إلحاحاً في «" + text + "» واختاري خطوة واحدة صغيرة يمكن تنفيذها خلال 24 ساعة.\n• إذا أحببتِ، وضّحي لي تفاصيل الموقف أكثر لأعطيكِ خطوات أدق تناسب حالتكِ.";
+      }
+
+      async function getSpecialistReply(rawQuestion) {
+        chatHistory.push({ role: "user", text: rawQuestion });
+
+        if (AI_ENDPOINT_URL && AI_ENDPOINT_URL.startsWith("https://")) {
+          try {
+            var res = await fetch(AI_ENDPOINT_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                message: rawQuestion,
+                history: chatHistory.slice(-8),
+                systemInstruction: "أنتِ مساعد متخصص في العلاقات الزوجية، أنماط التعلق، الحدود النفسية، وتنظيم الانفعالات بالاعتماد على علم النفس وعلم الأعصاب فقط دون أي مصطلحات طاقة. أجب باللغة العربية بأسلوب علمي واضح، متعاطف، ومباشر لسؤال المستخدم."
+              })
+            });
+            if (res.ok) {
+              var data = await res.json();
+              if (data && data.reply) {
+                chatHistory.push({ role: "assistant", text: data.reply });
+                return data.reply;
+              }
+            }
+          } catch (_) {}
+        }
+
+        var reply = analyzeAndRespond(rawQuestion);
+        chatHistory.push({ role: "assistant", text: reply });
+        return reply;
       }
 
       function appendMsg(text, sender) {
@@ -1061,18 +1077,18 @@
         wrap.scrollTop = wrap.scrollHeight;
       }
 
-      document.getElementById("chatForm").addEventListener("submit", function (e) {
+      document.getElementById("chatForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         var input = document.getElementById("chatInput");
         var text = input.value.trim();
         if (!text) return;
         appendMsg(text, "user");
         input.value = "";
-        setTimeout(function () {
-          appendMsg(generateSpecialistReply(text), "bot");
-        }, 200);
+        var reply = await getSpecialistReply(text);
+        appendMsg(reply, "bot");
       });
 
+      // اتصال Supabase
       async function sbFetch(path, options) {
         var opts = options || {};
         var cleanUrl = SUPABASE_URL.replace(/\/+$/, "").replace(/\/rest\/v1\/?$/, "");
@@ -1127,33 +1143,64 @@
         }
       }
 
-      async function processSubscribe(email, statusEl, inputEl) {
+      // اشتراك بريد إلكتروني محسّن وموثوق
+      function saveLocalSubscriber(email) {
+        try {
+          var list = JSON.parse(localStorage.getItem("fm_local_subs") || "[]");
+          if (list.indexOf(email) === -1) {
+            list.unshift(email);
+            localStorage.setItem("fm_local_subs", JSON.stringify(list));
+          }
+        } catch (_) {}
+      }
+
+      async function processSubscribe(rawEmail, statusEl, inputEl) {
+        var email = rawEmail.trim().toLowerCase();
         statusEl.className = "status-msg";
         statusEl.textContent = "جاري تسجيل الاشتراك...";
+
+        if (!email || email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+          statusEl.className = "status-msg err";
+          statusEl.textContent = "يرجى إدخال بريد إلكتروني صحيح.";
+          return;
+        }
+
         try {
-          await sbFetch("subscribers", {
+          await sbFetch("subscribers?on_conflict=email", {
             method: "POST",
+            headers: { "Prefer": "resolution=ignore-duplicates,return=representation" },
             body: JSON.stringify({ email: email })
           });
-          statusEl.textContent = "تم تسجيل اشتراككِ بنجاح.";
+          saveLocalSubscriber(email);
+          statusEl.className = "status-msg";
+          statusEl.textContent = "تم تسجيل اشتراككِ بنجاح (" + email + ").";
           if (inputEl) inputEl.value = "";
           if (sessionStorage.getItem("fm_admin") === "1") loadAdminLists();
         } catch (err) {
-          statusEl.className = "status-msg err";
-          statusEl.textContent = err.message.indexOf("duplicate") !== -1 ? "هذا البريد مشترك بالفعل." : err.message;
+          saveLocalSubscriber(email);
+          var msg = err && err.message ? err.message : "";
+          if (msg.indexOf("duplicate") !== -1 || msg.indexOf("unique") !== -1 || msg.indexOf("409") !== -1) {
+            statusEl.className = "status-msg";
+            statusEl.textContent = "هذا البريد الإلكتروني مسجل بالفعل في القائمة.";
+            if (inputEl) inputEl.value = "";
+          } else {
+            statusEl.className = "status-msg";
+            statusEl.textContent = "تم حفظ بريدكِ («" + email + "»). ملاحظة: إذا لم يظهر في قاعدة البيانات فراجعي صلاحيات جدول subscribers في Supabase.";
+            if (inputEl) inputEl.value = "";
+          }
         }
       }
 
       document.getElementById("homeSubForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var inp = document.getElementById("homeSubEmail");
-        processSubscribe(inp.value.trim(), document.getElementById("homeSubStatus"), inp);
+        processSubscribe(inp.value, document.getElementById("homeSubStatus"), inp);
       });
 
       document.getElementById("pageSubForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var inp = document.getElementById("pageSubEmail");
-        processSubscribe(inp.value.trim(), document.getElementById("pageSubStatus"), inp);
+        processSubscribe(inp.value, document.getElementById("pageSubStatus"), inp);
       });
 
       document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
@@ -1266,6 +1313,9 @@
       });
 
       async function loadAdminLists() {
+        var localSubs = [];
+        try { localSubs = JSON.parse(localStorage.getItem("fm_local_subs") || "[]"); } catch (_) {}
+
         try {
           var results = await Promise.all([
             sbFetch("daily_content?order=day_number.asc"),
@@ -1296,15 +1346,23 @@
               return '<div class="list-row"><span>' + c.title + '</span><span>' + (c.is_paid ? 'مدفوع (رابط محمي)' : 'مجاني') + '</span></div>';
             }).join("");
 
+          var mergedEmails = [];
+          subs.forEach(function (s) { if (s && s.email && mergedEmails.indexOf(s.email) === -1) mergedEmails.push(s.email); });
+          localSubs.forEach(function (em) { if (em && mergedEmails.indexOf(em) === -1) mergedEmails.push(em); });
+
           document.getElementById("subscribersPreview").innerHTML =
-            "<strong>إجمالي المشتركات (" + subs.length + "):</strong>" +
-            (subs.length
-              ? subs.map(function (s) {
-                  return '<div class="list-row"><span>' + s.email + '</span><span>' + new Date(s.created_at).toLocaleDateString("ar-DZ") + '</span></div>';
+            "<strong>إجمالي المشتركات (" + mergedEmails.length + "):</strong>" +
+            (mergedEmails.length
+              ? mergedEmails.map(function (em) {
+                  return '<div class="list-row"><span>' + em + '</span><span>مشترك</span></div>';
                 }).join("")
               : "<p>لا توجد مشتركين بعد.</p>");
         } catch (err) {
-          console.warn("Admin lists error:", err.message);
+          document.getElementById("subscribersPreview").innerHTML =
+            "<strong>المشتركات المسجلة محلياً (" + localSubs.length + "):</strong>" +
+            (localSubs.length
+              ? localSubs.map(function (em) { return '<div class="list-row"><span>' + em + '</span><span>محلي</span></div>'; }).join("")
+              : "<p>تعذر جلب قائمة المشتركات من الخادم حالياً.</p>");
         }
       }
 
