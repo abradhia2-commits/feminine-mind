@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feminine Mind — مساحة الوعي والتأمل</title>
+  <style>
+    :root {
+      --bg: #fdf8f6;
+      --card: #ffffff;
+      --ink: #2e2427;
+      --muted: #78666c;
+      --accent: #c98b9b;
+      --border: #efe2e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 18px 64px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+    p.subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .lesson-title {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+    .lesson-summary {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      margin-bottom: 14px;
+      background: #fffdfd;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Feminine Mind</h1>
+      <p class="subtitle">دروس الوعي الذاتي ومساحة التأمل اليومية</p>
+    </header>
+
+    <section aria-label="الدروس">
+      <h2>الدروس</h2>
+      <div id="lessons-list">جاري تحميل الدروس...</div>
+    </section>
+
+    <section class="card" aria-label="سجل التأملات" style="margin-top: 28px;">
+      <h2>اكتبي تأملكِ اليوم</h2>
+      <form id="reflection-form">
+        <label for="user_email">البريد الإلكتروني</label>
+        <input id="user_email" type="email" required placeholder="example@email.com" />
+
+        <label for="note">تأملكِ أو ملاحظتكِ</label>
+        <textarea id="note" rows="4" required placeholder="اكتبي ما تشعرين به اليوم..."></textarea>
+
+        <button type="submit">حفظ التأمل</button>
+        <div id="status"></div>
+      </form>
+    </section>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // ضعي هنا رابط مشروعك ومفتاح Publishable / anon العام من Supabase
+    const SUPABASE_URL = "PUT_YOUR_SUPABASE_URL_HERE";
+    const SUPABASE_ANON_KEY = "PUT_YOUR_SUPABASE_ANON_KEY_HERE";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const lessonsContainer = document.getElementById("lessons-list");
+    const form = document.getElementById("reflection-form");
+    const statusEl = document.getElementById("status");
+
+    async function loadLessons() {
+      const { data, error } = await supabase
+        .from("lessons")
+        .select("id, title, summary, content")
+        .order("id", { ascending: true });
+
+      if (error) {
+        lessonsContainer.innerHTML = `<div class="card">تعذر تحميل الدروس حالياً.</div>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        lessonsContainer.innerHTML = `<div class="card">لا توجد دروس مضافة بعد في جدول lessons.</div>`;
+        return;
+      }
+
+      lessonsContainer.innerHTML = data
+        .map(
+          (lesson) => `
+          <article class="card">
+            <h3 class="lesson-title">${lesson.title ?? ""}</h3>
+            <p class="lesson-summary">${lesson.summary ?? ""}</p>
+            <div>${lesson.content ?? ""}</div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "جاري الحفظ...";
+
+      const user_email = document.getElementById("user_email").value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      const { error } = await supabase
+        .from("reflections")
+        .insert([{ user_email, note }]);
+
+      if (error) {
+        statusEl.textContent = "حدث خطأ أثناء الحفظ. تحققي من إعدادات الصلاحيات في Supabase.";
+        return;
+      }
+
+      form.reset();
+      statusEl.textContent = "تم حفظ تأملكِ بنجاح.";
+    });
+
+    loadLessons();
+  </script>
+</body>
+</html>
