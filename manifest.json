@@ -1,0 +1,23 @@
+{
+  "name": "Feminine Mind",
+  "short_name": "Feminine Mind",
+  "description": "علم النفس، علم الأعصاب، العلاقات، الأنوثة المتزنة، والفصول الداخلية للمرأة.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf8f6",
+  "theme_color": "#b86b77",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
