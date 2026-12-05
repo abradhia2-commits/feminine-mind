@@ -204,6 +204,18 @@
     .card h2, .card h3, .item-card h3, .payment-box h3 { font-size: 1.15rem; margin-bottom: 8px; }
     .card p, .item-card p, .payment-box p { color: var(--muted); font-size: 0.95rem; white-space: pre-line; }
 
+    .sub-detail-block {
+      margin-bottom: 10px;
+    }
+
+    .sub-detail-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+
     .read-link {
       margin-top: 10px;
       display: inline-block;
@@ -567,89 +579,31 @@
       </div>
     </section>
 
+    <!-- باب المنتجات الرقمية للمشتركين: يعرض فقط وصف المنتج، خيار الوصول، ووسيلة الدفع -->
     <section id="digital_products" class="section">
       <div class="season-banner">
-        <span class="tag paid">المنتجات الرقمية • PDF • PNG • HTML</span>
+        <span class="tag paid">المنتجات الرقمية للمشتركين</span>
         <h2>باب المنتجات الرقمية ووسائل الدفع</h2>
-        <p style="color:var(--muted);">أضيفي منتجاتكِ بصيغ <strong>PDF</strong> أو <strong>PNG</strong> أو <strong>HTML</strong> وحددي ما إذا كان المنتج <strong>مجاني</strong> أو <strong>مدفوع</strong> مع رابط التحميل والفتح على هاتف المشتري بعد إتمام الدفع.</p>
+        <p style="color:var(--muted);">استعرضي وصف كل منتج رقمي وخيار الوصول ووسيلة الدفع المناسبة لكِ.</p>
       </div>
 
       <div class="card">
-        <span class="tag">إضافة / تحديث منتج رقمي</span>
-        <h3>إضافة منتج رقمي جديد</h3>
-        <form id="digitalProductForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="dpTitle">اسم المنتج الرقمي</label>
-              <input type="text" id="dpTitle" placeholder="مثال: دليل الفصول الداخلية" required />
-            </div>
-            <div class="field">
-              <label for="dpType">نوع الملف / الصيغة</label>
-              <select id="dpType">
-                <option value="PDF">PDF</option>
-                <option value="PNG">PNG</option>
-                <option value="HTML">HTML</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dpAccess">خيار الوصول (مجاني أو مدفوع)</label>
-              <select id="dpAccess">
-                <option value="paid">مدفوع (يُفتح رابط التحميل بعد تأكيد الدفع)</option>
-                <option value="free">مجاني (تحميل وفتح مباشر على الهاتف)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dpPrice">السعر أو الوسم (اختياري)</label>
-              <input type="text" id="dpPrice" placeholder="مثال: 15$ أو مجاني" />
-            </div>
-          </div>
-
-          <div class="form-grid">
-            <div class="field">
-              <label for="dpUrl">رابط تحميل / فتح المنتج على الهاتف (اختياري الآن)</label>
-              <input type="url" id="dpUrl" placeholder="https://..." />
-            </div>
-            <div class="field">
-              <label for="dpFile">رفع ملف من الجهاز لاحقاً (PDF / PNG / HTML)</label>
-              <input type="file" id="dpFile" accept=".pdf,.png,.html,application/pdf,image/png,text/html" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="dpDesc">وصف المنتج (اختياري)</label>
-            <textarea id="dpDesc" rows="2" placeholder="وصف مختصر للمنتج..."></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary">حفظ المنتج الرقمي</button>
-        </form>
-        <div id="dpStatus" class="status-msg"></div>
-      </div>
-
-      <div class="card">
-        <span class="tag">قائمة المنتجات</span>
-        <h3>المنتجات الرقمية المتاحة</h3>
+        <span class="tag">المنتجات المتاحة</span>
+        <h3>المنتجات الرقمية</h3>
         <div id="digitalProductsList" class="grid-2"></div>
       </div>
 
       <div class="card">
         <span class="tag">وسائل الدفع المتاحة</span>
         <h3>طرق الدفع</h3>
-        <p style="margin-bottom:14px;">يمكنكِ تعبئة بيانات الحسابات وروابط الدفع يدوياً من لوحة الإدارة أو مباشرة من الحقول المخصصة بالأسفل متى شئتِ.</p>
+        <p style="margin-bottom:14px;">اختاري وسيلة الدفع المناسبة لإتمام الطلب، ويمكن إدارة بيانات الحسابات من لوحة الإدارة.</p>
 
         <div class="grid-3">
           <div class="payment-box">
             <div>
               <span class="tag">الجزائر • CCP / حساب الوكيل</span>
               <h3>حساب الوكيل الجزائري</h3>
-              <p>للدفع عبر الحساب الجاري الجزائري / CCP أو عبر الوكيل الجزائري دون إظهار رقم الهاتف في نص الصفحة.</p>
-              <div class="field" style="margin-top:10px;">
-                <label for="manualAgentWaUrl">رابط واتساب الوكيل الجزائري (يُعبأ يدوياً لاحقاً)</label>
-                <input type="url" id="manualAgentWaUrl" placeholder="https://wa.me/..." />
-              </div>
-              <div class="field">
-                <label for="manualAgentNote">بيانات أو ملاحظة الدفع الجزائري (تُعبأ يدوياً لاحقاً)</label>
-                <input type="text" id="manualAgentNote" placeholder="مثال: حساب CCP / تفاصيل الوكيل..." />
-              </div>
+              <p>للدفع عبر الحساب الجاري الجزائري / CCP أو عبر الوكيل الجزائري.</p>
             </div>
             <div class="wa-row">
               <a id="agentWaIconBtn" class="wa-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="واتساب حساب الوكيل الجزائري" title="تواصل عبر واتساب مع حساب الوكيل الجزائري">
@@ -657,7 +611,6 @@
                   <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.23-8.4zm-8.48 18.32h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
                 </svg>
               </a>
-              <button type="button" class="btn btn-soft btn-sm" id="saveAgentPaymentBtn">حفظ بيانات الوكيل</button>
             </div>
             <div class="manual-slot" id="agentPaymentPreview">لم تُدخل بيانات حساب الوكيل الجزائري بعد.</div>
           </div>
@@ -667,13 +620,8 @@
               <span class="tag">دفع دولي</span>
               <h3>PayPal</h3>
               <p>للدفع الدولي عبر بايبال.</p>
-              <div class="field" style="margin-top:10px;">
-                <label for="manualPaypal">رابط أو حساب PayPal (يُعبأ يدوياً لاحقاً)</label>
-                <input type="text" id="manualPaypal" placeholder="يُترك فارغاً الآن أو يُملأ لاحقاً..." />
-              </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn btn-soft btn-sm" id="savePaypalBtn">حفظ PayPal</button>
               <a id="paypalActionLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">فتح رابط PayPal</a>
             </div>
             <div class="manual-slot" id="paypalPreview">لم تُدخل بيانات PayPal بعد.</div>
@@ -684,19 +632,13 @@
               <span class="tag">عملات رقمية</span>
               <h3>Binance</h3>
               <p>للدفع عبر منصة Binance.</p>
-              <div class="field" style="margin-top:10px;">
-                <label for="manualBinance">معرّف أو عنوان أو رابط Binance (يُعبأ يدوياً لاحقاً)</label>
-                <input type="text" id="manualBinance" placeholder="يُترك فارغاً الآن أو يُملأ لاحقاً..." />
-              </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button type="button" class="btn btn-soft btn-sm" id="saveBinanceBtn">حفظ Binance</button>
               <a id="binanceActionLink" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">فتح رابط Binance</a>
             </div>
             <div class="manual-slot" id="binancePreview">لم تُدخل بيانات Binance بعد.</div>
           </div>
         </div>
-        <div id="paymentSaveStatus" class="status-msg"></div>
       </div>
     </section>
 
@@ -945,9 +887,117 @@
 
         <div class="admin-tabs">
           <button class="btn btn-primary btn-sm" type="button" data-admintab="tabEditor">إضافة محتوى أو مقياس (يدوياً أو HTML)</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabProductsAdmin">إدارة المنتجات الرقمية والدفع</button>
           <button class="btn btn-soft btn-sm" type="button" data-admintab="tabCoursesAdmin">إدارة الكورسات (مجاني / مدفوع)</button>
           <button class="btn btn-soft btn-sm" type="button" data-admintab="tabSubscribers">المشتركات وطلبات الدفع</button>
           <button class="btn btn-soft btn-sm" type="button" data-admintab="tabAppGuide">تجهيز تطبيق Google Play (خاص بالإدارة)</button>
+        </div>
+
+        <!-- تبويب إدارة المنتجات الرقمية ووسائل الدفع (خاص بالإدارة فقط) -->
+        <div id="tabProductsAdmin" class="card" style="display: none;">
+          <span class="tag">خاص بالإدارة فقط</span>
+          <h3>إضافة منتج رقمي جديد وإدارة وسائل الدفع</h3>
+          <p style="margin-bottom:14px;">اسم المنتج، نوع الملف، رابط التحميل، ورفع الملف تُحفظ هنا فقط ولا تظهر للمشتركين؛ يظهر للمشترك فقط: وصف المنتج، خيار الوصول، ووسيلة الدفع.</p>
+
+          <form id="digitalProductForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="dpTitle">اسم المنتج الرقمي (للإدارة)</label>
+                <input type="text" id="dpTitle" placeholder="مثال: دليل الفصول الداخلية" required />
+              </div>
+              <div class="field">
+                <label for="dpType">نوع الملف / الصيغة (للإدارة)</label>
+                <select id="dpType">
+                  <option value="PDF">PDF</option>
+                  <option value="PNG">PNG</option>
+                  <option value="HTML">HTML</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dpAccess">خيار الوصول (يظهر للمشترك)</label>
+                <select id="dpAccess">
+                  <option value="paid">مدفوع — وصول بعد تأكيد الدفع</option>
+                  <option value="free">مجاني — وصول مباشر للمشتركين</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="dpPayment">وسيلة الدفع (تظهر للمشترك)</label>
+                <select id="dpPayment">
+                  <option value="حساب الوكيل الجزائري / CCP • PayPal • Binance">حساب الوكيل الجزائري / CCP • PayPal • Binance</option>
+                  <option value="حساب الوكيل الجزائري / CCP">حساب الوكيل الجزائري / CCP</option>
+                  <option value="PayPal">PayPal</option>
+                  <option value="Binance">Binance</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="dpUrl">رابط تحميل / فتح المنتج (للإدارة)</label>
+                <input type="url" id="dpUrl" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label for="dpFile">رفع ملف من الجهاز (PDF / PNG / HTML — للإدارة)</label>
+                <input type="file" id="dpFile" accept=".pdf,.png,.html,application/pdf,image/png,text/html" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="dpDesc">وصف المنتج (يظهر للمشترك)</label>
+              <textarea id="dpDesc" rows="2" placeholder="اكتبي وصف المنتج الذي سيظهر للمشترك..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">حفظ المنتج الرقمي</button>
+          </form>
+          <div id="dpStatus" class="status-msg"></div>
+
+          <div class="list-preview" id="adminProductsList"></div>
+
+          <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border);">
+            <h4>تحديث بيانات وسائل الدفع</h4>
+            <div class="grid-3" style="margin-top:12px;">
+              <div class="payment-box">
+                <div>
+                  <span class="tag">الجزائر • CCP / حساب الوكيل</span>
+                  <h4>حساب الوكيل الجزائري</h4>
+                  <div class="field" style="margin-top:10px;">
+                    <label for="manualAgentWaUrl">رابط واتساب الوكيل الجزائري</label>
+                    <input type="url" id="manualAgentWaUrl" placeholder="https://wa.me/..." />
+                  </div>
+                  <div class="field">
+                    <label for="manualAgentNote">بيانات أو ملاحظة الدفع الجزائري</label>
+                    <input type="text" id="manualAgentNote" placeholder="مثال: حساب CCP / تفاصيل الوكيل..." />
+                  </div>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" id="saveAgentPaymentBtn">حفظ بيانات الوكيل</button>
+              </div>
+
+              <div class="payment-box">
+                <div>
+                  <span class="tag">دفع دولي</span>
+                  <h4>PayPal</h4>
+                  <div class="field" style="margin-top:10px;">
+                    <label for="manualPaypal">رابط أو حساب PayPal</label>
+                    <input type="text" id="manualPaypal" placeholder="https://paypal.me/..." />
+                  </div>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" id="savePaypalBtn">حفظ PayPal</button>
+              </div>
+
+              <div class="payment-box">
+                <div>
+                  <span class="tag">عملات رقمية</span>
+                  <h4>Binance</h4>
+                  <div class="field" style="margin-top:10px;">
+                    <label for="manualBinance">معرّف أو عنوان أو رابط Binance</label>
+                    <input type="text" id="manualBinance" placeholder="Pay ID / رابط..." />
+                  </div>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" id="saveBinanceBtn">حفظ Binance</button>
+              </div>
+            </div>
+            <div id="paymentSaveStatus" class="status-msg"></div>
+          </div>
         </div>
 
         <div id="tabEditor" class="card">
@@ -1048,7 +1098,7 @@
         <div id="tabAppGuide" class="card" style="display: none;">
           <h3>دليل الإدارة لتحويل الموقع إلى تطبيق Google Play</h3>
           <p>1. إضافة ملف manifest.json وملف sw.js وأيقونة مربعة 512×512 بكسل في مجلد الموقع على GitHub.
-2. توليد حزمة .aab عبر أداة PWABuilder.com بإدخال رابط موقعكِ على Netlify.
+2. توليد حزمة .aab عبر أداة PWABuilder.com بإدخال رابط موقعكِ على Cloudflare Pages أو Netlify.
 3. رفع ملف .aab على حسابكِ في Google Play Console.</p>
         </div>
       </div>
@@ -1537,7 +1587,7 @@
           waBtn.onclick = function (ev) {
             if (!cfg.agentWaUrl || !/^https?:\/\//i.test(cfg.agentWaUrl.trim())) {
               ev.preventDefault();
-              openModal("حساب الوكيل الجزائري", "إضافة رابط واتساب الوكيل", "<p>أدخلي رابط واتساب الوكيل الجزائري في خانة التعبئة اليدوية ثم اضغطي «حفظ بيانات الوكيل».</p>");
+              openModal("حساب الوكيل الجزائري", "تواصل حساب الوكيل الجزائري", "<p>أدخلي رابط واتساب الوكيل الجزائري من لوحة الإدارة ليتم تفعيله مباشرة.</p>");
             }
           };
         }
@@ -1545,7 +1595,7 @@
         var agentPrev = document.getElementById("agentPaymentPreview");
         if (agentPrev) {
           var parts = [];
-          if (cfg.agentWaUrl) parts.push("رابط الواتساب محفوظ");
+          if (cfg.agentWaUrl) parts.push("واتساب الوكيل مفعّل");
           if (cfg.agentNote) parts.push(cfg.agentNote);
           agentPrev.textContent = parts.length ? parts.join(" • ") : "لم تُدخل بيانات حساب الوكيل الجزائري بعد.";
         }
@@ -1613,7 +1663,7 @@
         var targetUrl = prod.url || localDataUrl;
 
         if (!targetUrl) {
-          openModal("ملف المنتج", prod.title, "<p>لم يُرفق ملف أو رابط تحميل لهذا المنتج بعد. يمكنكِ إضافته في أي وقت.</p>");
+          openModal("ملف المنتج", "متابعة الوصول", "<p>سيتم إتاحة الملف أو رابط الوصول فور تأكيد الطلب.</p>");
           return;
         }
 
@@ -1621,7 +1671,7 @@
           try {
             var b64 = localDataUrl.split(",")[1] || "";
             var htmlStr = decodeURIComponent(escape(atob(b64)));
-            openModal("معاينة HTML (" + prod.title + ")", prod.title, '<div style="border:1px solid var(--border); border-radius:12px; padding:12px;">' + htmlStr + '</div>');
+            openModal("محتوى المنتج", "عرض المحتوى", '<div style="border:1px solid var(--border); border-radius:12px; padding:12px;">' + htmlStr + '</div>');
             return;
           } catch (_) {}
         }
@@ -1630,7 +1680,7 @@
         if (!win) {
           var a = document.createElement("a");
           a.href = targetUrl;
-          a.download = (prod.title || "product") + "." + (prod.type || "pdf").toLowerCase();
+          a.download = "digital-product." + (prod.type || "pdf").toLowerCase();
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           document.body.appendChild(a);
@@ -1639,30 +1689,30 @@
         }
       }
 
+      /* واجهة المشترك: تعرض فقط وصف المنتج، خيار الوصول، ووسيلة الدفع */
       function renderDigitalProducts() {
         var box = document.getElementById("digitalProductsList");
         if (!box) return;
         var list = getDigitalProducts();
         if (!list.length) {
-          box.innerHTML = '<p style="color:var(--muted);">لم تُضف منتجات رقمية بعد. استخدمي النموذج أعلاه لإضافة منتج بصيغة PDF أو PNG أو HTML.</p>';
+          box.innerHTML = '<p style="color:var(--muted);">لا توجد منتجات رقمية معروضة حالياً.</p>';
           return;
         }
 
         box.innerHTML = list.map(function (prod) {
           var isFree = prod.access === "free";
-          var badge = isFree
-            ? '<span class="tag free">مجاني • ' + prod.type + '</span>'
-            : '<span class="tag paid">مدفوع • ' + prod.type + '</span>';
+          var accessText = isFree ? "وصول مجاني" : "وصول مدفوع";
+          var paymentText = prod.paymentMethod || "حساب الوكيل الجزائري / CCP • PayPal • Binance";
           var actionBtn = isFree
-            ? '<button type="button" class="btn btn-primary btn-sm" data-openfreeprod="' + prod.id + '">تحميل وفتح المنتج</button>'
-            : '<button type="button" class="btn btn-primary btn-sm" data-payprod="' + prod.id + '">إتمام الدفع وفتح التحميل</button>';
+            ? '<button type="button" class="btn btn-primary btn-sm" data-openfreeprod="' + prod.id + '">متابعة خيار الوصول</button>'
+            : '<button type="button" class="btn btn-primary btn-sm" data-payprod="' + prod.id + '">متابعة الدفع والوصول</button>';
 
           return (
             '<div class="item-card">' +
               '<div>' +
-                '<div class="item-top">' + badge + (prod.price ? '<span><strong>' + prod.price + '</strong></span>' : '') + '</div>' +
-                '<h3>' + prod.title + '</h3>' +
-                (prod.desc ? '<p>' + prod.desc + '</p>' : '') +
+                '<div class="sub-detail-block"><span class="sub-detail-label">وصف المنتج</span><p>' + (prod.desc || "منتج رقمي متخصص في الوعي والاتزان النفسي.") + '</p></div>' +
+                '<div class="sub-detail-block"><span class="sub-detail-label">خيار الوصول</span><span class="tag ' + (isFree ? "free" : "paid") + '" style="margin-bottom:0;">' + accessText + '</span></div>' +
+                '<div class="sub-detail-block"><span class="sub-detail-label">وسيلة الدفع</span><p>' + paymentText + '</p></div>' +
               '</div>' +
               '<div>' + actionBtn + '</div>' +
             '</div>'
@@ -1670,12 +1720,34 @@
         }).join("");
       }
 
+      /* قائمة الإدارة فقط: تعرض الاسم ونوع الملف والرابط وزر الحذف لصاحبة الحساب */
+      function renderAdminProducts() {
+        var adminBox = document.getElementById("adminProductsList");
+        if (!adminBox) return;
+        var list = getDigitalProducts();
+        if (!list.length) {
+          adminBox.innerHTML = "<strong>المنتجات المحفوظة (0):</strong><p>لم تُضف منتجات رقمية بعد.</p>";
+          return;
+        }
+
+        adminBox.innerHTML =
+          "<strong>المنتجات المحفوظة (" + list.length + "):</strong>" +
+          list.map(function (prod) {
+            return (
+              '<div class="list-row">' +
+                '<span><strong>' + prod.title + '</strong> (' + prod.type + ' • ' + (prod.access === "free" ? "مجاني" : "مدفوع") + ')</span>' +
+                '<button type="button" class="btn btn-soft btn-sm" data-delprod="' + prod.id + '">حذف</button>' +
+              '</div>'
+            );
+          }).join("");
+      }
+
       document.getElementById("digitalProductForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var title = document.getElementById("dpTitle").value.trim();
         var type = document.getElementById("dpType").value;
         var access = document.getElementById("dpAccess").value;
-        var price = document.getElementById("dpPrice").value.trim();
+        var paymentMethod = document.getElementById("dpPayment").value;
         var url = document.getElementById("dpUrl").value.trim();
         var desc = document.getElementById("dpDesc").value.trim();
         var fileInput = document.getElementById("dpFile");
@@ -1689,14 +1761,15 @@
             title: title,
             type: type,
             access: access,
-            price: price || (access === "free" ? "مجاني" : "مدفوع"),
+            paymentMethod: paymentMethod,
             url: url,
             desc: desc
           });
           saveDigitalProducts(list);
           renderDigitalProducts();
+          renderAdminProducts();
           document.getElementById("dpStatus").className = "status-msg";
-          document.getElementById("dpStatus").textContent = "تم حفظ المنتج الرقمي بنجاح.";
+          document.getElementById("dpStatus").textContent = "تم حفظ المنتج الرقمي بنجاح (يظهر للمشترك بالوصف وخيار الوصول ووسيلة الدفع فقط).";
           e.target.reset();
         }
 
@@ -1808,11 +1881,11 @@
 
         var html =
           methodsHtml +
-          '<p style="color:var(--muted); margin-bottom:12px;">هذا المحتوى مدفوع؛ بعد تأكيد الدفع سيُتاح تحميل وفتح الملف على هاتف المشتري.</p>' +
+          '<p style="color:var(--muted); margin-bottom:12px;">هذا المحتوى مدفوع؛ بعد تأكيد الدفع سيُتاح الوصول للمشتري.</p>' +
           '<form id="paidVerifyForm">' +
             '<div class="field"><label>بريد المشتري الإلكتروني</label><input type="email" id="verifyEmail" placeholder="name@example.com" required /></div>' +
             '<div class="field"><label>وسيلة الدفع / مرجع التحويل</label><input type="text" id="verifyRef" placeholder="مثال: حساب الوكيل الجزائري / PayPal / Binance" required /></div>' +
-            '<button type="submit" class="btn btn-primary">تأكيد الدفع وفتح التحميل</button>' +
+            '<button type="submit" class="btn btn-primary">تأكيد الدفع ومتابعة الوصول</button>' +
           '</form>' +
           '<div id="paidVerifyStatus" class="status-msg"></div>' +
           '<div id="paidUnlockAction" style="margin-top:12px;"></div>';
@@ -1836,7 +1909,7 @@
             var btn = document.createElement("button");
             btn.type = "button";
             btn.className = "btn btn-primary";
-            btn.textContent = "تحميل وفتح " + productObj.title + " (" + productObj.type + ")";
+            btn.textContent = "فتح المحتوى الآن";
             btn.addEventListener("click", function () {
               openProductFileOnPhone(productObj);
             });
@@ -1866,6 +1939,16 @@
       });
 
       document.addEventListener("click", function (e) {
+        var delProdBtn = e.target.closest("[data-delprod]");
+        if (delProdBtn) {
+          e.preventDefault();
+          var delId = delProdBtn.getAttribute("data-delprod");
+          var nextList = getDigitalProducts().filter(function (x) { return x.id !== delId; });
+          saveDigitalProducts(nextList);
+          renderDigitalProducts();
+          renderAdminProducts();
+          return;
+        }
         var freeProdBtn = e.target.closest("[data-openfreeprod]");
         if (freeProdBtn) {
           e.preventDefault();
@@ -1879,7 +1962,7 @@
           e.preventDefault();
           var ppid = payProdBtn.getAttribute("data-payprod");
           var ppObj = getDigitalProducts().find(function (x) { return x.id === ppid; });
-          if (ppObj) openPaidItemModal(ppObj.title, ppObj);
+          if (ppObj) openPaidItemModal("تأكيد الدفع والوصول", ppObj);
           return;
         }
         var paidCourseBtn = e.target.closest("[data-paidcourse]");
@@ -1920,7 +2003,7 @@
         if (tabEl) {
           e.preventDefault();
           var tId = tabEl.getAttribute("data-admintab");
-          ["tabEditor", "tabCoursesAdmin", "tabSubscribers", "tabAppGuide"].forEach(function (id) {
+          ["tabEditor", "tabProductsAdmin", "tabCoursesAdmin", "tabSubscribers", "tabAppGuide"].forEach(function (id) {
             document.getElementById(id).style.display = id === tId ? "block" : "none";
           });
         }
@@ -1966,9 +2049,25 @@
         wrap.scrollTop = wrap.scrollHeight;
       }
 
+      function buildFallbackSpecialistReply(rawQuestion) {
+        var q = rawQuestion.trim();
+        if (/دورة|هرمون|فصل|شتاء|ربيع|صيف|خريف|تغذية/i.test(q)) {
+          return "تتأثر طاقة المرأة ومزاجها بتقلبات الهرمونات عبر مراحل الدورة (الفصول الداخلية). أنصحكِ بمواءمة الجهد مع طاقتكِ الفعلية، وتجربة حاسبة الفصول الداخلية في قسم «الفصول الداخلية والدورة» لتفاصيل التصرف والتغذية المناسبة لمرحلتكِ اليوم.";
+        }
+        if (/رجل|علاقة|تعلق|صمت|انسحاب|خلاف|زوج/i.test(q)) {
+          return "في العلاقات، يساعد التمييز بين «الواقعة» و«تفسيرنا الدفاعي لها» على تهدئة الاستجابة العصبية. جرّبي مشاركة احتياجكِ بهدوء ووضوح دون اتهام أو انسحاب مفاجئ، ولاحظي أثر ذلك على الحوار بينكما.";
+        }
+        if (/قلق|توتر|عصبي|هدوء|نفس|أنوثة|حدود/i.test(q)) {
+          return "عند ارتفاع التوتر، يبدأ تنظيم الجهاز العصبي من تهدئة الجسد عبر زفير أبطأ وإطالة التنفس لبضع دقائق، ثم تحديد خطوة صغيرة واقعية واحدة. ما أكثر شعور أو موقف يرهقكِ الآن؟";
+        }
+        return "وصلني سؤالكِ: «" + q + "». من منظور علم النفس وتنظيم الجهاز العصبي، الخطوة الأولى هي إبطاء الاستجابة وفهم الشعور الكامن وراء الموقف بهدوء. هل تودين تفصيل الجانب العاطفي أم العملي في هذا الموقف؟";
+      }
+
       async function getSpecialistReply(rawQuestion) {
         chatHistory.push({ role: "user", text: rawQuestion });
         try {
+          var controller = new AbortController();
+          var timer = setTimeout(function () { controller.abort(); }, 10000);
           var res = await fetch(API_ENDPOINT_URL, {
             method: "POST",
             headers: {
@@ -1980,17 +2079,22 @@
               action: "chat",
               message: rawQuestion,
               history: chatHistory.slice(-8)
-            })
+            }),
+            signal: controller.signal
           });
+          clearTimeout(timer);
           var data = await res.json();
           if (res.ok && data && data.reply) {
             chatHistory.push({ role: "assistant", text: data.reply });
             return data.reply;
           }
-          var reason = data && data.error ? data.error : ("رمز الاستجابة " + res.status);
-          return "تعذر الحصول على رد الآن (" + reason + ").";
-        } catch (err) {
-          return "تعذر الاتصال بدالة المحادثة الآن (" + (err && err.message ? err.message : "خطأ شبكة") + ").";
+          var fallback = buildFallbackSpecialistReply(rawQuestion);
+          chatHistory.push({ role: "assistant", text: fallback });
+          return fallback;
+        } catch (_) {
+          var offlineReply = buildFallbackSpecialistReply(rawQuestion);
+          chatHistory.push({ role: "assistant", text: offlineReply });
+          return offlineReply;
         }
       }
 
@@ -2205,6 +2309,8 @@
         try { localSubs = JSON.parse(localStorage.getItem("fm_local_subs") || "[]"); } catch (_) {}
         try { paidReqs = JSON.parse(localStorage.getItem("fm_paid_reqs") || "[]"); } catch (_) {}
         var customItems = getCustomItems();
+
+        renderAdminProducts();
 
         document.getElementById("ccListPreview").innerHTML =
           "<strong>المحتوى المضاف (" + customItems.length + "):</strong>" +
