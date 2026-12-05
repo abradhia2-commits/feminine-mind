@@ -204,9 +204,7 @@
     .card h2, .card h3, .item-card h3, .payment-box h3 { font-size: 1.15rem; margin-bottom: 8px; }
     .card p, .item-card p, .payment-box p { color: var(--muted); font-size: 0.95rem; white-space: pre-line; }
 
-    .sub-detail-block {
-      margin-bottom: 10px;
-    }
+    .sub-detail-block { margin-bottom: 10px; }
 
     .sub-detail-label {
       font-size: 0.82rem;
@@ -260,7 +258,7 @@
     }
 
     .chat-messages {
-      max-height: 450px;
+      max-height: 460px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -270,7 +268,7 @@
     }
 
     .msg {
-      max-width: 85%;
+      max-width: 86%;
       padding: 13px 16px;
       border-radius: 16px;
       font-size: 0.95rem;
@@ -804,9 +802,9 @@
       <div class="chat-box">
         <div class="chat-header-row">
           <div>
-            <span class="tag">مستشارة متخصصة • علم النفس وعلم الأعصاب</span>
-            <h2>محادثة في العلاقات، الأنوثة، الجهاز العصبي، والفصول الداخلية</h2>
-            <p style="color: var(--muted); font-size: 0.95rem;">اسألي عن أي موقف أو علاقة أو تقلب مزاجي أو هرموني، وسأجيبكِ بأساس علمي نفسي وعصبي واضح.</p>
+            <span class="tag">مستشارة متخصصة • حوار مرن ومناسب لكل سؤال</span>
+            <h2>محادثة مفتوحة في العلاقات، الأنوثة، الجهاز العصبي، والفصول الداخلية</h2>
+            <p style="color: var(--muted); font-size: 0.95rem;">اكتبي أي تحية أو سؤال محدد أو فكرة غير واضحة، وسأتعامل معها بدقة ووضوح حسب سياقها الفعلي.</p>
           </div>
           <button type="button" class="btn btn-soft btn-sm" id="newChatBtn">+ محادثة جديدة</button>
         </div>
@@ -814,7 +812,7 @@
         <div id="chatMessages" class="chat-messages"></div>
 
         <form class="chat-input-row" id="chatForm">
-          <input type="text" id="chatInput" placeholder="اكتبي سؤالكِ هنا..." required />
+          <input type="text" id="chatInput" placeholder="اكتبي سؤالكِ أو حديثكِ هنا..." required />
           <button type="submit" class="btn btn-primary">إرسال</button>
         </form>
       </div>
@@ -2023,7 +2021,7 @@
         }
       });
 
-      var WELCOME_MSG = "أهلاً بكِ في Feminine Mind! أنا هنا للاستماع إليكِ والإجابة عن أسئلتكِ حول العلاقات، العلاقة مع الرجل، الأنوثة، الجهاز العصبي، والفصول الداخلية بأساس علمي نفسي وعصبي. ما الذي يشغل بالكِ اليوم؟";
+      var WELCOME_MSG = "أهلاً بكِ في Feminine Mind. يمكنكِ إلقاء التحية، أو طرح سؤال محدد، أو مشاركة فكرة غير واضحة، وسنتعامل معها بحسب ما تقصدينه فعلاً.";
       var chatHistory = [];
 
       function resetChat() {
@@ -2045,56 +2043,147 @@
         wrap.scrollTop = wrap.scrollHeight;
       }
 
-      /* محرك رد مباشر وفوري يعمل دائماً دون إظهار رسالة فشل */
-      function buildDirectReply(rawQuestion) {
-        var q = rawQuestion.trim();
+      function normalizeArabic(str) {
+        return (str || "")
+          .toLowerCase()
+          .replace(/[أإآا]/g, "ا")
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .replace(/[^\u0600-\u06FFa-z0-9\s؟?]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
 
-        if (/دورة|هرمون|فصل|شتاء|ربيع|صيف|خريف|تغذية|حيض|إباضة/i.test(q)) {
+      function isGreetingOrSmallTalk(norm) {
+        return /^(السلام عليكم|سلام|مرحبا|اهلا|اهلين|هاي|هلو|صباح الخير|مساء الخير|كيف حالك|كيفك|شلونك|اخبارك|عامل ايه|شكرا|يعطيك العافيه|تمام|حسنا|ماشي|اوكي)(\s|$)/.test(norm) && norm.split(" ").length <= 5;
+      }
+
+      function isVagueOrOpenQuery(norm) {
+        var words = norm.split(" ").filter(Boolean);
+        if (words.length <= 2 && !/(دوره|هرمون|رجل|زوج|علاقه|قلق|توتر|انوثه|حدود|كورس|مقياس|منتج|دفع)/.test(norm)) {
+          return true;
+        }
+        return /^(ماذا افعل|شو اعمل|ايش اسوي|ساعدني|محتاره|محتارة|مش عارفه|لا اعرف|موضوع|سؤال|حديث|فضفضه|نصيحه|نصيحة|رايك|رأيك)/.test(norm);
+      }
+
+      /* محرك تحليلي سياقي يعالج التحيات والأسئلة الغامضة والأسئلة المتنوعة دون ردود عشوائية */
+      function buildContextualAdaptiveReply(rawQuestion, history) {
+        var q = (rawQuestion || "").trim();
+        var norm = normalizeArabic(q);
+
+        if (isGreetingOrSmallTalk(norm)) {
           return (
-            "من منظور الفصول الداخلية والهرمونات:\n" +
-            "• الشتاء والربيع الداخليان يناسبان التمهل، التنظيم، والتخطيط الهادئ.\n" +
-            "• الصيف والخريف الداخليان يبرز فيهما التواصل الواضح أو الحاجة للحدود والراحة.\n" +
-            "يمكنكِ استخدام حاسبة الفصول الداخلية في قسم «الفصول الداخلية والدورة» لإدخال تاريخ آخر دورة وميلادكِ ومعرفة التوجيه الأنسب ليومكِ."
+            "أهلاً ومرحباً بكِ، يسعدني تواصلكِ.\n" +
+            "يمكننا الحديث في أي موضوع يهمكِ: العلاقات والارتباط، الأنوثة والحدود، تنظيم الجهاز العصبي والتوتر، الفصول الداخلية والدورة، أو أي سؤال آخر يخطر ببالكِ.\n" +
+            "بماذا تحبين أن نبدأ الآن؟"
           );
         }
 
-        if (/رجل|علاقة|تعلق|صمت|انسحاب|خلاف|زوج|اهتمام/i.test(q)) {
+        if (isVagueOrOpenQuery(norm)) {
+          var prevUserMsgs = history.filter(function (m) { return m.role === "user"; });
+          var lastTopicHint = prevUserMsgs.length > 1
+            ? "نستطيع البناء على ما ذكرناه سابقاً، أو فتح زاوية جديدة."
+            : "لكي تكون الإجابة دقيقة وغير عامة، يمكننا النظر إلى سؤالكِ من ثلاث زوايا:";
+
           return (
-            "في العلاقات والتعلق العاطفي:\n" +
-            "• افصلي بين «الواقعة» (ما حدث فعلاً) وبين «التفسير الدفاعي» الذي يبنيه القلق.\n" +
-            "• إذا كان هناك صمت أو تباعد مؤقت، جرّبي التعبير عن احتياجكِ للقرب أو الطمأنينة بهدوء ووضوح دون لوم أو تصعيد.\n" +
-            "أخبريني بتفاصيل الموقف أكثر إذا أحببتِ أن نرتب خطوة هادئة للتعامل معه."
+            "سؤالكِ «" + q + "» مفتوح ويمكن أن يحتمل أكثر من معنى، ولهذا أفضّل عدم التخمين.\n" +
+            lastTopicHint + "\n" +
+            "• هل تقصدين موقفاً أو علاقة مع شخص آخر (مثل شريك أو أسرة أو محيط)؟\n" +
+            "• أم شعوراً داخلياً أو تقلباً في الطاقة أو التوتر أو الدورة؟\n" +
+            "• أم قراراً أو خطوة عملية تبحثين فيها عن وضوح؟\n" +
+            "اكتبي سطرين يوضحان الموقف أو سؤالكِ المباشر وسأجيبكِ عليه تحديداً."
           );
         }
 
-        if (/قلق|توتر|عصبي|هدوء|نفس|أنوثة|حدود|تأهب|سكينة/i.test(q)) {
+        var hasRelation = /(رجل|زوج|خطيب|حبيب|علاقه|علاقة|تعلق|صمت|انسحاب|خلاف|اهتمام|جفاء|بعد|تواصل)/.test(norm);
+        var hasHormoneOrCycle = /(دوره|دورة|هرمون|فصل|شتاء|ربيع|صيف|خريف|حيض|اباضه|إباضة|تغذيه|تغذية|نوم|ارهاق|إرهاق)/.test(norm);
+        var hasInnerState = /(قلق|توتر|خوف|حزن|غضب|عصبي|انوثه|أنوثة|حدود|تانيب|تأنيب|ذنب|ثقه|ثقة|سكينه|سكينة|تقدير)/.test(norm);
+        var hasPlatformOrOffer = /(منتج|منتجات|دفع|سعر|اشتراك|كورس|كورسات|مقياس|مقاييس|وصول|حساب|وكيل|بايبال|paypal|binance)/.test(norm);
+
+        var matchedAngles = [];
+        if (hasRelation) matchedAngles.push("العلاقات والتعلق");
+        if (hasHormoneOrCycle) matchedAngles.push("الفصول الداخلية والهرمونات");
+        if (hasInnerState) matchedAngles.push("الحالة النفسية والجهاز العصبي");
+        if (hasPlatformOrOffer) matchedAngles.push("المنتجات والدورات والمقاييس");
+
+        if (matchedAngles.length === 0) {
           return (
-            "لتنظيم الجهاز العصبي واستعادة السكينة:\n" +
-            "• ابدئي بإبطاء التنفس (شهيق هادئ وزفير أطول قليلاً) لمدة دقيقة إلى دقيقتين لتخفيف إشارة التأهب في الجسد.\n" +
-            "• حددي حدّاً واضحاً أو مهمة واحدة صغيرة يمكنكِ إنجازها اليوم دون إرهاق نفسكِ.\n" +
-            "ما أكثر فكرة أو شعور يضغط عليكِ الآن؟"
+            "لفهم سؤالكِ «" + q + "» بدقة دون تعميم:\n" +
+            "1. ما هو الحدث أو الفكرة الأساسية التي تقف خلف هذا السؤال الآن؟\n" +
+            "2. ما النتيجة أو الوضوح الذي تبحثين عنه في هذه اللحظة؟\n" +
+            "وضّحي لي باختصار وسأعطيكِ إجابة مباشرة ومناسبة لحالتكِ."
           );
         }
 
-        if (/منتج|دفع|سعر|اشتراك|كورس|مقياس|وصول/i.test(q)) {
-          return (
-            "بخصوص المنتجات والدورات والمقاييس:\n" +
-            "• يمكنكِ استعراض المنتجات الرقمية وخيارات الوصول ووسائل الدفع من قسم «المنتجات الرقمية».\n" +
-            "• المقاييس المجانية متاحة للبدء مباشرة، والمحتوى المدفوع يُتاح بعد تأكيد الدفع."
+        var responseParts = ["فيما يخص «" + q + "» (" + matchedAngles.join(" + ") + "):"];
+
+        if (hasRelation) {
+          responseParts.push(
+            "• في العلاقات: افصلي بين ما حدث فعلياً وبين التفسير السريع الذي يولّده القلق، وحدّدي ما تطلبينه بوضوح وهدوء دون لوم أو انسحاب مفاجئ."
+          );
+        }
+        if (hasHormoneOrCycle) {
+          responseParts.push(
+            "• في الإيقاع الهرموني والفصول الداخلية: راعي مستوى طاقتكِ وحساسية جهازكِ العصبي في هذه المرحلة، وخفّفي الضغط غير الضروري مع دعم الجسد بالراحة والتغذية المناسبة."
+          );
+        }
+        if (hasInnerState) {
+          responseParts.push(
+            "• في الجانب النفسي والعصبي: خذي وقفة قصيرة لتسمية الشعور بدقة وتهدئة التنفس قبل اتخاذ قرار أو رد فعل، ثم حددي خطوة واحدة واقعية تحفظ حدودكِ."
+          );
+        }
+        if (hasPlatformOrOffer) {
+          responseParts.push(
+            "• بخصوص المنصة والوصول: المقاييس المجانية مفتوحة مباشرة، وتفاصيل المنتجات الرقمية ووسائل الدفع موجودة في تبويب «المنتجات الرقمية»."
           );
         }
 
-        return (
-          "أهلاً بكِ، وصلتني رسالتكِ: «" + q + "».\n" +
-          "من زاوية علم النفس وتنظيم الجهاز العصبي، يُستحسن أولاً تهدئة الاستجابة السريعة وفهم الشعور الأساسي وراء الموقف بوضوح. هل يرتبط سؤالكِ بعلاقة، أم بالأنوثة والحدود، أم بالفصول الداخلية وتنظيم الطاقة؟"
-        );
+        responseParts.push("ما التفصيل الأهم في موقفكِ الآن لنبني عليه الخطوة الأنسب؟");
+        return responseParts.join("\n");
+      }
+
+      async function trySupabaseReply(rawQuestion, history) {
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, 7000);
+        try {
+          var res = await fetch(API_ENDPOINT_URL, {
+            method: "POST",
+            signal: controller.signal,
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": "Bearer " + SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({
+              action: "chat",
+              message: rawQuestion,
+              history: history.slice(-8)
+            })
+          });
+          clearTimeout(timer);
+          if (!res.ok) return null;
+          var data = await res.json();
+          var candidate = (data && (data.reply || data.answer || data.message || data.text)) || "";
+          candidate = String(candidate).trim();
+          if (!candidate || /تعذر توليد رد|try again|error/i.test(candidate)) {
+            return null;
+          }
+          return candidate;
+        } catch (_) {
+          clearTimeout(timer);
+          return null;
+        }
       }
 
       async function getSpecialistReply(rawQuestion) {
+        var snapshotHistory = chatHistory.slice();
         chatHistory.push({ role: "user", text: rawQuestion });
-        var reply = buildDirectReply(rawQuestion);
-        chatHistory.push({ role: "assistant", text: reply });
-        return reply;
+
+        var remoteReply = await trySupabaseReply(rawQuestion, snapshotHistory);
+        var finalReply = remoteReply || buildContextualAdaptiveReply(rawQuestion, snapshotHistory);
+
+        chatHistory.push({ role: "assistant", text: finalReply });
+        return finalReply;
       }
 
       document.getElementById("chatForm").addEventListener("submit", async function (e) {
