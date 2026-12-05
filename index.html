@@ -458,7 +458,6 @@
   </header>
 
   <main>
-    <!-- الرئيسية -->
     <section id="home" class="section active">
       <div class="hero">
         <div>
@@ -529,7 +528,6 @@
       </div>
     </section>
 
-    <!-- الباب المميز: الفصول الداخلية والدورة الشهرية وتاريخ الميلاد -->
     <section id="cycles" class="section">
       <div class="season-banner">
         <span class="tag paid">القسم الرئيسي المميز • علم الأعصاب والغدد الصماء السلوكية</span>
@@ -605,7 +603,6 @@
       <div id="dynamicExtra_cycles"></div>
     </section>
 
-    <!-- باب العلاقة مع الرجل -->
     <section id="man_rel" class="section">
       <div class="card">
         <span class="tag">باب متخصص</span>
@@ -634,7 +631,6 @@
       <div class="card" id="commentsBox_man_rel"></div>
     </section>
 
-    <!-- باب الأنوثة المتزنة -->
     <section id="femininity" class="section">
       <div class="card">
         <span class="tag">باب متخصص</span>
@@ -663,7 +659,6 @@
       <div class="card" id="commentsBox_femininity"></div>
     </section>
 
-    <!-- باب تطوير الذات -->
     <section id="self_dev" class="section">
       <div class="card">
         <span class="tag">باب متخصص</span>
@@ -692,7 +687,6 @@
       <div class="card" id="commentsBox_self_dev"></div>
     </section>
 
-    <!-- المحادثة الذكية المتخصصة -->
     <section id="chat" class="section">
       <div class="chat-box">
         <div class="chat-header-row">
@@ -713,7 +707,6 @@
       </div>
     </section>
 
-    <!-- المقاييس (مجانية متاحة للجميع + مدفوعة محمية بعد الدفع والتحقق) -->
     <section id="assessments" class="section">
       <div style="margin-bottom: 18px;">
         <span class="tag">مقاييس نفسية وعصبية تفاعلية</span>
@@ -724,7 +717,6 @@
       <div id="dynamicExtra_assessments"></div>
     </section>
 
-    <!-- الكورسات (مجانية متاحة للجميع + مدفوعة محمية بعد الدفع والتحقق) -->
     <section id="courses" class="section">
       <div style="margin-bottom: 18px;">
         <span class="tag">برامج تعليمية متخصصة</span>
@@ -735,7 +727,6 @@
       <div id="dynamicExtra_courses"></div>
     </section>
 
-    <!-- الاشتراك بالبريد الإلكتروني -->
     <section id="subscribe" class="section">
       <div class="card" style="max-width: 560px; margin: 0 auto;">
         <span class="tag">الاشتراك والتعليقات</span>
@@ -752,12 +743,11 @@
       </div>
     </section>
 
-    <!-- لوحة الإدارة -->
     <section id="admin" class="section">
       <div id="adminLockBox" class="card" style="max-width: 480px; margin: 0 auto;">
-        <span class="tag">إدارة الحساب والمحتوى</span>
+        <span class="tag">إدارة الحساب والمحتوى • تحقق عبر الخادم</span>
         <h2>دخول لوحة التحكم (Admin)</h2>
-        <p style="margin-bottom: 14px;">أدخلي بريد الإدارة وكلمة المرور لإدارة المحتوى، المقاييس، الكورسات، والمشتركات.</p>
+        <p style="margin-bottom: 14px;">يتم التحقق من بيانات الدخول عبر الخادم بشكل آمن دون حفظ كلمة السر في كود المتصفح.</p>
         <form id="adminLoginForm">
           <div class="field">
             <label for="adminEmail">بريد الإدارة</label>
@@ -831,7 +821,7 @@
               <input type="text" id="ccTitle" placeholder="اكتبي العنوان هنا..." required />
             </div>
             <div class="field">
-              <label>المحتوى أو وصف المقياس (نص يدوي أو كود HTML مثل &lt;p&gt;...&lt;/p&gt;)</label>
+              <label>المحتوى أو وصف المقياس</label>
               <textarea id="ccBody" rows="5" placeholder="اكتبي النص هنا أو الصقي كود HTML..." required></textarea>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -864,12 +854,12 @@
                 <input type="text" id="cPrice" value="مدفوع • بعد تأكيد الدفع" required />
               </div>
               <div class="field">
-                <label>رابط الكورس المجاني فقط (يُخفى تلقائياً إذا كان مدفوعاً)</label>
+                <label>رابط الكورس المجاني فقط</label>
                 <input type="text" id="cUrl" placeholder="https://..." />
               </div>
             </div>
             <div class="field">
-              <label>وصف الكورس (يدعم نص أو HTML)</label>
+              <label>وصف الكورس</label>
               <textarea id="cDesc" rows="3" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary">إضافة الكورس</button>
@@ -885,9 +875,9 @@
 
         <div id="tabAppGuide" class="card" style="display: none;">
           <h3>دليل الإدارة لتحويل الموقع إلى تطبيق Google Play</h3>
-          <p>1. إضافة ملف <code>manifest.json</code> وملف <code>sw.js</code> وأيقونة مربعة 512×512 بكسل في مجلد الموقع على GitHub.
-2. توليد حزمة <code>.aab</code> عبر أداة <strong>PWABuilder.com</strong> بإدخال رابط موقعكِ على Netlify.
-3. رفع ملف <code>.aab</code> على حسابكِ في <strong>Google Play Console</strong>.</p>
+          <p>1. إضافة ملف manifest.json وملف sw.js وأيقونة مربعة 512×512 بكسل في مجلد الموقع على GitHub.
+2. توليد حزمة .aab عبر أداة PWABuilder.com بإدخال رابط موقعكِ على Netlify.
+3. رفع ملف .aab على حسابكِ في Google Play Console.</p>
         </div>
       </div>
     </section>
@@ -913,14 +903,8 @@
 
   <script>
     (function () {
-      const SUPABASE_URL = "https://zudfqjmvfipzffquexkq.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_k43Pje-FaV94cpUaCDE5vQ_mrm4ei93";
       const API_ENDPOINT_URL = "https://jwtlwbyirepdnffuwauk.supabase.co/functions/v1/rapid-function";
-
-      const ADMIN_CREDENTIALS = {
-        email: "admin@femininemind.local",
-        pass: "Feminine@2026"
-      };
 
       const SOCIAL_LINKS = [
         { label: "تيليغرام", url: "https://t.me/femininemind1644" },
@@ -937,7 +921,6 @@
         }).join("");
       }
 
-      // 30 مقالاً نفسياً وعصبياً
       const ARTICLES_30 = [
         "تنظيم الاستجابة الانفعالية بين اللوزة الدماغية والقشرة الجبهية: إبطاء الاستجابة عند الضغط يمنح القشرة الجبهية الأمامية فرصة لتقييم المواقف بواقعية وتقليل الاندفاع.",
         "نظرية التعلق وفهم الحاجة للأمان العاطفي: أنماط القلق والتجنب في العلاقات ليست صفات ثابتة، بل استجابات تعلمها الجهاز العصبي عبر تجارب سابقة ويمكن تطويرها.",
@@ -971,7 +954,6 @@
         "الاستمرارية الهادئة أساس التغيير المستدام: التغييرات الصغيرة الثابتة أبقى أثراً من الاندفاع المؤقت."
       ];
 
-      // 30 تمرين تأمل ذاتي عميق بخطوات متدرجة وأساس نفسي واضح (دون أي مصطلحات طاقة أو أبراج)
       const EXERCISES_30 = [
         "تأمل فكّ الاشتباك بين الشعور والواقع: الخطوة 1: توقفي لحظة عند شعور ضاغط ولاحظي أثره في جسدكِ. الخطوة 2: سمّي الشعور بدقة (قلق، خذلان، إرهاق، حزن). الخطوة 3: اسألي نفسكِ: «هل هذا الشعور حقيقة مطلقة عن الموقف أم إشارة نفسية تحتاج فحصاً؟». الخطوة 4: خذي خطوة هادئة تخدم اتزانكِ قبل أي رد.",
         "تأمل قراءة أنماط التعلق في العلاقات: الخطوة 1: راقبي ماذا يحدث بداخلكِ عندما يتأخر رد الشريك أو يميل إلى الصمت. الخطوة 2: فرّقي بين «الاحتياج للأمان والقرب» وبين «تخمين الرفض». الخطوة 3: حددي ما الذي يطمئنكِ بوضوح دون لوم أو اختبار. الخطوة 4: عبّري عن احتياجكِ بلغة هادئة ومباشرة.",
@@ -1005,7 +987,6 @@
         "تأمل خلاصة الرحلة النفسية: الخطوة 1: استعرضي هذا الشهر ولاحظي أكثر فكرة أو تمرين أو توكيد لامسكِ. الخطوة 2: اسألي نفسكِ: «كيف أريد أن أستمر في رعاية اتزاني النفسي وعلاقاتي في الشهر القادم؟». الخطوة 3: اكتبي التزاماً واحداً واقعياً ومحبباً لنفسكِ. الخطوة 4: ابدئي به بهدوء وثبات."
       ];
 
-      // 30 توكيداً نفسياً عميقاً
       const AFFIRMATIONS_30 = [
         "أستطيع التمهل وتقييم الموقف بواقعية، فمشاعري إشارات مفيدة وليست أوامر حتمية.",
         "الأمان العاطفي يبدأ من وضوحي مع نفسي واحترامي لحدودي وهدوئي.",
@@ -1154,7 +1135,6 @@
           '</div>';
       });
 
-      // المقاييس (تتضمن مجاني متاح للجميع + مدفوع محمي بعد الدفع والتحقق)
       const ASSESSMENTS_LIST = [
         {
           id: "nervous-system",
@@ -1299,7 +1279,6 @@
         });
       }
 
-      // الكورسات (مجانية متاحة للجميع + مدفوعة محمية بعد الدفع والتحقق)
       const COURSES_LIST = [
         {
           title: "دورة أساسيات العلاقة الآمنة والتواصل مع الرجل",
@@ -1657,17 +1636,37 @@
         processSubscribe(inp.value, document.getElementById("pageSubStatus"), inp);
       });
 
-      document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+      document.getElementById("adminLoginForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         var em = document.getElementById("adminEmail").value.trim();
         var pw = document.getElementById("adminPass").value;
         var msg = document.getElementById("adminLoginMsg");
-        if (em === ADMIN_CREDENTIALS.email && pw === ADMIN_CREDENTIALS.pass) {
-          sessionStorage.setItem("fm_admin", "1");
-          msg.textContent = "";
-          renderAdminState();
-        } else {
-          msg.textContent = "بيانات الدخول غير صحيحة.";
+        msg.textContent = "جاري التحقق من الخادم...";
+
+        try {
+          var res = await fetch(API_ENDPOINT_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": "Bearer " + SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({
+              action: "admin_login",
+              email: em,
+              password: pw
+            })
+          });
+          var data = await res.json();
+          if (res.ok && data && data.ok) {
+            sessionStorage.setItem("fm_admin", "1");
+            msg.textContent = "";
+            renderAdminState();
+          } else {
+            msg.textContent = (data && data.error) ? data.error : "بيانات الدخول غير صحيحة.";
+          }
+        } catch (_) {
+          msg.textContent = "تعذر الاتصال بالخادم للتحقق.";
         }
       });
 
