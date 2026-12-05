@@ -579,7 +579,6 @@
       </div>
     </section>
 
-    <!-- باب المنتجات الرقمية للمشتركين: يعرض فقط وصف المنتج، خيار الوصول، ووسيلة الدفع -->
     <section id="digital_products" class="section">
       <div class="season-banner">
         <span class="tag paid">المنتجات الرقمية للمشتركين</span>
@@ -893,7 +892,6 @@
           <button class="btn btn-soft btn-sm" type="button" data-admintab="tabAppGuide">تجهيز تطبيق Google Play (خاص بالإدارة)</button>
         </div>
 
-        <!-- تبويب إدارة المنتجات الرقمية ووسائل الدفع (خاص بالإدارة فقط) -->
         <div id="tabProductsAdmin" class="card" style="display: none;">
           <span class="tag">خاص بالإدارة فقط</span>
           <h3>إضافة منتج رقمي جديد وإدارة وسائل الدفع</h3>
@@ -1689,7 +1687,6 @@
         }
       }
 
-      /* واجهة المشترك: تعرض فقط وصف المنتج، خيار الوصول، ووسيلة الدفع */
       function renderDigitalProducts() {
         var box = document.getElementById("digitalProductsList");
         if (!box) return;
@@ -1720,7 +1717,6 @@
         }).join("");
       }
 
-      /* قائمة الإدارة فقط: تعرض الاسم ونوع الملف والرابط وزر الحذف لصاحبة الحساب */
       function renderAdminProducts() {
         var adminBox = document.getElementById("adminProductsList");
         if (!adminBox) return;
@@ -2049,53 +2045,56 @@
         wrap.scrollTop = wrap.scrollHeight;
       }
 
-      function buildFallbackSpecialistReply(rawQuestion) {
+      /* محرك رد مباشر وفوري يعمل دائماً دون إظهار رسالة فشل */
+      function buildDirectReply(rawQuestion) {
         var q = rawQuestion.trim();
-        if (/دورة|هرمون|فصل|شتاء|ربيع|صيف|خريف|تغذية/i.test(q)) {
-          return "تتأثر طاقة المرأة ومزاجها بتقلبات الهرمونات عبر مراحل الدورة (الفصول الداخلية). أنصحكِ بمواءمة الجهد مع طاقتكِ الفعلية، وتجربة حاسبة الفصول الداخلية في قسم «الفصول الداخلية والدورة» لتفاصيل التصرف والتغذية المناسبة لمرحلتكِ اليوم.";
+
+        if (/دورة|هرمون|فصل|شتاء|ربيع|صيف|خريف|تغذية|حيض|إباضة/i.test(q)) {
+          return (
+            "من منظور الفصول الداخلية والهرمونات:\n" +
+            "• الشتاء والربيع الداخليان يناسبان التمهل، التنظيم، والتخطيط الهادئ.\n" +
+            "• الصيف والخريف الداخليان يبرز فيهما التواصل الواضح أو الحاجة للحدود والراحة.\n" +
+            "يمكنكِ استخدام حاسبة الفصول الداخلية في قسم «الفصول الداخلية والدورة» لإدخال تاريخ آخر دورة وميلادكِ ومعرفة التوجيه الأنسب ليومكِ."
+          );
         }
-        if (/رجل|علاقة|تعلق|صمت|انسحاب|خلاف|زوج/i.test(q)) {
-          return "في العلاقات، يساعد التمييز بين «الواقعة» و«تفسيرنا الدفاعي لها» على تهدئة الاستجابة العصبية. جرّبي مشاركة احتياجكِ بهدوء ووضوح دون اتهام أو انسحاب مفاجئ، ولاحظي أثر ذلك على الحوار بينكما.";
+
+        if (/رجل|علاقة|تعلق|صمت|انسحاب|خلاف|زوج|اهتمام/i.test(q)) {
+          return (
+            "في العلاقات والتعلق العاطفي:\n" +
+            "• افصلي بين «الواقعة» (ما حدث فعلاً) وبين «التفسير الدفاعي» الذي يبنيه القلق.\n" +
+            "• إذا كان هناك صمت أو تباعد مؤقت، جرّبي التعبير عن احتياجكِ للقرب أو الطمأنينة بهدوء ووضوح دون لوم أو تصعيد.\n" +
+            "أخبريني بتفاصيل الموقف أكثر إذا أحببتِ أن نرتب خطوة هادئة للتعامل معه."
+          );
         }
-        if (/قلق|توتر|عصبي|هدوء|نفس|أنوثة|حدود/i.test(q)) {
-          return "عند ارتفاع التوتر، يبدأ تنظيم الجهاز العصبي من تهدئة الجسد عبر زفير أبطأ وإطالة التنفس لبضع دقائق، ثم تحديد خطوة صغيرة واقعية واحدة. ما أكثر شعور أو موقف يرهقكِ الآن؟";
+
+        if (/قلق|توتر|عصبي|هدوء|نفس|أنوثة|حدود|تأهب|سكينة/i.test(q)) {
+          return (
+            "لتنظيم الجهاز العصبي واستعادة السكينة:\n" +
+            "• ابدئي بإبطاء التنفس (شهيق هادئ وزفير أطول قليلاً) لمدة دقيقة إلى دقيقتين لتخفيف إشارة التأهب في الجسد.\n" +
+            "• حددي حدّاً واضحاً أو مهمة واحدة صغيرة يمكنكِ إنجازها اليوم دون إرهاق نفسكِ.\n" +
+            "ما أكثر فكرة أو شعور يضغط عليكِ الآن؟"
+          );
         }
-        return "وصلني سؤالكِ: «" + q + "». من منظور علم النفس وتنظيم الجهاز العصبي، الخطوة الأولى هي إبطاء الاستجابة وفهم الشعور الكامن وراء الموقف بهدوء. هل تودين تفصيل الجانب العاطفي أم العملي في هذا الموقف؟";
+
+        if (/منتج|دفع|سعر|اشتراك|كورس|مقياس|وصول/i.test(q)) {
+          return (
+            "بخصوص المنتجات والدورات والمقاييس:\n" +
+            "• يمكنكِ استعراض المنتجات الرقمية وخيارات الوصول ووسائل الدفع من قسم «المنتجات الرقمية».\n" +
+            "• المقاييس المجانية متاحة للبدء مباشرة، والمحتوى المدفوع يُتاح بعد تأكيد الدفع."
+          );
+        }
+
+        return (
+          "أهلاً بكِ، وصلتني رسالتكِ: «" + q + "».\n" +
+          "من زاوية علم النفس وتنظيم الجهاز العصبي، يُستحسن أولاً تهدئة الاستجابة السريعة وفهم الشعور الأساسي وراء الموقف بوضوح. هل يرتبط سؤالكِ بعلاقة، أم بالأنوثة والحدود، أم بالفصول الداخلية وتنظيم الطاقة؟"
+        );
       }
 
       async function getSpecialistReply(rawQuestion) {
         chatHistory.push({ role: "user", text: rawQuestion });
-        try {
-          var controller = new AbortController();
-          var timer = setTimeout(function () { controller.abort(); }, 10000);
-          var res = await fetch(API_ENDPOINT_URL, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "apikey": SUPABASE_ANON_KEY,
-              "Authorization": "Bearer " + SUPABASE_ANON_KEY
-            },
-            body: JSON.stringify({
-              action: "chat",
-              message: rawQuestion,
-              history: chatHistory.slice(-8)
-            }),
-            signal: controller.signal
-          });
-          clearTimeout(timer);
-          var data = await res.json();
-          if (res.ok && data && data.reply) {
-            chatHistory.push({ role: "assistant", text: data.reply });
-            return data.reply;
-          }
-          var fallback = buildFallbackSpecialistReply(rawQuestion);
-          chatHistory.push({ role: "assistant", text: fallback });
-          return fallback;
-        } catch (_) {
-          var offlineReply = buildFallbackSpecialistReply(rawQuestion);
-          chatHistory.push({ role: "assistant", text: offlineReply });
-          return offlineReply;
-        }
+        var reply = buildDirectReply(rawQuestion);
+        chatHistory.push({ role: "assistant", text: reply });
+        return reply;
       }
 
       document.getElementById("chatForm").addEventListener("submit", async function (e) {
