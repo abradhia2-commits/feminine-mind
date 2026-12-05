@@ -438,7 +438,7 @@
         <button class="nav-btn" type="button" data-sec="chat">المحادثة</button>
         <button class="nav-btn" type="button" data-sec="assessments">المقاييس (6)</button>
         <button class="nav-btn" type="button" data-sec="courses">الكورسات</button>
-        <button class="nav-btn" type="button" data-sec="subscribe">الاشتراك والتطبيق</button>
+        <button class="nav-btn" type="button" data-sec="subscribe">الاشتراك</button>
         <button class="nav-btn admin-pill" type="button" data-sec="admin">لوحة الإدارة</button>
       </nav>
     </div>
@@ -580,9 +580,8 @@
         </div>
       </div>
 
-      <!-- مساحة مخصصة لكورس ومقياس مدفوع في هذا الجزء -->
       <div class="card" style="border: 2px solid var(--accent);">
-        <span class="tag paid">مساحة مخصصة للمحتوى المدفوع • الفصول الداخلية</span>
+        <span class="tag paid">محتوى مدفوع • الفصول الداخلية</span>
         <h3>دورة ومقياس «فصولكِ الداخلية والاتزان الهرموني والعصبي» (نسخة مدفوعة)</h3>
         <p style="margin-bottom:14px;">برنامج تطبيقي متكامل يشمل دليل التغذية وتنظيم الجهاز العصبي في كل فصل داخلي، ومقياساً تشخيصياً موسّعاً لخريطة تقلباتكِ المزاجية والهرمونية. يُفتح رابط الوصول بعد تأكيد الدفع.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -713,46 +712,35 @@
       <div id="dynamicExtra_assessments"></div>
     </section>
 
-    <!-- الكورسات -->
+    <!-- الكورسات (جميعها مدفوعة وتُفتح بعد التحقق من الدفع) -->
     <section id="courses" class="section">
       <div style="margin-bottom: 18px;">
-        <span class="tag">برامج تعليمية متخصصة</span>
-        <h2>الكورسات (المجانية والمدفوعة)</h2>
-        <p style="color: var(--muted);">الدورات المجانية مرتبطة بقناة تيليغرام، والدورات المدفوعة يتم إرسال رابطها بعد تأكيد الدفع.</p>
+        <span class="tag paid">برامج تعليمية متخصصة • مدفوعة</span>
+        <h2>الكورسات والبرامج التدريبية</h2>
+        <p style="color: var(--muted);">جميع الكورسات أدناه برامج تطبيقية متكاملة؛ يُرسل رابط الوصول الخاص بكِ بعد تأكيد عملية الدفع.</p>
       </div>
       <div id="coursesList" class="grid-2"></div>
       <div id="dynamicExtra_courses"></div>
     </section>
 
-    <!-- الاشتراك وتطبيق أندرويد Google Play -->
+    <!-- الاشتراك بالبريد الإلكتروني فقط (واجهة نظيفة للمشتركات) -->
     <section id="subscribe" class="section">
-      <div class="grid-2">
-        <div class="card">
-          <span class="tag">الاشتراك والتعليقات</span>
-          <h2>الاشتراك بالبريد الإلكتروني</h2>
-          <p style="margin-bottom: 14px;">سجّلي بريدكِ لتفعيل اشتراككِ، ولتتمكني من كتابة التعليقات داخل الأبواب، ولطلب الكورسات المدفوعة بعد تأكيد الدفع.</p>
-          <form id="pageSubForm">
-            <div class="field">
-              <label for="pageSubEmail">البريد الإلكتروني</label>
-              <input type="email" id="pageSubEmail" placeholder="name@example.com" required />
-            </div>
-            <button type="submit" class="btn btn-primary">تأكيد الاشتراك</button>
-          </form>
-          <div id="pageSubStatus" class="status-msg"></div>
-        </div>
-
-        <div class="card">
-          <span class="tag free">تطبيق الهاتف • Google Play</span>
-          <h2>تحويل الموقع إلى تطبيق لمتجر Play Store</h2>
-          <p style="margin-bottom:10px;">الموقع مهيأ كتطبيق ويب تقدمي (PWA) ويمكن تحويله إلى حزمة <strong>Android App Bundle (.aab)</strong> لرفعه على <strong>Google Play Console</strong> عبر خطوات بسيطة:</p>
-          <p style="font-size:0.92rem; color:var(--text);">1. تأكدي من نشر الموقع على رابط HTTPS (مثل رابط Netlify).
-2. أضيفي أيقونة مربعة عالية الدقة (512×512 بكسل) وملف <code>manifest.json</code> في مجلد الموقع.
-3. افتحي موقع <strong>PWABuilder.com</strong> وأدخلي رابط موقعكِ، ثم اختاري <strong>Package for stores → Android</strong> لتوليد حزمة <code>.aab</code> ومشروع Android الجاهز للرفع على Google Play Console.</p>
-        </div>
+      <div class="card" style="max-width: 560px; margin: 0 auto;">
+        <span class="tag">الاشتراك والتعليقات</span>
+        <h2>الاشتراك بالبريد الإلكتروني</h2>
+        <p style="margin-bottom: 14px;">سجّلي بريدكِ لتفعيل اشتراككِ، ولتتمكني من كتابة التعليقات داخل الأبواب، ولطلب الكورسات المدفوعة بعد تأكيد الدفع.</p>
+        <form id="pageSubForm">
+          <div class="field">
+            <label for="pageSubEmail">البريد الإلكتروني</label>
+            <input type="email" id="pageSubEmail" placeholder="name@example.com" required />
+          </div>
+          <button type="submit" class="btn btn-primary">تأكيد الاشتراك</button>
+        </form>
+        <div id="pageSubStatus" class="status-msg"></div>
       </div>
     </section>
 
-    <!-- لوحة الإدارة مع دعم HTML والكتابة اليدوية -->
+    <!-- لوحة الإدارة مع دعم HTML والكتابة اليدوية وملاحظات التطبيق للإدارة فقط -->
     <section id="admin" class="section">
       <div id="adminLockBox" class="card" style="max-width: 480px; margin: 0 auto;">
         <span class="tag">إدارة الحساب والمحتوى</span>
@@ -783,8 +771,9 @@
 
         <div class="admin-tabs">
           <button class="btn btn-primary btn-sm" type="button" data-admintab="tabEditor">إضافة محتوى (كتابة يدوية أو HTML)</button>
-          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabCoursesAdmin">إضافة كورس</button>
-          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabSubscribers">المشتركات والتعليقات</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabCoursesAdmin">إدارة الكورسات المدفوعة</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabSubscribers">المشتركات</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabAppGuide">تجهيز تطبيق Google Play (خاص بالإدارة)</button>
         </div>
 
         <div id="tabEditor" class="card">
@@ -837,7 +826,7 @@
         </div>
 
         <div id="tabCoursesAdmin" class="card" style="display: none;">
-          <h3>إضافة كورس (مجاني أو مدفوع)</h3>
+          <h3>إضافة كورس مدفوع جديد</h3>
           <form id="courseForm">
             <div class="form-grid">
               <div class="field">
@@ -845,34 +834,30 @@
                 <input type="text" id="cTitle" required />
               </div>
               <div class="field">
-                <label>النوع</label>
-                <select id="cPaid">
-                  <option value="false">مجاني</option>
-                  <option value="true">مدفوع</option>
-                </select>
-              </div>
-              <div class="field">
                 <label>السعر أو الوسم</label>
-                <input type="text" id="cPrice" value="مجاني" required />
-              </div>
-              <div class="field">
-                <label>رابط الكورس المجاني فقط (يُخفى إذا كان مدفوعاً)</label>
-                <input type="text" id="cUrl" placeholder="https://t.me/..." />
+                <input type="text" id="cPrice" value="مدفوع • بعد تأكيد الدفع" required />
               </div>
             </div>
             <div class="field">
               <label>وصف الكورس (يدعم نص أو HTML)</label>
               <textarea id="cDesc" rows="3" required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">إضافة الكورس</button>
+            <button type="submit" class="btn btn-primary">إضافة الكورس المدفوع</button>
           </form>
           <div id="courseStatus" class="status-msg"></div>
           <div id="courseListPreview" class="list-preview"></div>
         </div>
 
         <div id="tabSubscribers" class="card" style="display: none;">
-          <h3>المشتركات بالبريد الإلكتروني</h3>
+          <h3>المشتركات بالبريد الإلكتروني وطلبات الكورسات</h3>
           <div id="subscribersPreview" class="list-preview">جاري التحميل...</div>
+        </div>
+
+        <div id="tabAppGuide" class="card" style="display: none;">
+          <h3>دليل الإدارة لتحويل الموقع إلى تطبيق Google Play</h3>
+          <p>1. إضافة ملف <code>manifest.json</code> وملف <code>sw.js</code> وأيقونة مربعة 512×512 بكسل في مجلد الموقع على GitHub.
+2. توليد حزمة <code>.aab</code> عبر أداة <strong>PWABuilder.com</strong> بإدخال رابط موقعكِ على Netlify.
+3. رفع ملف <code>.aab</code> على حسابكِ في <strong>Google Play Console</strong>.</p>
         </div>
       </div>
     </section>
@@ -907,8 +892,6 @@
         pass: "Feminine@2026"
       };
 
-      const TELEGRAM_FREE_URL = "https://t.me/femininemind1644";
-
       const SOCIAL_LINKS = [
         { label: "تيليغرام", url: "https://t.me/femininemind1644" },
         { label: "إنستغرام", url: "https://www.instagram.com/feminine_mind.ar?fqnt=YzEzejF2ZDg1dTdw" },
@@ -924,7 +907,6 @@
         }).join("");
       }
 
-      // 30 مقالاً + 30 تمريناً + 30 توكيداً (تظهر تلقائياً وتُحدَّث كل يومين)
       const ARTICLES_30 = [
         "تنظيم الاستجابة الانفعالية بين اللوزة الدماغية والقشرة الجبهية: إبطاء الاستجابة عند الضغط يمنح القشرة الجبهية الأمامية فرصة لتقييم المواقف بواقعية وتقليل الاندفاع.",
         "نظرية التعلق وفهم الحاجة للأمان العاطفي: أنماط القلق والتجنب في العلاقات ليست صفات ثابتة، بل استجابات تعلمها الجهاز العصبي عبر تجارب سابقة ويمكن تطويرها.",
@@ -1024,19 +1006,18 @@
         "أفخر بوعيِ المستمر وبكل خطوة أخطوها نحو الاتزان النفسي."
       ];
 
-      // يتجدد المحتوى تلقائياً كل يومين (15 دورة × يومين = 30 يوماً)
       var manualDayOffset = 0;
 
       function getCurrentTwoDayCycleIndex() {
         var now = new Date();
-        var dayOfMonth = now.getDate(); // 1..31
-        var twoDayIndex = Math.floor((dayOfMonth - 1) / 2); // 0..15
+        var dayOfMonth = now.getDate();
+        var twoDayIndex = Math.floor((dayOfMonth - 1) / 2);
         return (twoDayIndex + manualDayOffset + 15) % 15;
       }
 
       function renderTwoDayContent() {
         var cycleIdx = getCurrentTwoDayCycleIndex();
-        var itemIdx = cycleIdx * 2; // يبدأ من 0، 2، 4... ويتجدد كل يومين
+        var itemIdx = cycleIdx * 2;
         var startDay = itemIdx + 1;
         var endDay = Math.min(itemIdx + 2, 30);
 
@@ -1064,7 +1045,6 @@
         renderTwoDayContent();
       });
 
-      // حاسبة الفصول الداخلية وتاريخ الميلاد
       document.getElementById("cycleCalcForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var lmpStr = document.getElementById("lastPeriodDate").value;
@@ -1142,7 +1122,6 @@
           '</div>';
       });
 
-      // 6 مقاييس مجانية وتفاعلية
       const SIX_ASSESSMENTS = [
         {
           id: "nervous-system",
@@ -1268,58 +1247,50 @@
         });
       }
 
-      // الكورسات (مجانية ومدفوعة)
+      // جميع الكورسات مدفوعة وتُفتح بعد التحقق من الدفع
       const COURSES_LIST = [
         {
-          title: "أساسيات العلاقة الآمنة والتواصل مع الرجل",
-          desc: "دورة مجانية على تيليغرام حول الفروق النفسية والعصبية، التعلق، والحوار الهادئ.",
-          is_paid: false,
-          price_label: "مجاني على تيليغرام",
-          url: TELEGRAM_FREE_URL
+          title: "دورة أساسيات العلاقة الآمنة والتواصل مع الرجل",
+          desc: "برنامج تطبيقي مدفوع حول الفروق النفسية والعصبية، أنماط التعلق، وبناء الحوار الآمن. يُرسل رابط الدخول بعد تأكيد الدفع.",
+          is_paid: true,
+          price_label: "مدفوع • بعد تأكيد الدفع"
         },
         {
-          title: "الأنوثة المتزنة وتنظيم الجهاز العصبي",
-          desc: "دورة مجانية على تيليغرام حول الانتقال من التوتر والضغط الدائم إلى السكينة والحدود الصحية.",
-          is_paid: false,
-          price_label: "مجاني على تيليغرام",
-          url: TELEGRAM_FREE_URL
+          title: "دورة الأنوثة المتزنة وتنظيم الجهاز العصبي",
+          desc: "برنامج عملي مدفوع للانتقال من التأهب والضغط الدائم إلى السكينة النفسية والحدود الصحية. يُرسل رابط الدخول بعد تأكيد الدفع.",
+          is_paid: true,
+          price_label: "مدفوع • بعد تأكيد الدفع"
         },
         {
-          title: "تطوير الذات والمرونة المعرفية (CBT)",
-          desc: "دورة مجانية على تيليغرام حول إعادة التأطير المعرفي وتجاوز الإرهاق الذهني والكمال المرهق.",
-          is_paid: false,
-          price_label: "مجاني على تيليغرام",
-          url: TELEGRAM_FREE_URL
+          title: "دورة تطوير الذات والمرونة المعرفية (CBT)",
+          desc: "برنامج مدفوع لإعادة التأطير المعرفي وتجاوز الإرهاق الذهني والكمال المرهق. يُرسل رابط الدخول بعد تأكيد الدفع.",
+          is_paid: true,
+          price_label: "مدفوع • بعد تأكيد الدفع"
         },
         {
           title: "برنامج الفصول الداخلية والتوازن الهرموني والعصبي الشامل",
-          desc: "برنامج مدفوع متكامل حول الدورة الشهرية والفصول الداخلية والتغذية وتنظيم المشاعر. يُرسل الرابط بعد تأكيد الدفع.",
+          desc: "برنامج مدفوع متكامل حول الدورة الشهرية والفصول الداخلية والتغذية وتنظيم المشاعر. يُرسل رابط الدخول بعد تأكيد الدفع.",
           is_paid: true,
-          price_label: "مدفوع • بعد تأكيد الدفع",
-          url: ""
+          price_label: "مدفوع • بعد تأكيد الدفع"
         }
       ];
 
       function renderCourses() {
         var box = document.getElementById("coursesList");
         box.innerHTML = COURSES_LIST.map(function (c, i) {
-          var btn = c.is_paid
-            ? '<button type="button" class="btn btn-soft btn-sm" data-paidcourse="' + i + '">طلب الوصول بعد التحقق من الدفع</button>'
-            : '<a class="btn btn-primary btn-sm" href="' + (c.url || TELEGRAM_FREE_URL) + '" target="_blank" rel="noopener noreferrer">دخول الكورس المجاني على تيليغرام</a>';
           return (
             '<div class="item-card">' +
               '<div>' +
-                '<div class="item-top"><span class="tag ' + (c.is_paid ? 'paid' : 'free') + '">' + (c.is_paid ? 'مدفوع' : 'مجاني') + '</span><span><strong>' + c.price_label + '</strong></span></div>' +
+                '<div class="item-top"><span class="tag paid">مدفوع</span><span><strong>' + c.price_label + '</strong></span></div>' +
                 '<h3>' + c.title + '</h3>' +
                 '<p>' + c.desc + '</p>' +
               '</div>' +
-              '<div>' + btn + '</div>' +
+              '<div><button type="button" class="btn btn-primary btn-sm" data-paidcourse="' + i + '">طلب الوصول بعد التحقق من الدفع</button></div>' +
             '</div>'
           );
         }).join("");
       }
 
-      // نظام التعليقات للمشتركات في الأبواب
       function getSubscriberEmail() {
         try {
           var list = JSON.parse(localStorage.getItem("fm_local_subs") || "[]");
@@ -1376,7 +1347,6 @@
         renderCommentsSection("self_dev", "مناقشات وتعليقات باب تطوير الذات");
       }
 
-      // التنقل والنوافذ المنبثقة
       function showSection(secId) {
         if (!secId) return;
         document.querySelectorAll(".section").forEach(function (s) { s.classList.remove("active"); });
@@ -1406,20 +1376,26 @@
 
       function openPaidCourseModal(title) {
         var html =
-          '<p style="color:var(--muted); margin-bottom:12px;">حمايةً للمحتوى المدفوع، يتم إرسال رابط الوصول الخاص بعد تأكيد عملية الدفع.</p>' +
+          '<p style="color:var(--muted); margin-bottom:12px;">حمايةً للمحتوى المدفوع، يتم إرسال رابط الوصول الخاص بكِ عبر البريد الإلكتروني بعد التحقق من الدفع.</p>' +
           '<form id="paidVerifyForm">' +
             '<div class="field"><label>بريدكِ الإلكتروني</label><input type="email" id="verifyEmail" placeholder="name@example.com" required /></div>' +
-            '<div class="field"><label>مرجع الدفع أو ملاحظة (اختياري)</label><input type="text" id="verifyRef" placeholder="رقم التحويل أو تفاصيل الدفع" /></div>' +
-            '<button type="submit" class="btn btn-primary">تأكيد طلب الوصول</button>' +
+            '<div class="field"><label>مرجع الدفع أو ملاحظة</label><input type="text" id="verifyRef" placeholder="رقم التحويل أو تفاصيل الدفع" required /></div>' +
+            '<button type="submit" class="btn btn-primary">إرسال طلب التحقق</button>' +
           '</form>' +
           '<div id="paidVerifyStatus" class="status-msg"></div>';
 
-        openModal("محتوى مدفوع", title, html);
+        openModal("كورس مدفوع", title, html);
 
-        document.getElementById("paidVerifyForm").addEventListener("submit", async function (e) {
+        document.getElementById("paidVerifyForm").addEventListener("submit", function (e) {
           e.preventDefault();
           var em = document.getElementById("verifyEmail").value.trim().toLowerCase();
+          var ref = document.getElementById("verifyRef").value.trim();
           saveLocalSubscriber(em);
+          try {
+            var reqs = JSON.parse(localStorage.getItem("fm_paid_reqs") || "[]");
+            reqs.unshift({ email: em, course: title, ref: ref, date: new Date().toLocaleDateString("ar") });
+            localStorage.setItem("fm_paid_reqs", JSON.stringify(reqs));
+          } catch (_) {}
           document.getElementById("paidVerifyStatus").textContent = "تم تسجيل طلبكِ بنجاح. سيتم إرسال الرابط الخاص بعد التحقق من الدفع.";
           this.reset();
         });
@@ -1445,7 +1421,8 @@
         var paidBtn = e.target.closest("[data-paidcourse]");
         if (paidBtn) {
           e.preventDefault();
-          var c = COURSES_LIST[Number(paidBtn.getAttribute("data-paidcourse"))];
+          var idx = Number(paidBtn.getAttribute("data-paidcourse"));
+          var c = !isNaN(idx) && COURSES_LIST[idx] ? COURSES_LIST[idx] : null;
           openPaidCourseModal(c ? c.title : paidBtn.getAttribute("data-paidcourse"));
           return;
         }
@@ -1465,7 +1442,7 @@
         if (tabEl) {
           e.preventDefault();
           var tId = tabEl.getAttribute("data-admintab");
-          ["tabEditor", "tabCoursesAdmin", "tabSubscribers"].forEach(function (id) {
+          ["tabEditor", "tabCoursesAdmin", "tabSubscribers", "tabAppGuide"].forEach(function (id) {
             document.getElementById(id).style.display = id === tId ? "block" : "none";
           });
         }
@@ -1489,7 +1466,6 @@
         }
       });
 
-      // المحادثة الذكية
       var WELCOME_MSG = "أهلاً بكِ في Feminine Mind! أنا هنا للاستماع إليكِ والإجابة عن أسئلتكِ حول العلاقات، العلاقة مع الرجل، الأنوثة، الجهاز العصبي، والفصول الداخلية بأساس علمي نفسي وعصبي. ما الذي يشغل بالكِ اليوم؟";
       var chatHistory = [];
 
@@ -1553,7 +1529,6 @@
         if (lastBot) lastBot.textContent = reply;
       });
 
-      // الاشتراك بالبريد
       function saveLocalSubscriber(email) {
         try {
           var list = JSON.parse(localStorage.getItem("fm_local_subs") || "[]");
@@ -1604,7 +1579,6 @@
         processSubscribe(inp.value, document.getElementById("pageSubStatus"), inp);
       });
 
-      // لوحة الإدارة (كتابة يدوية + HTML)
       document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var em = document.getElementById("adminEmail").value.trim();
@@ -1691,24 +1665,24 @@
 
       document.getElementById("courseForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var isPaid = document.getElementById("cPaid").value === "true";
         COURSES_LIST.unshift({
           title: document.getElementById("cTitle").value.trim(),
-          is_paid: isPaid,
+          is_paid: true,
           price_label: document.getElementById("cPrice").value.trim(),
-          url: isPaid ? "" : (document.getElementById("cUrl").value.trim() || TELEGRAM_FREE_URL),
           desc: document.getElementById("cDesc").value.trim()
         });
         renderCourses();
         document.getElementById("courseStatus").className = "status-msg";
-        document.getElementById("courseStatus").textContent = "تمت إضافة الكورس بنجاح.";
+        document.getElementById("courseStatus").textContent = "تمت إضافة الكورس المدفوع بنجاح.";
         e.target.reset();
         loadAdminLists();
       });
 
       function loadAdminLists() {
         var localSubs = [];
+        var paidReqs = [];
         try { localSubs = JSON.parse(localStorage.getItem("fm_local_subs") || "[]"); } catch (_) {}
+        try { paidReqs = JSON.parse(localStorage.getItem("fm_paid_reqs") || "[]"); } catch (_) {}
         var customItems = getCustomItems();
 
         document.getElementById("ccListPreview").innerHTML =
@@ -1720,13 +1694,19 @@
             : "<p>لا يوجد محتوى إضافي مضاف بعد.</p>");
 
         document.getElementById("courseListPreview").innerHTML =
-          "<strong>الكورسات الحالية (" + COURSES_LIST.length + "):</strong>" +
+          "<strong>الكورسات المدفوعة الحالية (" + COURSES_LIST.length + "):</strong>" +
           COURSES_LIST.map(function (c) {
-            return '<div class="list-row"><span>' + c.title + '</span><span>' + (c.is_paid ? 'مدفوع (محمي)' : 'مجاني') + '</span></div>';
+            return '<div class="list-row"><span>' + c.title + '</span><span>مدفوع (محمي)</span></div>';
           }).join("");
 
         document.getElementById("subscribersPreview").innerHTML =
-          "<strong>المشتركات المسجلات (" + localSubs.length + "):</strong>" +
+          "<strong>طلبات الكورسات المدفوعة (" + paidReqs.length + "):</strong>" +
+          (paidReqs.length
+            ? paidReqs.map(function (r) {
+                return '<div class="list-row"><span>' + r.email + ' — ' + r.course + '</span><span>مرجع: ' + r.ref + '</span></div>';
+              }).join("")
+            : "<p>لا توجد طلبات دفع مسجلة بعد.</p>") +
+          "<br><strong>المشتركات المسجلات (" + localSubs.length + "):</strong>" +
           (localSubs.length
             ? localSubs.map(function (em) { return '<div class="list-row"><span>' + em + '</span><span>مشتركة</span></div>'; }).join("")
             : "<p>لا توجد مشتركين مسجلين بعد.</p>");
