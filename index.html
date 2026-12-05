@@ -165,7 +165,6 @@
       padding: 26px 22px;
       background: linear-gradient(160deg, #fff7f8 0%, #ffffff 65%, #faf0eb 100%);
       border: 1.5px solid #e6bfc6;
-      position: relative;
     }
 
     .affirmation-quote {
@@ -450,7 +449,7 @@
         <button class="nav-btn" type="button" data-sec="femininity">الأنوثة المتزنة</button>
         <button class="nav-btn" type="button" data-sec="self_dev">تطوير الذات</button>
         <button class="nav-btn" type="button" data-sec="chat">المحادثة</button>
-        <button class="nav-btn" type="button" data-sec="assessments">المقاييس (6)</button>
+        <button class="nav-btn" type="button" data-sec="assessments">المقاييس</button>
         <button class="nav-btn" type="button" data-sec="courses">الكورسات</button>
         <button class="nav-btn" type="button" data-sec="subscribe">الاشتراك</button>
         <button class="nav-btn admin-pill" type="button" data-sec="admin">لوحة الإدارة</button>
@@ -492,7 +491,7 @@
           <span class="tag">تمرين تأمل ذاتي</span>
           <h2 id="exerciseTitle"></h2>
           <p id="exerciseBody"></p>
-          <span class="read-link">فتح خطوات التمرين ←</span>
+          <span class="read-link">فتح خطوات التأمل كاملة ←</span>
         </article>
 
         <article class="card clickable-card" id="openAffirmationCard">
@@ -714,23 +713,23 @@
       </div>
     </section>
 
-    <!-- 6 مقاييس مجانية وتفاعلية -->
+    <!-- المقاييس (مجانية متاحة للجميع + مدفوعة محمية بعد الدفع والتحقق) -->
     <section id="assessments" class="section">
       <div style="margin-bottom: 18px;">
-        <span class="tag">6 مقاييس علمية مجانية وتفاعلية</span>
-        <h2>الاختبارات والمقاييس النفسية والعصبية</h2>
-        <p style="color: var(--muted);">جميع المقاييس الستة أدناه مجانية وتعمل مباشرة داخل نافذة تفاعلية لتحسب نتيجتكِ وتقدم لكِ توجيهاً علمياً فوراً.</p>
+        <span class="tag">مقاييس نفسية وعصبية تفاعلية</span>
+        <h2>الاختبارات والمقاييس</h2>
+        <p style="color: var(--muted);">المقاييس المجانية متاحة فوراً للجميع، والمقاييس المدفوعة محمية ويُتاح الوصول إليها بعد الدفع والتحقق.</p>
       </div>
       <div id="assessmentsList" class="grid-2"></div>
       <div id="dynamicExtra_assessments"></div>
     </section>
 
-    <!-- الكورسات (جميعها مدفوعة وتُفتح بعد التحقق من الدفع) -->
+    <!-- الكورسات (مجانية متاحة للجميع + مدفوعة محمية بعد الدفع والتحقق) -->
     <section id="courses" class="section">
       <div style="margin-bottom: 18px;">
-        <span class="tag paid">برامج تعليمية متخصصة • مدفوعة</span>
+        <span class="tag">برامج تعليمية متخصصة</span>
         <h2>الكورسات والبرامج التدريبية</h2>
-        <p style="color: var(--muted);">جميع الكورسات أدناه برامج تطبيقية متكاملة؛ يُرسل رابط الوصول الخاص بكِ بعد تأكيد عملية الدفع.</p>
+        <p style="color: var(--muted);">الكورسات المجانية متاحة مباشرة، والكورسات المدفوعة محمية ويُرسل رابط الوصول بعد الدفع والتحقق.</p>
       </div>
       <div id="coursesList" class="grid-2"></div>
       <div id="dynamicExtra_courses"></div>
@@ -741,7 +740,7 @@
       <div class="card" style="max-width: 560px; margin: 0 auto;">
         <span class="tag">الاشتراك والتعليقات</span>
         <h2>الاشتراك بالبريد الإلكتروني</h2>
-        <p style="margin-bottom: 14px;">سجّلي بريدكِ لتفعيل اشتراككِ، ولتتمكني من كتابة التعليقات داخل الأبواب، ولطلب الكورسات المدفوعة بعد تأكيد الدفع.</p>
+        <p style="margin-bottom: 14px;">سجّلي بريدكِ لتفعيل اشتراككِ، ولتتمكني من كتابة التعليقات داخل الأبواب، ولطلب المحتوى المدفوع بعد تأكيد الدفع.</p>
         <form id="pageSubForm">
           <div class="field">
             <label for="pageSubEmail">البريد الإلكتروني</label>
@@ -783,33 +782,40 @@
         </div>
 
         <div class="admin-tabs">
-          <button class="btn btn-primary btn-sm" type="button" data-admintab="tabEditor">إضافة محتوى (كتابة يدوية أو HTML)</button>
-          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabCoursesAdmin">إدارة الكورسات المدفوعة</button>
-          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabSubscribers">المشتركات</button>
+          <button class="btn btn-primary btn-sm" type="button" data-admintab="tabEditor">إضافة محتوى أو مقياس (يدوياً أو HTML)</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabCoursesAdmin">إدارة الكورسات (مجاني / مدفوع)</button>
+          <button class="btn btn-soft btn-sm" type="button" data-admintab="tabSubscribers">المشتركات وطلبات الدفع</button>
           <button class="btn btn-soft btn-sm" type="button" data-admintab="tabAppGuide">تجهيز تطبيق Google Play (خاص بالإدارة)</button>
         </div>
 
         <div id="tabEditor" class="card">
-          <h3>إضافة مقال أو تمرين أو توكيد أو مقياس (يدوياً أو بصيغة HTML)</h3>
+          <h3>إضافة مقال أو تمرين أو توكيد أو مقياس (مجاني أو مدفوع • يدوي أو HTML)</h3>
           <form id="customContentForm">
             <div class="form-grid">
               <div class="field">
                 <label>نوع المحتوى</label>
                 <select id="ccType">
                   <option value="article">مقال</option>
-                  <option value="exercise">تمرين</option>
-                  <option value="affirmation">توكيد</option>
+                  <option value="exercise">تمرين تأمل ذاتي</option>
+                  <option value="affirmation">توكيد نفسي</option>
                   <option value="assessment">مقياس</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>إتاحة الوصول (مجاني أو مدفوع)</label>
+                <select id="ccAccess">
+                  <option value="free">مجاني (متاح للجميع فوراً)</option>
+                  <option value="paid">مدفوع (محمي • يُتاح بعد الدفع والتحقق)</option>
                 </select>
               </div>
               <div class="field">
                 <label>الباب / القسم المستهدف</label>
                 <select id="ccSection">
+                  <option value="assessments">المقاييس</option>
                   <option value="man_rel">باب العلاقة مع الرجل</option>
                   <option value="femininity">باب الأنوثة المتزنة</option>
                   <option value="self_dev">باب تطوير الذات</option>
                   <option value="cycles">الفصول الداخلية والدورة</option>
-                  <option value="assessments">المقاييس</option>
                 </select>
               </div>
               <div class="field">
@@ -825,7 +831,7 @@
               <input type="text" id="ccTitle" placeholder="اكتبي العنوان هنا..." required />
             </div>
             <div class="field">
-              <label>المحتوى (نص يدوي أو كود HTML مثل &lt;p&gt;...&lt;/p&gt;)</label>
+              <label>المحتوى أو وصف المقياس (نص يدوي أو كود HTML مثل &lt;p&gt;...&lt;/p&gt;)</label>
               <textarea id="ccBody" rows="5" placeholder="اكتبي النص هنا أو الصقي كود HTML..." required></textarea>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -839,7 +845,7 @@
         </div>
 
         <div id="tabCoursesAdmin" class="card" style="display: none;">
-          <h3>إضافة كورس مدفوع جديد</h3>
+          <h3>إضافة كورس (تحديد هل هو مجاني متاح للجميع أو مدفوع محمي بعد الدفع)</h3>
           <form id="courseForm">
             <div class="form-grid">
               <div class="field">
@@ -847,22 +853,33 @@
                 <input type="text" id="cTitle" required />
               </div>
               <div class="field">
-                <label>السعر أو الوسم</label>
+                <label>حالة الوصول</label>
+                <select id="cPaid">
+                  <option value="true">مدفوع (محمي • يُتاح بعد الدفع والتحقق)</option>
+                  <option value="false">مجاني (متاح للجميع مباشرة)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>الوسم أو السعر المعروض</label>
                 <input type="text" id="cPrice" value="مدفوع • بعد تأكيد الدفع" required />
+              </div>
+              <div class="field">
+                <label>رابط الكورس المجاني فقط (يُخفى تلقائياً إذا كان مدفوعاً)</label>
+                <input type="text" id="cUrl" placeholder="https://..." />
               </div>
             </div>
             <div class="field">
               <label>وصف الكورس (يدعم نص أو HTML)</label>
               <textarea id="cDesc" rows="3" required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">إضافة الكورس المدفوع</button>
+            <button type="submit" class="btn btn-primary">إضافة الكورس</button>
           </form>
           <div id="courseStatus" class="status-msg"></div>
           <div id="courseListPreview" class="list-preview"></div>
         </div>
 
         <div id="tabSubscribers" class="card" style="display: none;">
-          <h3>المشتركات بالبريد الإلكتروني وطلبات الكورسات</h3>
+          <h3>المشتركات بالبريد الإلكتروني وطلبات المحتوى المدفوع</h3>
           <div id="subscribersPreview" class="list-preview">جاري التحميل...</div>
         </div>
 
@@ -954,41 +971,41 @@
         "الاستمرارية الهادئة أساس التغيير المستدام: التغييرات الصغيرة الثابتة أبقى أثراً من الاندفاع المؤقت."
       ];
 
-      // 30 تمرين تأمل ذاتي ونفسي وعصبي من مدارس علم النفس (دون أي علاقة بعلوم الطاقة)
+      // 30 تمرين تأمل ذاتي عميق بخطوات متدرجة وأساس نفسي واضح (دون أي مصطلحات طاقة أو أبراج)
       const EXERCISES_30 = [
-        "تأمل ذاتي في تنظيم الجهاز العصبي: اجلسي بوضعية مريحة وثبتي قدميكِ على الأرض. خذي شهيقاً هادئاً ثم زفيراً أبطأ وأطول لمدة دقيقتين، وسمّي شعوركِ الحالي بكلمة دقيقة واحدة دون حكم.",
-        "تأمل في فصل الوقائع عن الأفكار: استحضري موقفاً أثار ضيقكِ اليوم، واكتبي في ذهنكِ أو على ورقة: «ما الذي حدث فعلياً؟» ثم «ما الفكرة أو التفسير الذي أضفته عليه؟».",
-        "تأمل التعلق والأمان العاطفي: اسألي نفسكِ عند الشعور بالبعد أو التوتر في علاقة: «ما الاحتياج العاطفي الحقيقي خلفي الآن؟ هل أحتاج طمأنينة، توضيحاً، أم مساحة هادئة؟».",
-        "تأمل الجسد والإشارات العصبية: راقبي جسدكِ بهدوء من الرأس إلى القدمين؛ أين يتركز الشد أو الانقباض؟ أرخي كتفيكِ وفكّكِ بلطف واسمحي لتنفسكِ بالانسياب.",
-        "تأمل التقدير والانصاف الذاتي: راجعي يومكِ بعين منصفة واسألي: «ما الذي أحسنتِ التصرف فيه أو احتملته بوعي اليوم مهما بدا صغيراً؟».",
-        "تأمل التمهل قبل الاستجابة: عندما تشعرين برغبة في رد سريع أو حاد، امنحي نفسكِ وقفة هادئة قصيرة قبل الكلام أو الكتابة واسألي: «ما الذي يخدم اتزاني وعلاقتي الآن؟».",
-        "تأمل الاحتياجات الجسدية الأساسية: قبل تفسير مزاجكِ بأنه أزمة نفسية أو علائقية، تحققي بهدوء: هل أنتِ متعبة، جائعة، أو بحاجة لنوم وراحة؟",
-        "تأمل دائرة التحكم والقبول: حددي ما يقع ضمن تصرفاتكِ وقراراتكِ اليوم، وما يخرج عن سيطرتكِ المباشرة لتخفيف استنزاف الانتباه.",
-        "تأمل الحضور الحسي في المكان: أثناء مشيكِ أو جلوسكِ، لاحظي تفاصيل ما حولكِ بهدوء لتهدئة دوران الأفكار المتكررة.",
-        "تأمل صوت النقد الداخلي: استمعي للحديث الداخلي القاسي عند الخطأ أو التعب، واسألي: «كيف سأتحدث مع شخص عزيز يمر بالظرف نفسه؟».",
-        "تأمل الخطوة الممكنة: اختاري أمراً مؤجلاً واسألي نفسكِ: «ما أصغر خطوة واقعية يمكنني إتمامها خلال عشر دقائق دون اشتراط الكمال؟».",
-        "تأمل التهدئة المسائية: قبل النوم، خفّفي المحفزات وراجعي ما يثقل ذهنكِ لتتركيه خارج مساحة راحتكِ.",
-        "تأمل الحدود النفسية: راقبي أين قلتِ «نعم» وأنتِ تشعرين بثقل أو استنزاف، وفكّري كيف تعبّرين عن حدّكِ بوضوح ولطف.",
-        "تأمل النمو عبر الزمن: قارني بين تعاملكِ مع موقف مشابه قبل أشهر وبين وعيكِ اليوم؛ ماذا تغيّر في فهمكِ لنفسكِ؟",
-        "تأمل الحوار الآمن: عند الخلاف، تأملي كيف تعبّرين عن شعوركِ واحتياجكِ بوضوح دون اتهام جارح أو انسحاب قاسٍ.",
-        "تأمل الهدوء قبل فتح الرسائل أو المواقف المشحونة: خذي نفساً عميقاً هادئاً لتستقبلي الموقف بذهن أكثر اتزاناً.",
-        "تأمل الترتيب والسكينة المحيطة: رتّبي مساحة صغيرة من محيطكِ ببطء وهدوء لتعزيز الإحساس بالنظام والوضوح.",
-        "تأمل البعد الزمني للموقف: اسألي نفسكِ: «كيف سأرى هذا الموقف وأثره بعد أيام أو أسابيع؟».",
-        "تأمل نقاط القوة والمرونة: استدعي موقفاً صعباً تجاوزته سابقاً، وتأملي المهارات والصلابة التي أظهرتِها فيه.",
-        "تأمل الخلوة الهادئة: خصصي وقتاً قصيراً بعيداً عن الأدوار والمسؤوليات لتسمعي صوتكِ الداخلي بوضوح.",
-        "تأمل الاحتواء الذاتي: ضعي يدكِ برفق على صدركِ أو بطنكِ ولاحظي دفء التنفس وهدوء الإيقاع لبضع لحظات.",
-        "تأمل وضوح الأولويات: راجعي ما يشغل وقتكِ هذا الأسبوع واسألي: «ما الذي يستحق أولويتي فعلاً؟».",
-        "تأمل وتيرة الحديث والانفعال: راقبي سرعة كلامكِ أو توتركِ أثناء النقاش، وجرّبي إبطاء الإيقاع بهدوء.",
-        "تأمل الاستراحة الواعية: خذي استراحة قصيرة دون هاتف أو مهام لتجديد صفاء الذهن.",
-        "تأمل التوقعات المخفية: اسألي نفسكِ: «هل أنتظر من الآخرين فهماً تلقائياً لما لم أعبّر عنه بوضوح؟».",
-        "تأمل العودة إلى اللحظة الحاضرة: انتبهي لخمس مشاهد بصرية وأصوات من حولكِ لتهدئة القلق الاستباقي.",
-        "تأمل إنهاء اليوم بوضوح: حددي لحظة توقف واضحة عن المهام اليومية لتمنحي عقلكِ إشارة انتهاء الجهد.",
-        "تأمل الجذور العاطفية للشعور: اسألي نفسكِ: «هل هذا الشعور مرتبط باللحظة الحالية فقط أم يلامس تجربة أقدم؟».",
-        "تأمل الامتنان للذات: وجّهي لنفسكِ تقديراً هادئاً على سعيكِ المستمر لفهم ذاتكِ وبناء علاقات أكثر صحة.",
-        "تأمل خلاصة الوعي: لخّصي في جملة واحدة ما تعلّمتِه عن نفسكِ وعلاقاتكِ خلال هذا الشهر."
+        "تأمل فكّ الاشتباك بين الشعور والواقع: الخطوة 1: توقفي لحظة عند شعور ضاغط ولاحظي أثره في جسدكِ. الخطوة 2: سمّي الشعور بدقة (قلق، خذلان، إرهاق، حزن). الخطوة 3: اسألي نفسكِ: «هل هذا الشعور حقيقة مطلقة عن الموقف أم إشارة نفسية تحتاج فحصاً؟». الخطوة 4: خذي خطوة هادئة تخدم اتزانكِ قبل أي رد.",
+        "تأمل قراءة أنماط التعلق في العلاقات: الخطوة 1: راقبي ماذا يحدث بداخلكِ عندما يتأخر رد الشريك أو يميل إلى الصمت. الخطوة 2: فرّقي بين «الاحتياج للأمان والقرب» وبين «تخمين الرفض». الخطوة 3: حددي ما الذي يطمئنكِ بوضوح دون لوم أو اختبار. الخطوة 4: عبّري عن احتياجكِ بلغة هادئة ومباشرة.",
+        "تأمل تنظيم الجهاز العصبي بالوقفة الجسدية: الخطوة 1: اجلسي بوضعية مريحة وثبتي قدميكِ على الأرض. الخطوة 2: راقبي موضع الشد في الفك أو الكتفين أو الصدر. الخطوة 3: تنفسي ببطء مع إطالة الزفير لدقيقتين لإرسال إشارة أمان للجهاز العصبي. الخطوة 4: لاحظي كيف يتغير وضوح ذهنكِ بعد تهدئة الجسد.",
+        "تأمل الحدود النفسية وتخفيف الاستنزاف: الخطوة 1: استحضري التزاماً أو طلباً يثقل عليكِ الآن. الخطوة 2: اسألي نفسكِ: «هل أوافق بدافع الرغبة الحقيقية أم بدافع الخوف من الإحراج أو الذنب؟». الخطوة 3: صوغي حدّاً واضحاً ولطيفاً يناسب طاقتكِ. الخطوة 4: تقبّلي شعور عدم الارتياح المؤقت دون التراجع عن حدّكِ.",
+        "تأمل إعادة فحص الأفكار التلقائية القاسية: الخطوة 1: التقطي فكرة سلبية سريعة ظهرت في ذهنكِ اليوم. الخطوة 2: اسألي: «ما الدليل الواقعي الذي يدعم هذه الفكرة؟ وما الذي يضعفها أو يقدّم تفسيراً آخر؟». الخطوة 3: أعيدي صياغة الفكرة بواقعية وإنصاف. الخطوة 4: اختاري تصرفاً صغيراً متماشياً مع الرؤية المتزنة.",
+        "تأمل السكينة الأنثوية وفكّ التوتر الدفاعي: الخطوة 1: لاحظي متى تتحولين إلى وضع الدفاع أو المراقبة أو محاولة السيطرة على كل تفصيل. الخطوة 2: اسألي نفسكِ: «ما الذي أحاول حمايته الآن؟». الخطوة 3: خذي نفساً عميقاً واسمحي لنفسكِ بالانفصال المؤقت عن التوتر. الخطوة 4: اختاري حضوراً أهدأ وأكثر ثقة.",
+        "تأمل التمييز بين المسؤولية الحقيقية وتحمّل عبء الآخرين: الخطوة 1: حددي مشكلة تشغلكِ اليوم تخص شخصاً آخر. الخطوة 2: ارسمي خطاً واضحاً بين «ما هو مسؤوليتي» وبين «ما هو شعور أو قرار يخص الطرف الآخر». الخطوة 3: خففي محاولة التحكم فيما لا تملكين تغييره. الخطوة 4: قدّمي دعماً متزناً ضمن حدودكِ الصحية.",
+        "تأمل التعاطف الذاتي بعد لحظات التعثر: الخطوة 1: لاحظي كيف تخاطبين نفسكِ عندما تقصرين أو تخطئين. الخطوة 2: استبدلي النقد الجارح بلهجة إنسانية منصفة تعترف بصعوبة الموقف. الخطوة 3: اسألي: «ما الدرس العملي الذي يمكن أن أستفيده هنا؟». الخطوة 4: انتقلي إلى الخطوة التالية دون إطالة جلد الذات.",
+        "تأمل الحوار العاطفي وتوضيح الاحتياج: الخطوة 1: استحضري سوء تفاهم متكرراً في علاقتكِ. الخطوة 2: حددي الفكرة أو الشعور الأساسي الذي لم يُفهم بوضوح. الخطوة 3: تجنبي التعميم مثل «أنت دائماً» أو «أنت أبداً». الخطوة 4: تحدثي عن تجربتكِ وما تحتاجينه بوضوح وهدوء.",
+        "تأمل مواءمة الجهد مع الإيقاع الداخلي: الخطوة 1: قيّمي مستوى طاقتكِ الذهنية والجسدية اليوم من 1 إلى 10. الخطوة 2: راجعي قائمة مهامكِ ورتّبيها حسب طاقتكِ الفعلية لا حسب التوقعات المثالية. الخطوة 3: أجّلي أو خفّفي المهام الثقيلة إذا كانت طاقتكِ منخفضة. الخطوة 4: احترمي حاجتكِ للتعافي دون شعور بالتقصير.",
+        "تأمل القبول والالتزام بالقيم: الخطوة 1: حددي شعوراً مزعجاً يرافقكِ الآن (مثل التردد أو القلق أو الملل). الخطوة 2: اسمحِ للشعور بأن يكون موجوداً دون صراع مرهق لطرده بالقوة. الخطوة 3: اسألي: «ما القيمة التي أريد أن أعيشها اليوم؟». الخطوة 4: قومي بخطوة صغيرة واحدة تنسجم مع هذه القيمة.",
+        "تأمل جذور الانفعال السريع: الخطوة 1: عندما تنفعلين بحدة، توقفي واسألي: «ما الذي استثارني فعلاً في هذه اللحظة؟». الخطوة 2: ابحثي عن الطبقة الأعمق خلف الانفعال (شعور بعدم التقدير، خوف، إرهاق، أو شعور بالضغط). الخطوة 3: عبّري عن الجذر الحقيقي بهدوء. الخطوة 4: أعيدي ضبط وتيرة حديثكِ وتنفسكِ.",
+        "تأمل فكّ المقارنة واستعادة المسار الشخصي: الخطوة 1: لاحظي متى تبدئين بمقارنة حياتكِ أو خطواتكِ بمسار شخص آخر. الخطوة 2: ذكّري نفسكِ بأن المقارنة تختزل الصورة وتغفل الفروق والظروف. الخطوة 3: حوّلي انتباهكِ إلى معيار تقدمكِ الشخصي. الخطوة 4: حددي هدفاً صغيراً يخصكِ وحدكِ هذا الأسبوع.",
+        "تأمل بناء الأمان الداخلي في العلاقة: الخطوة 1: راقبي ما الذي يجعلكِ تشعرين بالطمأنينة الحقيقية في العلاقة وما الذي يثير قلقكِ. الخطوة 2: فرّقي بين القلق الناتج عن تجربة قديمة وبين مؤشرات الواقع الحالي. الخطوة 3: اختاري استجابة هادئة تعزز الثقة والوضوح. الخطوة 4: تجنبي التصرفات الاندفاعية التي تزيد التوتر.",
+        "تأمل تفريغ الضجيج الذهني قبل النوم: الخطوة 1: خصصي خمس دقائق قبل النوم لتصفية ذهنكِ. الخطوة 2: استعرضي ما يشغل بالكِ للغد وضعي له تصوراً بسيطاً حتى لا يبقى معلقاً في ذهنكِ. الخطوة 3: أرخي عضلات الوجه والفك والبطن. الخطوة 4: تنفسي ببطء وهدوء لتهيئة النوم المريح.",
+        "تأمل الإنصات العميق دون مقاطعة دفاعية: الخطوة 1: في نقاش قادم، ركّزي على فهم وجهة نظر الطرف الآخر قبل صياغة ردكِ. الخطوة 2: اسألي نفسكِ: «ماذا يحاول أن يقول أو يعبّر عنه الآن؟». الخطوة 3: لخّصي ما فهمتِه للتأكد من وضوح التواصل. الخطوة 4: أجيبي بهدوء بعد اكتمال الفهم.",
+        "تأمل التحرر من التوقعات غير المعلنة: الخطوة 1: راجعي موقفاً شعرتِ فيه بالإحباط لأن أحداً لم يبادر بما كنتِ تتمنينه. الخطوة 2: اسألي: «هل عبّرتُ عن هذا الاحتياج أو التوقع بوضوح؟». الخطوة 3: قرري كيف تطلبينه بوضوح ومرونة. الخطوة 4: تقبّلي أن الآخرين يختلفون في إدراكهم واستجابتهم.",
+        "تأمل العودة إلى اللحظة الحاضرة عند القلق: الخطوة 1: إذا سحبكِ القلق نحو سيناريوهات مستقبلية، قفي لحظة. الخطوة 2: لاحظي خمس تفاصيل بصرية من حولكِ وصوتين محيطين. الخطوة 3: اسألي: «ما الذي أحتاج فعله في هذه اللحظة تحديداً؟». الخطوة 4: ركّزي على هذه اللحظة فقط.",
+        "تأمل تقدير الجهد التراكمي: الخطوة 1: استرجعي الأسابيع الماضية ولاحظي التغيرات الصغيرة في وعيكِ أو ردود أفعالكِ. الخطوة 2: اعترفي بالجهد الذي بذلتِه في رعاية نفسكِ وعلاقاتكِ. الخطوة 3: تجنبي التقليل من شأن الخطوات الهادئة. الخطوة 4: استمري بنفس الرفق والاستمرارية.",
+        "تأمل التوازن بين العطاء والأخذ: الخطوة 1: راقبي هل تميلين إلى العطاء المفرط ثم الشعور بالاستياء أو الفتور. الخطوة 2: اسألي: «أين أهملتُ احتياجي الخاص مقابل إرضاء الآخرين؟». الخطوة 3: أعيدي ضبط مساحة الأخذ والراحة في يومكِ. الخطوة 4: اجعلي عطاءكِ نابعاً من سعة واختيار لا من استنزاف.",
+        "تأمل فحص الافتراضات السريعة: الخطوة 1: عند حدوث موقف غامض، لاحظي أول قصة يبنيها عقلكِ. الخطوة 2: اسألي: «ما التفسيرات الأخرى الممكنة لهذا الموقف؟». الخطوة 3: اختاري التفسير الأكثر واقعية وهدوءاً. الخطوة 4: تحققي من الحقيقة بهدوء بدلاً من البناء على الظنون.",
+        "تأمل تنظيم الحماس والبدء المتدرج: الخطوة 1: عندما تشعرين برغبة كبيرة في تغيير كل شيء دفعة واحدة، توقفي. الخطوة 2: اختاري ركناً واحداً فقط لتبدئي به اليوم. الخطوة 3: حددي مدة زمنية قصيرة ومريحة للبدء. الخطوة 4: حافظي على إيقاع يمكنكِ الاستمرار عليه أسبوعاً بعد أسبوع.",
+        "تأمل الاحتواء الهادئ وقت الحزن أو الفتور: الخطوة 1: إذا مررتِ بلحظة حزن أو فتور، لا تستعجلي تجاوزها بالقوة. الخطوة 2: امنحي نفسكِ مساحة هادئة لفهم ما يثقل قلبكِ. الخطوة 3: تحدثي مع نفسكِ برفق وطمأنينة. الخطوة 4: تحركي بخطوة لطيفة عندما تصبحين مستعدة.",
+        "تأمل وضوح النية قبل الحوارات المهمة: الخطوة 1: قبل فتح موضوع حساس، حددي هدفكِ الأساسي من الحوار. الخطوة 2: هل هدفكِ التفاهم وبناء الحل أم إثبات الخطأ والانتصار؟ الخطوة 3: رتّبي نقاطكِ بهدوء ووضوح. الخطوة 4: ابدئي الحوار بنبرة متزنة.",
+        "تأمل المرونة عند تغيّر الخطط: الخطوة 1: عندما يتعطل برنامجكِ أو تتغير خطتكِ، لاحظي موجة الإحباط الأولى. الخطوة 2: تنفسي بهدوء واسألي: «ما البديل العملي الأفضل المتاح الآن؟». الخطوة 3: تكيّفي مع البديل دون تعطيل يومكِ بالكامل. الخطوة 4: احتفظي بمرونتكِ الذهنية.",
+        "تأمل مراجعة الحدود مع المقربين: الخطوة 1: تأملي علاقاتكِ القريبة ولاحظي أين تشعرين بالراحة وأين تشعرين بالضغط. الخطوة 2: حددي حدوداً صغيرة توضح المساحة المريحة لكِ. الخطوة 3: طبّقي الحدود بهدوء وثبات دون انفعال. الخطوة 4: راقبي أثر ذلك على هدوئكِ وجودة العلاقة.",
+        "تأمل تهدئة الذهن وسط المهام المتعددة: الخطوة 1: إذا تشتت انتباهكِ بين عدة مهام، توقفي لثوانٍ. الخطوة 2: اختاري مهمة واحدة فقط لتكون محور الدقائق العشر القادمة. الخطوة 3: ضعي بقية المهام جانباً مؤقتاً في قائمة مكتوبة. الخطوة 4: أتمّي هذه الخطوة بتركيز هادئ.",
+        "تأمل الفصل بين الماضي والحاضر: الخطوة 1: راقبي هل يلون موقف حالي شعور ناتج عن تجربة سابقة. الخطوة 2: ذكّري نفسكِ بأن الظرف الحالي مختلف وله معطياته الجديدة. الخطوة 3: استجيبي للموقف الحالي بوعي الحاضر. الخطوة 4: امنحي نفسكِ فرصة لتجربة أهدأ.",
+        "تأمل الصدق مع الذات حول الأولويات: الخطوة 1: اسألي نفسكِ بصراحة: «ما الذي أؤجله باستمرار رغم أهميته لي؟». الخطوة 2: اكتشفي العائق الحقيقي (خوف، تشتت، أو إرهاق). الخطوة 3: ضعي خطوة صغيرة جداً لتجاوز العائق. الخطوة 4: التزمي بها بهدوء دون ضغط قاسٍ.",
+        "تأمل خلاصة الرحلة النفسية: الخطوة 1: استعرضي هذا الشهر ولاحظي أكثر فكرة أو تمرين أو توكيد لامسكِ. الخطوة 2: اسألي نفسكِ: «كيف أريد أن أستمر في رعاية اتزاني النفسي وعلاقاتي في الشهر القادم؟». الخطوة 3: اكتبي التزاماً واحداً واقعياً ومحبباً لنفسكِ. الخطوة 4: ابدئي به بهدوء وثبات."
       ];
 
-      // 30 توكيداً نفسياً عميقاً (بدون أي مصطلحات طاقة أو أبراج أو عناوين أكاديمية للزائرة)
+      // 30 توكيداً نفسياً عميقاً
       const AFFIRMATIONS_30 = [
         "أستطيع التمهل وتقييم الموقف بواقعية، فمشاعري إشارات مفيدة وليست أوامر حتمية.",
         "الأمان العاطفي يبدأ من وضوحي مع نفسي واحترامي لحدودي وهدوئي.",
@@ -1022,7 +1039,6 @@
         "أفخر بوعيِ المستمر وبكل خطوة أخطوها نحو الاتزان النفسي."
       ];
 
-      // يتجدد المحتوى تلقائياً كل يومين (15 مجموعة × يومين = 30 يوماً) دون إظهار نص تقني للزائرة
       var manualDayOffset = 0;
 
       function getCurrentTwoDayCycleIndex() {
@@ -1138,11 +1154,13 @@
           '</div>';
       });
 
-      const SIX_ASSESSMENTS = [
+      // المقاييس (تتضمن مجاني متاح للجميع + مدفوع محمي بعد الدفع والتحقق)
+      const ASSESSMENTS_LIST = [
         {
           id: "nervous-system",
           title: "1. مقياس تنظيم الجهاز العصبي والاستجابة للضغوط",
           desc: "يقيس مدى مرونة جهازكِ العصبي في تهدئة التوتر واستعادة الاتزان بعد الضغوط.",
+          is_paid: false,
           questions: [
             "أستطيع تهدئة تسارع التوتر الجسدي خلال دقائق عند مواجهة موقف ضاغط؟",
             "ألاحظ علامات الإرهاق في جسدي قبل أن تصل إلى الإنهاك التام؟",
@@ -1154,6 +1172,7 @@
           id: "attachment-man",
           title: "2. مقياس التعلق والأمان في العلاقة مع الرجل",
           desc: "يستكشف مؤشرات الطمأنينة، طلب القرب، والتعامل مع التباعد المؤقت في العلاقة.",
+          is_paid: false,
           questions: [
             "أعبّر عن احتياجي للقرب أو الاهتمام بوضوح دون تلميح أو اختبار؟",
             "أتعامل مع فترات انشغال الشريك أو صمته دون افتراض الرفض الفوري؟",
@@ -1165,6 +1184,7 @@
           id: "polyvagal-calm",
           title: "3. مقياس التوازن الأنثوي والسكينة النفسية",
           desc: "يقيس قدرتكِ على الموازنة بين العطاء والحدود والسكينة الداخلية بعيداً عن الضغط الدائم.",
+          is_paid: false,
           questions: [
             "أستطيع قول «لا» أو تأجيل طلب لا يناسب طاقتي الحالية بهدوء؟",
             "أسمح لنفسي بالشعور والراحة دون إجبارها على المثالية الدائمة؟",
@@ -1176,6 +1196,7 @@
           id: "boundaries-scale",
           title: "4. مقياس الحدود النفسية وتقدير الذات",
           desc: "يقيّم وضوح حدودكِ الشخصية وقدرتكِ على حماية وقتكِ وقيمتكِ الذاتية.",
+          is_paid: false,
           questions: [
             "أحمي وقتي ومساحتي الشخصية من الاستنزاف المستمر؟",
             "أتقبل النقد البنّاء دون انهيار تقديري لذاتي؟",
@@ -1187,6 +1208,7 @@
           id: "cycles-sensitivity",
           title: "5. مقياس الحساسية الهرمونية والفصول الداخلية",
           desc: "يساعدكِ على ملاحظة كيف تتغير طاقتكِ ومزاجكِ عبر مراحل الدورة الشهرية.",
+          is_paid: false,
           questions: [
             "ألاحظ تغيراً واضحاً في طاقتي أو حساسيتي المزاجية خلال أسبوع ما قبل الدورة؟",
             "أعدّل جدول أعمالي وتوقعاتي حسب المرحلة التي أمر بها من دورتي؟",
@@ -1198,6 +1220,7 @@
           id: "cognitive-flex",
           title: "6. مقياس المرونة النفسية والاتزان الفكري",
           desc: "يقيس قدرتكِ على فحص الأفكار التلقائية وتبنّي رؤى واقعية متزنة.",
+          is_paid: false,
           questions: [
             "أتحقق من الأدلة الواقعية قبل تصديق الأفكار السلبية السريعة؟",
             "أستطيع رؤية أكثر من تفسير للموقف الواحد؟",
@@ -1207,34 +1230,47 @@
         }
       ];
 
-      function renderSixAssessments() {
+      function renderAssessments() {
         var box = document.getElementById("assessmentsList");
-        box.innerHTML = SIX_ASSESSMENTS.map(function (a) {
+        box.innerHTML = ASSESSMENTS_LIST.map(function (a, idx) {
+          var badge = a.is_paid
+            ? '<span class="tag paid">مدفوع • محمي بعد الدفع</span>'
+            : '<span class="tag free">مجاني • متاح للجميع</span>';
+          var btn = a.is_paid
+            ? '<button type="button" class="btn btn-soft btn-sm" data-paiditem="' + a.title + '">طلب المقياس بعد الدفع والتحقق</button>'
+            : '<button type="button" class="btn btn-primary btn-sm" data-quizindex="' + idx + '">ابدئي المقياس الآن</button>';
           return (
             '<div class="item-card">' +
               '<div>' +
-                '<div class="item-top"><span class="tag free">مجاني • تفاعلي</span></div>' +
+                '<div class="item-top">' + badge + '</div>' +
                 '<h3>' + a.title + '</h3>' +
                 '<p>' + a.desc + '</p>' +
               '</div>' +
-              '<div><button type="button" class="btn btn-primary btn-sm" data-quiz="' + a.id + '">ابدئي المقياس الآن</button></div>' +
+              '<div>' + btn + '</div>' +
             '</div>'
           );
         }).join("");
       }
 
-      function startQuiz(id) {
-        var test = SIX_ASSESSMENTS.find(function (t) { return t.id === id; });
-        if (!test) return;
+      function startQuizByIndex(idx) {
+        var test = ASSESSMENTS_LIST[idx];
+        if (!test || test.is_paid) return;
+        var qs = test.questions && test.questions.length
+          ? test.questions
+          : [
+              "ألاحظ مشاعري وأفكاري بوضوح قبل الاستجابة؟",
+              "أحافظ على حدودي وهدوئي في المواقف الضاغطة؟",
+              "أطبّق خطوات عملية لدعم اتزاني النفسي والعلائقي؟"
+            ];
         var html = '<form id="quizForm">';
-        test.questions.forEach(function (q, idx) {
+        qs.forEach(function (q, qIdx) {
           html +=
             '<div class="q-block">' +
               '<p>' + q + '</p>' +
-              '<label class="opt-label"><input type="radio" name="q' + idx + '" value="1" required> نادراً</label>' +
-              '<label class="opt-label"><input type="radio" name="q' + idx + '" value="2"> أحياناً</label>' +
-              '<label class="opt-label"><input type="radio" name="q' + idx + '" value="3"> غالباً</label>' +
-              '<label class="opt-label"><input type="radio" name="q' + idx + '" value="4"> دائماً</label>' +
+              '<label class="opt-label"><input type="radio" name="q' + qIdx + '" value="1" required> نادراً</label>' +
+              '<label class="opt-label"><input type="radio" name="q' + qIdx + '" value="2"> أحياناً</label>' +
+              '<label class="opt-label"><input type="radio" name="q' + qIdx + '" value="3"> غالباً</label>' +
+              '<label class="opt-label"><input type="radio" name="q' + qIdx + '" value="4"> دائماً</label>' +
             '</div>';
         });
         html += '<button type="submit" class="btn btn-primary">عرض النتيجة</button></form><div id="quizResultBox"></div>';
@@ -1244,8 +1280,8 @@
         document.getElementById("quizForm").addEventListener("submit", function (e) {
           e.preventDefault();
           var sum = 0;
-          var max = test.questions.length * 4;
-          for (var i = 0; i < test.questions.length; i++) {
+          var max = qs.length * 4;
+          for (var i = 0; i < qs.length; i++) {
             var el = this.querySelector('input[name="q' + i + '"]:checked');
             if (!el) return;
             sum += Number(el.value);
@@ -1263,44 +1299,55 @@
         });
       }
 
+      // الكورسات (مجانية متاحة للجميع + مدفوعة محمية بعد الدفع والتحقق)
       const COURSES_LIST = [
         {
           title: "دورة أساسيات العلاقة الآمنة والتواصل مع الرجل",
           desc: "برنامج تطبيقي مدفوع حول الفروق النفسية والعصبية، أنماط التعلق، وبناء الحوار الآمن. يُرسل رابط الدخول بعد تأكيد الدفع.",
           is_paid: true,
-          price_label: "مدفوع • بعد تأكيد الدفع"
+          price_label: "مدفوع • بعد تأكيد الدفع",
+          url: ""
         },
         {
           title: "دورة الأنوثة المتزنة وتنظيم الجهاز العصبي",
           desc: "برنامج عملي مدفوع للانتقال من التأهب والضغط الدائم إلى السكينة النفسية والحدود الصحية. يُرسل رابط الدخول بعد تأكيد الدفع.",
           is_paid: true,
-          price_label: "مدفوع • بعد تأكيد الدفع"
+          price_label: "مدفوع • بعد تأكيد الدفع",
+          url: ""
         },
         {
           title: "دورة تطوير الذات والمرونة النفسية",
           desc: "برنامج مدفوع لتعميق الوعي الذاتي وتجاوز الإرهاق الذهني والكمال المرهق. يُرسل رابط الدخول بعد تأكيد الدفع.",
           is_paid: true,
-          price_label: "مدفوع • بعد تأكيد الدفع"
+          price_label: "مدفوع • بعد تأكيد الدفع",
+          url: ""
         },
         {
           title: "برنامج الفصول الداخلية والتوازن الهرموني والعصبي الشامل",
           desc: "برنامج مدفوع متكامل حول الدورة الشهرية والفصول الداخلية والتغذية وتنظيم المشاعر. يُرسل رابط الدخول بعد تأكيد الدفع.",
           is_paid: true,
-          price_label: "مدفوع • بعد تأكيد الدفع"
+          price_label: "مدفوع • بعد تأكيد الدفع",
+          url: ""
         }
       ];
 
       function renderCourses() {
         var box = document.getElementById("coursesList");
         box.innerHTML = COURSES_LIST.map(function (c, i) {
+          var badge = c.is_paid
+            ? '<span class="tag paid">مدفوع • محمي بعد الدفع</span>'
+            : '<span class="tag free">مجاني • متاح للجميع</span>';
+          var btn = c.is_paid
+            ? '<button type="button" class="btn btn-primary btn-sm" data-paidcourse="' + i + '">طلب الوصول بعد التحقق من الدفع</button>'
+            : '<a class="btn btn-primary btn-sm" href="' + (c.url || "#") + '" target="_blank" rel="noopener noreferrer">دخول الكورس المجاني</a>';
           return (
             '<div class="item-card">' +
               '<div>' +
-                '<div class="item-top"><span class="tag paid">مدفوع</span><span><strong>' + c.price_label + '</strong></span></div>' +
+                '<div class="item-top">' + badge + '<span><strong>' + c.price_label + '</strong></span></div>' +
                 '<h3>' + c.title + '</h3>' +
                 '<p>' + c.desc + '</p>' +
               '</div>' +
-              '<div><button type="button" class="btn btn-primary btn-sm" data-paidcourse="' + i + '">طلب الوصول بعد التحقق من الدفع</button></div>' +
+              '<div>' + btn + '</div>' +
             '</div>'
           );
         }).join("");
@@ -1389,17 +1436,17 @@
         if (e.target === this) closeModal();
       });
 
-      function openPaidCourseModal(title) {
+      function openPaidItemModal(title) {
         var html =
-          '<p style="color:var(--muted); margin-bottom:12px;">حمايةً للمحتوى المدفوع، يتم إرسال رابط الوصول الخاص بكِ عبر البريد الإلكتروني بعد التحقق من الدفع.</p>' +
+          '<p style="color:var(--muted); margin-bottom:12px;">هذا المحتوى محمي؛ يتم إرسال رابط الوصول الخاص بكِ عبر البريد الإلكتروني بعد الدفع والتحقق.</p>' +
           '<form id="paidVerifyForm">' +
             '<div class="field"><label>بريدكِ الإلكتروني</label><input type="email" id="verifyEmail" placeholder="name@example.com" required /></div>' +
-            '<div class="field"><label>مرجع الدفع أو ملاحظة</label><input type="text" id="verifyRef" placeholder="رقم التحويل أو تفاصيل الدفع" required /></div>' +
+            '<div class="field"><label>مرجع الدفع أو تفاصيل التحويل</label><input type="text" id="verifyRef" placeholder="أدخلي رقم مرجع الدفع للتحقق" required /></div>' +
             '<button type="submit" class="btn btn-primary">إرسال طلب التحقق</button>' +
           '</form>' +
           '<div id="paidVerifyStatus" class="status-msg"></div>';
 
-        openModal("كورس مدفوع", title, html);
+        openModal("محتوى مدفوع • محمي", title, html);
 
         document.getElementById("paidVerifyForm").addEventListener("submit", function (e) {
           e.preventDefault();
@@ -1411,7 +1458,7 @@
             reqs.unshift({ email: em, course: title, ref: ref, date: new Date().toLocaleDateString("ar") });
             localStorage.setItem("fm_paid_reqs", JSON.stringify(reqs));
           } catch (_) {}
-          document.getElementById("paidVerifyStatus").textContent = "تم تسجيل طلبكِ بنجاح. سيتم إرسال الرابط الخاص بعد التحقق من الدفع.";
+          document.getElementById("paidVerifyStatus").textContent = "تم تسجيل طلب التحقق بنجاح. سيتم إرسال رابط الوصول بعد التحقق من الدفع.";
           this.reset();
         });
       }
@@ -1435,18 +1482,32 @@
       });
 
       document.addEventListener("click", function (e) {
-        var paidBtn = e.target.closest("[data-paidcourse]");
-        if (paidBtn) {
+        var paidCourseBtn = e.target.closest("[data-paidcourse]");
+        if (paidCourseBtn) {
           e.preventDefault();
-          var idx = Number(paidBtn.getAttribute("data-paidcourse"));
+          var idx = Number(paidCourseBtn.getAttribute("data-paidcourse"));
           var c = !isNaN(idx) && COURSES_LIST[idx] ? COURSES_LIST[idx] : null;
-          openPaidCourseModal(c ? c.title : paidBtn.getAttribute("data-paidcourse"));
+          openPaidItemModal(c ? c.title : paidCourseBtn.getAttribute("data-paidcourse"));
           return;
         }
-        var quizBtn = e.target.closest("[data-quiz]");
-        if (quizBtn) {
+        var paidItemBtn = e.target.closest("[data-paiditem]");
+        if (paidItemBtn) {
           e.preventDefault();
-          startQuiz(quizBtn.getAttribute("data-quiz"));
+          openPaidItemModal(paidItemBtn.getAttribute("data-paiditem"));
+          return;
+        }
+        var quizIdxBtn = e.target.closest("[data-quizindex]");
+        if (quizIdxBtn) {
+          e.preventDefault();
+          startQuizByIndex(Number(quizIdxBtn.getAttribute("data-quizindex")));
+          return;
+        }
+        var quizKeyBtn = e.target.closest("[data-quiz]");
+        if (quizKeyBtn) {
+          e.preventDefault();
+          var key = quizKeyBtn.getAttribute("data-quiz");
+          var foundIdx = ASSESSMENTS_LIST.findIndex(function (x) { return x.id === key; });
+          if (foundIdx > -1) startQuizByIndex(foundIdx);
           return;
         }
         var secEl = e.target.closest("[data-sec]");
@@ -1633,19 +1694,22 @@
 
       function renderCustomItemsToSections() {
         var items = getCustomItems();
-        ["man_rel", "femininity", "self_dev", "cycles", "assessments"].forEach(function (secKey) {
+        ["man_rel", "femininity", "self_dev", "cycles"].forEach(function (secKey) {
           var container = document.getElementById("dynamicExtra_" + secKey);
           if (!container) return;
-          var matching = items.filter(function (it) { return it.section === secKey; });
+          var matching = items.filter(function (it) { return it.section === secKey && it.type !== "assessment"; });
           if (!matching.length) {
             container.innerHTML = "";
             return;
           }
           container.innerHTML = matching.map(function (it) {
-            var bodyHtml = it.format === "html"
-              ? it.body
-              : "<p>" + it.body.replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</p>";
-            return '<div class="card"><span class="tag">' + it.typeLabel + '</span><h3>' + it.title + '</h3>' + bodyHtml + '</div>';
+            var accessBadge = it.access === "paid"
+              ? '<span class="tag paid">مدفوع • محمي بعد الدفع</span>'
+              : '<span class="tag free">مجاني</span>';
+            var bodyHtml = it.access === "paid"
+              ? '<p>هذا المحتوى محمي؛ يُتاح الوصول إليه بعد الدفع والتحقق.</p><button type="button" class="btn btn-soft btn-sm" data-paiditem="' + it.title + '">طلب الوصول بعد الدفع والتحقق</button>'
+              : (it.format === "html" ? it.body : "<p>" + it.body.replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</p>");
+            return '<div class="card"><span class="tag">' + it.typeLabel + '</span> ' + accessBadge + '<h3>' + it.title + '</h3>' + bodyHtml + '</div>';
           }).join("");
         });
       }
@@ -1664,17 +1728,34 @@
         var typeVal = document.getElementById("ccType").value;
         var typeSel = document.getElementById("ccType");
         var typeLabel = typeSel.options[typeSel.selectedIndex].text;
+        var accessVal = document.getElementById("ccAccess").value;
         var secKey = document.getElementById("ccSection").value;
         var fmt = document.getElementById("ccFormat").value;
         var title = document.getElementById("ccTitle").value.trim();
         var body = document.getElementById("ccBody").value.trim();
 
+        if (typeVal === "assessment") {
+          ASSESSMENTS_LIST.unshift({
+            id: "custom-" + Date.now(),
+            title: title,
+            desc: body,
+            is_paid: accessVal === "paid",
+            questions: [
+              "ألاحظ مشاعري وأفكاري بوضوح قبل الاستجابة؟",
+              "أحافظ على حدودي وهدوئي في المواقف الضاغطة؟",
+              "أطبّق خطوات عملية لدعم اتزاني النفسي والعلائقي؟"
+            ]
+          });
+          renderAssessments();
+        }
+
         var list = getCustomItems();
-        list.unshift({ type: typeVal, typeLabel: typeLabel, section: secKey, format: fmt, title: title, body: body });
+        list.unshift({ type: typeVal, typeLabel: typeLabel, access: accessVal, section: secKey, format: fmt, title: title, body: body });
         localStorage.setItem("fm_custom_items", JSON.stringify(list));
 
         document.getElementById("ccStatus").className = "status-msg";
-        document.getElementById("ccStatus").textContent = "تم نشر المحتوى في القسم المختار بنجاح.";
+        document.getElementById("ccStatus").textContent =
+          "تم نشر المحتوى (" + (accessVal === "paid" ? "مدفوع • محمي" : "مجاني • متاح للجميع") + ") بنجاح.";
         e.target.reset();
         renderCustomItemsToSections();
         loadAdminLists();
@@ -1682,15 +1763,18 @@
 
       document.getElementById("courseForm").addEventListener("submit", function (e) {
         e.preventDefault();
+        var isPaid = document.getElementById("cPaid").value === "true";
         COURSES_LIST.unshift({
           title: document.getElementById("cTitle").value.trim(),
-          is_paid: true,
+          is_paid: isPaid,
           price_label: document.getElementById("cPrice").value.trim(),
+          url: isPaid ? "" : (document.getElementById("cUrl").value.trim() || "#"),
           desc: document.getElementById("cDesc").value.trim()
         });
         renderCourses();
         document.getElementById("courseStatus").className = "status-msg";
-        document.getElementById("courseStatus").textContent = "تمت إضافة الكورس المدفوع بنجاح.";
+        document.getElementById("courseStatus").textContent =
+          "تمت إضافة الكورس (" + (isPaid ? "مدفوع • محمي بعد الدفع" : "مجاني • متاح للجميع") + ") بنجاح.";
         e.target.reset();
         loadAdminLists();
       });
@@ -1706,18 +1790,19 @@
           "<strong>المحتوى المضاف (" + customItems.length + "):</strong>" +
           (customItems.length
             ? customItems.map(function (it) {
-                return '<div class="list-row"><span>' + it.title + ' (' + it.typeLabel + ')</span><span>صيغة: ' + it.format.toUpperCase() + '</span></div>';
+                var acc = it.access === "paid" ? "مدفوع (محمي)" : "مجاني (للجميع)";
+                return '<div class="list-row"><span>' + it.title + ' (' + it.typeLabel + ')</span><span>' + acc + ' • ' + it.format.toUpperCase() + '</span></div>';
               }).join("")
             : "<p>لا يوجد محتوى إضافي مضاف بعد.</p>");
 
         document.getElementById("courseListPreview").innerHTML =
-          "<strong>الكورسات المدفوعة الحالية (" + COURSES_LIST.length + "):</strong>" +
+          "<strong>الكورسات الحالية (" + COURSES_LIST.length + "):</strong>" +
           COURSES_LIST.map(function (c) {
-            return '<div class="list-row"><span>' + c.title + '</span><span>مدفوع (محمي)</span></div>';
+            return '<div class="list-row"><span>' + c.title + '</span><span>' + (c.is_paid ? 'مدفوع (محمي)' : 'مجاني (متاح)') + '</span></div>';
           }).join("");
 
         document.getElementById("subscribersPreview").innerHTML =
-          "<strong>طلبات الكورسات المدفوعة (" + paidReqs.length + "):</strong>" +
+          "<strong>طلبات الوصول للمحتوى المدفوع (" + paidReqs.length + "):</strong>" +
           (paidReqs.length
             ? paidReqs.map(function (r) {
                 return '<div class="list-row"><span>' + r.email + ' — ' + r.course + '</span><span>مرجع: ' + r.ref + '</span></div>';
@@ -1731,7 +1816,7 @@
 
       renderSocialLinks();
       renderTwoDayContent();
-      renderSixAssessments();
+      renderAssessments();
       renderCourses();
       renderCustomItemsToSections();
       renderAllComments();
